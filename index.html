@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Tinglab: videodan ingliz tili</title>
+<title>TingLab: videodan ingliz tili</title>
 <meta name="description" content="Tingla. Takrorla. Videolar orqali ingliz tili: ikki tilli subtitr, shadowing, diktant va lug'at.">
-<meta property="og:title" content="Tinglab: videodan ingliz tili"><meta property="og:description" content="Quloq tinglaydi, lab takrorlaydi. Videolar orqali ingliz tilini o'rganing.">
+<meta property="og:title" content="TingLab: videodan ingliz tili"><meta property="og:description" content="Quloq tinglaydi, lab takrorlaydi. Videolar orqali ingliz tilini o'rganing.">
 <meta name="theme-color" content="#3346d3"><link rel="icon" href="belgi.svg?2" type="image/svg+xml"><link rel="apple-touch-icon" href="belgi-180.png?2"><link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--fon:#f3f4f9;--qogoz:#fff;--matn:#161a2d;--xira:#5d637b;--chiziq:#dde0eb;--asos:#3346d3;--asosfon:#e8ebff;--soz:#b83b12;--sozfon:#ffe9df;--ha:#167044;--yoq:#b3261e;--soya:0 1px 2px #161a2d0d,0 6px 20px #161a2d0f;color-scheme:light}
@@ -58,7 +58,7 @@ dialog{border:0;border-radius:20px 20px 0 0;background:var(--qogoz);color:var(--
 #ong{border-radius:18px;border:1px solid var(--chiziq);background:var(--fon);overflow:hidden}#rejim{padding:10px;background:var(--qogoz)}#joy{padding:12px 12px 32px}#dars.tt #ekran{max-height:calc(100dvh - 100px)}#dars.tt #joy{padding:22px 26px}#dars.tt .katta{font-size:32px}}
 </style>
 <script>try{document.documentElement.dataset.k=localStorage.vi_rang||(matchMedia('(prefers-color-scheme:dark)').matches?'tun':'kun')}catch{}</script></head><body>
-<main class="ich" id="uy"><div class="tepa"><div class="nishon"><img src="belgi.svg?2" alt="" width="40" height="40"><span>ting<b>lab</b></span></div><span class="pill kun"></span><button class="t lugt" id="lugoch"></button><button class="ik rang"></button></div>
+<main class="ich" id="uy"><div class="tepa"><div class="nishon"><img src="belgi.svg?2" alt="" width="40" height="40"><span>Ting<b>Lab</b></span></div><span class="pill kun"></span><button class="t lugt" id="lugoch"></button><button class="ik rang"></button></div>
 <div class="kirish"><svg class="tolqin" viewBox="0 0 512 512" aria-hidden="true"><path d="M84 250C128 200 160 150 200 150c26 0 40 18 56 32 16-14 30-32 56-32 40 0 72 50 116 100-44 66-102 116-172 116S128 316 84 250Z" style="--n:0"/><path d="M84 250C128 200 160 150 200 150c26 0 40 18 56 32 16-14 30-32 56-32 40 0 72 50 116 100-44 66-102 116-172 116S128 316 84 250Z" style="--n:1"/><path d="M84 250C128 200 160 150 200 150c26 0 40 18 56 32 16-14 30-32 56-32 40 0 72 50 116 100-44 66-102 116-172 116S128 316 84 250Z" style="--n:2"/><path d="M84 250C128 200 160 150 200 150c26 0 40 18 56 32 16-14 30-32 56-32 40 0 72 50 116 100-44 66-102 116-172 116S128 316 84 250Z" style="--n:3"/><path d="M84 250C128 200 160 150 200 150c26 0 40 18 56 32 16-14 30-32 56-32 40 0 72 50 116 100-44 66-102 116-172 116S128 316 84 250Z" style="--n:4"/><path d="M84 250C128 200 160 150 200 150c26 0 40 18 56 32 16-14 30-32 56-32 40 0 72 50 116 100-44 66-102 116-172 116S128 316 84 250Z" style="--n:5"/></svg><div class="gapi"><h1>Quloq tinglaydi, lab takrorlaydi</h1><p>Videodagi bitta gapni eshiting va ovoz chiqarib qaytaring. O'zbekchasi yonida.</p>
 <button id="ttoch"></button><div id="kunlik"></div></div><button id="navbatdagi"></button></div>
 <h2>Darslar</h2><div id="royxat"></div>
@@ -68,7 +68,7 @@ dialog{border:0;border-radius:20px 20px 0 0;background:var(--qogoz);color:var(--
 <label for="fd">Daraja</label><select id="fd"><option>A1<option>A2<option selected>B1<option>B2<option>C1</select>
 <label for="fe">Inglizcha matn (vaqtlari bilan)</label><p class="x" style="margin:0 0 6px">Kompyuterda YouTube videosi ostidagi tavsifni ochib, "Show transcript"ni bosing va matnni ko'chiring. SRT va VTT ham bo'ladi.</p><textarea id="fe" required></textarea>
 <label for="fu">O'zbekcha subtitr (ixtiyoriy)</label><textarea id="fu"></textarea>
-<p id="fx" class="yoq" role="alert"></p><button class="t a">Darsni saqlash</button></form></details><p class="x" style="margin-top:32px">Tinglab YouTube videolari bilan ishlaydi.</p></main>
+<p id="fx" class="yoq" role="alert"></p><button class="t a">Darsni saqlash</button></form></details><p class="x" style="margin-top:32px">TingLab YouTube videolari bilan ishlaydi.</p></main>
 <main class="ich" id="lugat" hidden><button class="t" id="lugorqa">Darslar</button><h1 style="margin-top:20px">Lug'atim</h1><div id="lugich"></div></main>
 <dialog id="varaq"></dialog>
 <section id="dars" hidden><div id="bosh"><button class="ik" id="orqa" aria-label="Darslarga qaytish"></button><b id="nom"></b><span class="pill kun"></span><span class="pill bug"></span><button class="ik rang"></button></div>
