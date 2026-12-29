@@ -15,7 +15,7 @@ const buferdan=async(m,x)=>{try{const t=await navigator.clipboard.readText();if(
 $('hqoy').onclick=()=>buferdan($('fh'),xabarH);$('hqoy').prepend(ik('qoy',18));$('havb').prepend(ik('ijro',16));$('havi').append(ik('havola',22));
 /* Ikkinchi qadam: transkript */
 function matnHolat(){const s=$('fe').value,x=$('fholat'),b=$('fsaqla');b.disabled=true;x.className='x';if(!s.trim()){x.textContent='';return[]}
- const lot=(s.match(/[a-z]/gi)||[]).length,kir=(s.match(/[а-яё]/gi)||[]).length,en=oqi(s);
+ const en=oqi(s),gt=en.map(x=>x.t).join(' '),lot=(gt.match(/[a-z]/gi)||[]).length,kir=(gt.match(/[а-яё]/gi)||[]).length;
  if(!en.length){x.className='yoq';x.textContent="Matnda vaqtlar yo'q. Transkriptni 0:05 kabi vaqtlari bilan birga ko'chiring.";return[]}
  if(kir>lot){x.className='yoq';x.textContent="Bu ruscha matn. Transkript oynasining pastidan tilni English qilib, qayta ko'chiring.";return[]}
  const n=birlashtir(en,[]).length;x.className='ha';x.textContent=`Tayyor: ${n} ta gap topildi.`;b.disabled=false;return en}

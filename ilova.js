@@ -15,8 +15,11 @@ function srt(s){const n=x=>x.replace(',','.').split(':').reduce((a,b)=>a*60+ +b,
   const [a,b]=l[i].split('-->').map(x=>n(x.trim().split(/\s+/)[0])),t=l.slice(i+1).join(' ').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();if(t&&b>a)r.push({a,b,t})}
  return r.sort((x,y)=>x.a-y.a)}
 /* YouTube'ning "Show transcript" oynasidan ko'chirilgan matn: "0:05" va undan keyin gap */
-function transkript(s){const r=[];for(let l of s.replace(/\r/g,'').split('\n')){l=l.trim();if(!l||/^(\d+\s+(hours?|minutes?|seconds?|час\S*|минут\S*|секунд\S*|soat|daqiqa|soniya|sekund),?\s*)+$/i.test(l))continue;
-  const m=l.match(/^((?:\d+:)?\d{1,2}:\d{2})(?:\s+(.*))?$/);if(m)r.push({a:m[1].split(':').reduce((a,b)=>a*60+ +b,0),t:m[2]||''});else if(r.length)r.at(-1).t+=' '+l}
+/* Nusxa olinganda YouTube vaqt, uning o'qilishi va gapni yopishtirib yuboradi: "3:453 минуты 45 секундthere are". O'qilishi vaqtga teng bo'lsagina olib tashlanadi */
+function belgisiz(l,a){let s=l,n=0,k=0;for(;!k||n<a;k++){const m=s.match(/^[\s,]*(\d+)\s*(час[а-яё]*|минут[а-яё]*|секунд[а-яё]*|soat|daqiqa|minut(?!e)|soniya|sekund|hour|minute|second)/i);if(!m)break;s=s.slice(m[0].length);if(/^(hour|minute|second)$/i.test(m[2])&&+m[1]!==1)s=s.replace(/^s/i,'');n+=m[1]*(/^(час|soat|hour)/i.test(m[2])?3600:/^(мин|daq|min)/i.test(m[2])?60:1)}return k&&n===a?s.trim():l}
+function transkript(s){const r=[];let yangi=false;for(let l of s.replace(/\r/g,'').split('\n')){l=l.trim();if(!l||/^(эпизод|глава|раздел|chapter|bo'lim|bob|qism) \d+: /i.test(l))continue;
+  const m=l.match(/^((?:\d+:)?\d{1,2}:[0-5]\d)(.*)$/);if(m){const a=m[1].split(':').reduce((a,b)=>a*60+ +b,0),t=m[2].trim();r.push({a,t:belgisiz(t,a)});yangi=!t;continue}
+  const o=r.at(-1);if(!o)continue;if(yangi){yangi=false;l=belgisiz(l,o.a)}else if(/[а-яё]/i.test(l)&&!/[a-z]/i.test(l)&&/[a-z]/i.test(o.t))continue;o.t+=' '+l}
  const q=r.filter(x=>x.t=x.t.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim());q.forEach((x,i)=>{const k=q[i+1];const uz=x.a+2+x.t.split(' ').length*.6;x.b=k&&k.a>x.a?Math.min(k.a,uz):uz});return q}
 const oqi=s=>s.includes('-->')?srt(s):transkript(s);
 function ytId(h){const m=h.trim().match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)||h.trim().match(/^([\w-]{11})$/);return m&&m[1]}
