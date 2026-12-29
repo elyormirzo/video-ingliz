@@ -1,33 +1,5 @@
-// Namuna darslar: matn o'zimizniki, ovozni brauzer o'qiydi. [inglizcha, o'zbekcha]
 // YouTube darsi: {id,nom,daraja,yt:'VIDEO_ID',q:[{a:boshi,b:oxiri,en,uz}]}
-const NAMUNA=[
-{id:'kafe',nom:'Kafeda buyurtma',daraja:'A1',m:[
-["Hi! What can I get for you?","Salom! Sizga nima beray?"],
-["Can I have a coffee, please?","Bitta qahva bera olasizmi?"],
-["Sure. Would you like milk in it?","Albatta. Sut qo'shaymi?"],
-["Yes, but no sugar, thank you.","Ha, lekin shakarsiz, rahmat."],
-["Anything to eat with that?","Yoniga yeydigan biror narsa ham olasizmi?"],
-["The apple cake looks delicious.","Olmali pirog juda mazali ko'rinyapti."],
-["That's five dollars in total.","Hammasi bo'lib besh dollar."],
-["Here you are. Keep the change.","Marhamat. Qaytimi kerak emas."]]},
-{id:'dost',nom:"Do'st bilan yarashish",daraja:'A2',m:[
-["You didn't answer my messages yesterday.","Kecha xabarlarimga javob bermading."],
-["I know, and I'm really sorry.","Bilaman, chin dildan uzr so'rayman."],
-["I was worried about you.","Sendan xavotir oldim."],
-["I had a bad day and I turned off my phone.","Kunim yomon o'tdi va telefonimni o'chirib qo'ydim."],
-["You can always talk to me.","Men bilan har doim gaplashishing mumkin."],
-["Thank you. That means a lot.","Rahmat. Bu men uchun juda muhim."],
-["Let's go for a walk and forget about it.","Kel, sayr qilaylik-da, buni unutaylik."]]},
-{id:'suhbat',nom:'Ish suhbati',daraja:'B1',m:[
-["Thanks for coming in. Tell me a little about yourself.","Kelganingiz uchun rahmat. O'zingiz haqingizda biroz gapirib bering."],
-["I've been working as a designer for three years.","Uch yildan beri dizayner bo'lib ishlayman."],
-["What do you enjoy most about your job?","Ishingizda sizga eng ko'p nima yoqadi?"],
-["I like solving problems that people face every day.","Odamlar har kuni duch keladigan muammolarni hal qilishni yoqtiraman."],
-["Why did you decide to leave your last company?","Nega oldingi kompaniyangizdan ketishga qaror qildingiz?"],
-["I felt ready for a bigger challenge.","O'zimni kattaroq sinovga tayyor his qildim."],
-["When would you be able to start?","Qachondan ish boshlay olasiz?"],
-["I could start at the beginning of next month.","Keyingi oyning boshidan boshlay olaman."]]}
-].map(d=>{let t=.3;return{...d,q:d.m.map(([en,uz])=>{const a=t;t+=1+en.length*.07;return{a,b:t,en,uz}})}});
+const NAMUNA=[];
 // Haqiqiy video darslar. boshi/oxiri: videoning o'ynaladigan qismi (soniya)
 NAMUNA.unshift(
 {id:'voa1',nom:'Tanishuv: Anna va Pit',daraja:'A1',yt:'heycg7D5VZw',boshi:200,oxiri:230,
@@ -238,6 +210,45 @@ NAMUNA.splice(1,0,...[
 [65.4,67.6,"They are rodeo clowns.","Ular rodeo masxarabozlari."],
 [68,72.2,"What do rodeo clowns do?","Rodeo masxarabozlari nima qiladi?"],
 [72.2,76.7,"They make jokes at a rodeo. People laugh.","Ular rodeoda hazil qilishadi. Odamlar kulishadi."]]}].map(({m,q,...d})=>({...d,daraja:'A1',manba:{nom:'VOA Learning English',url:`https://learningenglish.voanews.com/a/${m}.html`},q:q.map(([a,b,en,uz])=>({a,b,en,uz}))})));
+// A1: 21- va 23-darslar
+NAMUNA.push(...[
+{id:"voa23",nom:"Ko'chada tushlik",daraja:"A1",yt:"DzaLlp_kG6c",boshi:116,oxiri:171,m:"lets-learn-english-lesson-23-what-do-you-want/3413753",q:[
+[116.05,119.5,"Okay, Jonathan, you will buy the first dish.","Xo'p, Jonatan, birinchi taomni sen olasan."],
+[119.9,122.6,"Here is $10. Surprise us!","Mana 10 dollar. Bizni hayratda qoldir!"],
+[123.15,126,"Okay, I'll be back in 15 minutes.","Xo'p, 15 daqiqada qaytaman."],
+[128,130,"What country do I want to visit?","Qaysi mamlakatga borsam ekan?"],
+[130.85,135.7,"Anna, you pick the second country. Here is $10.","Anna, ikkinchi mamlakatni sen tanla. Mana 10 dollar."],
+[136.9,138.05,"I want chicken.","Men tovuq xohlayman."],
+[138.05,142.6,"The food truck, over there, has great chicken.","Anavi yerdagi ovqat furgonida zo'r tovuq bor."],
+[142.7,143.9,"Awesome!","Ajoyib!"],
+[146,149.1,"After you buy your food, meet me here.","Ovqatni olganingdan keyin shu yerda uchrashamiz."],
+[151.7,153.3,"Excuse me, I'll have the shrimp.","Kechirasiz, menga krevetka bering."],
+[155.5,156.8,"Oh, you're out of shrimp.","E, krevetka tugabdi-da."],
+[158.55,161.1,"Okay, I'll have the beef then.","Xo'p, unda mol go'shtlisini olaman."],
+[161.1,162.9,"I want the chicken dish.","Menga tovuqli taom kerak."],
+[162.95,164,"We're out of chicken.","Tovuq tugadi."],
+[164,165.9,"You're out of chicken.","Tovuq tugabdi."],
+[165.95,167.3,"Yep.","Ha."],
+[167.4,169.5,"I'll try another food truck. Thanks!","Boshqa furgonga borib ko'raman. Rahmat!"],
+[169.5,170.6,"You're welcome.","Arzimaydi."]]},
+{id:"voa21",nom:"Ziyofatga taklif",daraja:"A1",yt:"A9lwBqNZEh8",boshi:113,oxiri:207,m:"lets-learn-english-lesson-21-can-you-come-to-the-party/3406732",q:[
+[113.85,119,"But you have to take the test during the day, don't you?","Lekin imtihonni kunduzi topshirasan-ku, shunday emasmi?"],
+[119.05,120,"Yes.","Ha."],
+[120.3,122,"The party is at night.","Ziyofat esa kechqurun."],
+[123.05,127.4,"Oh. Then I can come with you to the party on Saturday night.","E, unda shanba kuni kechqurun sen bilan ziyofatga bora olaman."],
+[127.85,132.25,"Great! I have to help my friend with the party. Can you help me?","Zo'r! Ziyofatda dugonamga yordam berishim kerak. Menga yordam bera olasanmi?"],
+[132.3,133.8,"Sure. That sounds like fun.","Albatta. Qiziq bo'ladiganga o'xshaydi."],
+[134.4,137.6,"Everyone has to bring something or do something.","Hamma biror narsa olib kelishi yoki biror narsa qilishi kerak."],
+[138.1,141.85,"You can bring food, or you can perform.","Sen ovqat olib kelishing yoki sahnaga chiqishing mumkin."],
+[141.85,143.9,"Really, I can perform?","Rostdanmi, sahnaga chiqsam bo'ladimi?"],
+[144.75,147.6,"You can! Can you?","Bo'ladi! Qo'lingdan keladimi?"],
+[148.1,151.9,"Yes! I can recite poetry.","Ha! Men she'r ayta olaman."],
+[162.6,167,"In this country, nobody recites poetry at parties.","Bu mamlakatda ziyofatlarda hech kim she'r aytmaydi."],
+[168.05,171.4,"Um, can you do anything else?","Hmm, boshqa biror narsa qila olasanmi?"],
+[173.2,176.7,"Hmm, yes. I can do a card trick.","Hmm, ha. Men karta bilan fokus ko'rsata olaman."],
+[192.4,195.6,"Anna, maybe you can just bring food.","Anna, balki shunchaki ovqat olib kelarsan."],
+[196.3,200.8,"No, I can't cook. And I really want to perform.","Yo'q, men ovqat pishirolmayman. Sahnaga chiqishni esa juda xohlayman."],
+[202.05,206.7,"You know, there is one thing I can do.","Bilasanmi, bitta narsa qo'limdan keladi."]]}].map(({m,q,...d})=>({...d,manba:{nom:'VOA Learning English',url:`https://learningenglish.voanews.com/a/${m}.html`},q:q.map(([a,b,en,uz])=>({a,b,en,uz}))})));
 // A2: VOA "Let's Learn English" 2-daraja. q: [boshi, oxiri, inglizcha, o'zbekcha]
 NAMUNA.push(...[
 {id:"a2ish",nom:"Ishxonadagi mish-mish",yt:'4XaAE5NRHVM',boshi:49,oxiri:138,m:'lets-learn-english-level-2-lesson1/3960391',q:[
@@ -357,3 +368,24 @@ NAMUNA.push(...[
 [277.94,279.58,"Great. Let's get our equipment on.","Zo'r. Keling, jihozlarimizni kiyamiz."],
 [279.58,282.17,"Wait! Wait! I'm not ready! I'm not calm. I'm nervous!","Shoshmang! Shoshmang! Tayyor emasman! Xotirjam emasman. Asabiylashyapman!"],
 [282.35,284.3,"Give me one minute to be calm.","Tinchlanishim uchun bir daqiqa bering."]]}].map(({m,q,...d})=>({...d,daraja:'A2',manba:{nom:'VOA Learning English',url:`https://learningenglish.voanews.com/a/${m}.html`},q:q.map(([a,b,en,uz])=>({a,b,en,uz}))})));
+// B1: 2-daraja, 2-dars
+NAMUNA.push(...[
+{id:"b1suhbat",nom:"Ish suhbati",daraja:"B1",yt:"xokbf-np33Q",boshi:194,oxiri:279,m:"lets-learn-english-level-2-lesson-2/3960471",q:[
+[194.1,196,"Thanks for coming in, Pete.","Kelganingiz uchun rahmat, Pit."],
+[197,199.2,"Thanks for the opportunity, Ms. Weaver.","Imkoniyat uchun rahmat, Uiver xonim."],
+[199.6,205.9,"I need to find out if you have the skills for this job.","Bu ish uchun ko'nikmalaringiz bor-yo'qligini bilishim kerak."],
+[207.2,211.7,"And I want you to be completely honest.","Va butunlay rostgo'y bo'lishingizni xohlayman."],
+[214.9,215.35,"Okay.","Xo'p."],
+[215.35,218.6,"First, let's talk about your personal skills.","Avval shaxsiy ko'nikmalaringiz haqida gaplashaylik."],
+[219.4,223.5,"Pete, are you a people person?","Pit, siz odamlar bilan til topisha olasizmi?"],
+[224.5,231.2,"Well, okay, sometimes I think people talk too much.","Xo'sh, ba'zan menimcha odamlar juda ko'p gapiradi."],
+[231.8,237.5,"Pete, what work of yours are you most proud of?","Pit, qaysi ishingiz bilan eng ko'p faxrlanasiz?"],
+[237.9,242.7,"Last year, I locked myself in a cabin and wrote a book.","O'tgan yili bir kulbaga qamalib olib, kitob yozdim."],
+[243.65,246.2,"I didn't speak to anybody the entire time!","Shu vaqt ichida hech kim bilan gaplashmadim!"],
+[247.7,249.6,"It was the best two months of my life.","Bu hayotimdagi eng yaxshi ikki oy bo'ldi."],
+[250.9,254.6,"Okay. I think I've heard enough.","Xo'p. Menimcha, yetarlicha eshitdim."],
+[257.2,263,"Hey! Hey, Pete, how was the interview with Ms. Weaver?","Hey! Hey, Pit, Uiver xonim bilan suhbat qanday o'tdi?"],
+[263.4,269.6,"Well, she said I was grumpy and not good with people.","U meni badqovoq va odamlar bilan chiqisha olmaydi, dedi."],
+[270.8,271.8,"And?","Xo'sh?"],
+[272.2,274.7,"And, I got the job!","Va meni ishga olishdi!"],
+[274.85,277.9,"I knew it! Congratulations! Let's go celebrate.","Bilgandim! Tabriklayman! Ketdik, nishonlaymiz."]]}].map(({m,q,...d})=>({...d,manba:{nom:'VOA Learning English',url:`https://learningenglish.voanews.com/a/${m}.html`},q:q.map(([a,b,en,uz])=>({a,b,en,uz}))})));

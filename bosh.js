@@ -10,7 +10,7 @@ let bTan=null;try{bTan=JSON.parse(localStorage.vi_daraja||'null')}catch{}
 const profD=()=>tt.prof?.l||'',darajam=()=>bTan&&bTan.p===profD()?bTan.d:profD();
 const darajaQoy=d=>{bTan={d,p:profD()};try{localStorage.vi_daraja=JSON.stringify(bTan)}catch{}};
 /* Darslar mavzusi */
-const MAVZU={voa1:'Muloqot',voa2:'Muloqot',voa3:'Muloqot',dost:'Muloqot',voa5:'Uy va oila',voa10:'Uy va oila',voa12:'Uy va oila',voa6:'Shahar',voa11:'Shahar',kafe:'Shahar',voa7:'Ish',voa8:'Ish',suhbat:'Ish',a2ish:'Ish',a2qor:'Ish',a2sayohat:'Shahar',a2tosh:'Muloqot',a2asal:'Muloqot'},MIK={Muloqot:'gap','Uy va oila':'uyi',Shahar:'joy',Ish:'sumka'};
+const MAVZU={voa1:'Muloqot',voa2:'Muloqot',voa3:'Muloqot',voa5:'Uy va oila',voa10:'Uy va oila',voa12:'Uy va oila',voa6:'Shahar',voa11:'Shahar',voa7:'Ish',voa8:'Ish',b1suhbat:'Ish',voa23:'Shahar',voa21:'Muloqot',a2ish:'Ish',a2qor:'Ish',a2sayohat:'Shahar',a2tosh:'Muloqot',a2asal:'Muloqot'},MIK={Muloqot:'gap','Uy va oila':'uyi',Shahar:'joy',Ish:'sumka'};
 IK.gap='M4 5h16v11H10l-5 4v-4H4z';IK.joy='M12 21c-4-5-7-8-7-11a7 7 0 0 1 14 0c0 3-3 6-7 11zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z';IK.sumka='M4 8h16v11H4zM9 8V5h6v3M4 13h16';
 {const eski=och;och=d=>{if(tt.d!==d.id){tt.d=d.id;ttSaqla()}eski(d)}}
 const havola=(n,f)=>{const b=el('button','hv',n);b.type='button';b.append(ik('ong',16));b.onclick=f;return b};
