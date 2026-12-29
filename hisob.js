@@ -24,17 +24,23 @@ function hsTugma(){const b=$('hisob');b.classList.toggle('kirgan',!!hisob);b.rep
 const rasmi=()=>{const r=tt.prof?.r;return typeof r==='string'&&r.startsWith('data:image/jpeg;base64,')?r:''};
 function yuz(ism,r=rasmi()){const s=el('span','yuz',r?'':([...ism][0]||'').toUpperCase());if(r){const i=el('img');i.src=r;i.alt='';s.append(i)}return s}
 /* Rasm shu yerda 160x160 qilib kichraytiriladi, asl fayl hech qayerga yuborilmaydi */
-async function kichik(f){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const c=document.createElement('canvas'),n=Math.min(i.naturalWidth,i.naturalHeight);c.width=c.height=160;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,160,160);g.drawImage(i,(i.naturalWidth-n)/2,(i.naturalHeight-n)/2,n,n,0,0,160,160);return c.toDataURL('image/jpeg',.82)}finally{URL.revokeObjectURL(u)}}
+const rasmOch=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+async function kichik(f){let u='',i;try{
+  try{u=URL.createObjectURL(f);i=await rasmOch(u)}
+  catch{try{i=await createImageBitmap(f)}catch{i=await rasmOch(await new Promise((ok,no)=>{const o=new FileReader();o.onload=()=>ok(o.result);o.onerror=no;o.readAsDataURL(f)}))}}
+  const c=document.createElement('canvas'),e=i.naturalWidth||i.width,b=i.naturalHeight||i.height,n=Math.min(e,b);if(!n)throw 0;c.width=c.height=160;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,160,160);g.drawImage(i,(e-n)/2,(b-n)/2,n,n,0,0,160,160);return c.toDataURL('image/jpeg',.82)}finally{if(u)URL.revokeObjectURL(u)}}
 function profOch(yangi){const d=$('kir');d.className='';d.replaceChildren();if(!d.open)d.showModal();const p=tt.prof||{};let r=rasmi(),l=p.l||'A1',vq,nv=0;
  const f=el('form','prof'),i=el('input'),u=el('input'),h=el('p','x hol'),x=el('p','yoq'),R=el('div','q'),fl=el('input'),dj=el('div','darj'),di=el('p','x kichik'),lab=(t,e)=>{const q=el('label',0,t);q.append(e);return q};
- i.value=p.n||hisob?.ism||'';i.maxLength=40;i.required=true;i.autocomplete='given-name';u.value=hisob?.nom||'';u.maxLength=20;u.autocomplete='off';u.autocapitalize='none';u.spellcheck=false;h.setAttribute('aria-live','polite');x.setAttribute('role','alert');fl.type='file';fl.accept='image/*';fl.hidden=true;
+ i.value=p.n||hisob?.ism||'';i.maxLength=40;i.required=true;i.autocomplete='given-name';u.value=hisob?.nom||'';u.maxLength=20;u.autocomplete='off';u.autocapitalize='none';u.spellcheck=false;h.setAttribute('aria-live','polite');x.setAttribute('role','alert');fl.type='file';fl.accept='image/*';fl.setAttribute('aria-label','Rasm tanlash');
  const HOL={nom:"3-20 ta belgi: lotin harfi bilan boshlansin, raqam va _ mumkin.",band:'Bu username band.'},hol=(t,c)=>{h.textContent=t;h.className=(c||'x')+' hol'};
  u.oninput=()=>{const v=u.value=u.value.toLowerCase().replace(/^@/,'').replace(/\s/g,'');clearTimeout(vq);const n=++nv;if(!v||v===hisob?.nom)return hol('');if(!/^[a-z][a-z0-9_]{2,19}$/.test(v))return hol(HOL.nom);hol('Tekshirilyapti...');
   vq=setTimeout(()=>sora('nom',{nom:v,tekshir:true}).then(()=>n===nv&&hol("Bo'sh",'ha'),e=>n===nv&&hol(HOL[e.x]||"Tekshirib bo'lmadi, internetni ko'ring.",'yoq')),400)};
- const rch=()=>{const t=tugma('Rasm tanlash',()=>fl.click());R.replaceChildren(yuz(i.value||'M',r),t);if(r)R.append(tugma('Olib tashlash',()=>{r='';rch()}));R.querySelectorAll('button').forEach(b=>b.type='button')};rch();i.oninput=()=>{if(!r)rch()};
- fl.onchange=async()=>{const a=fl.files[0];fl.value='';if(!a)return;x.textContent='';try{r=await kichik(a);rch()}catch{x.textContent="Bu rasm ochilmadi. JPG yoki PNG rasm tanlang."}};
+ /* Rasm oynasini brauzerning o'zi ochadi (label ichidagi input): kod bilan ochish ayrim telefonlarda bloklanadi */
+ const rx=el('p','hol'),rt=el('label','t rsm'),rs=el('span',0,'Rasm tanlash');rx.setAttribute('aria-live','polite');rt.append(rs,fl);
+ const rch=()=>{R.querySelectorAll('.yuz,button').forEach(b=>b.remove());R.prepend(yuz(i.value||'M',r));if(!rt.isConnected)R.append(rt);if(r)R.append(tugma('Olib tashlash',()=>{r='';rch()}));R.querySelectorAll('button').forEach(b=>b.type='button')};rch();i.oninput=()=>{if(!r)rch()};
+ fl.onchange=async()=>{const a=fl.files[0];if(!a)return;rx.className='x hol';rx.textContent='Rasm tayyorlanyapti...';try{r=await kichik(a);rch();rx.textContent=''}catch{rx.className='yoq hol';rx.textContent="Bu rasm ochilmadi. JPG yoki PNG rasm tanlang."}fl.value=''};
  const dch=()=>{dj.replaceChildren(...['A1','A2','B1','B2','C1','C2'].map(n=>{const b=tugma(n,()=>{l=n;dch();dj.querySelector('[aria-pressed=true]').focus()});b.type='button';b.setAttribute('aria-pressed',n===l);return b}));di.textContent=l==='A1'?'':"Hozircha darslarimiz A1 darajasida. Ular takrorlash uchun ham foydali."};dch();dj.setAttribute('role','group');dj.setAttribute('aria-label','Darajangiz');
- const s=el('button','t a',yangi?'Saqlash va boshlash':'Saqlash');f.append(lab('Ism',i));if(hisob)f.append(lab('Username (ixtiyoriy)',u),h);f.append(R,fl,el('p','sar','Darajangiz'),dj,di,x,s);
+ const s=el('button','t a',yangi?'Saqlash va boshlash':'Saqlash');f.append(lab('Ism',i));if(hisob)f.append(lab('Username (ixtiyoriy)',u),h);f.append(R,rx,el('p','sar','Darajangiz'),dj,di,x,s);
  f.onsubmit=async e=>{e.preventDefault();const n=i.value.trim();if(!n)return i.focus();x.textContent='';s.disabled=true;clearTimeout(vq);nv++;
   try{if(hisob&&u.value!==(hisob.nom||'')){const j=await sora('nom',{nom:u.value});hisob.nom=j.nom;hsSaqla()}}catch(e){s.disabled=false;if(HOL[e.x]){hol(HOL[e.x],'yoq');u.focus()}else x.textContent="Saqlanmadi. Internetni tekshirib, qayta urinib ko'ring.";return}
   tt.prof={n,l,r,v:Date.now()};ttSaqla();hsTugma();d.close();if(!$('uy').hidden)uy()};
