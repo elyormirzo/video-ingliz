@@ -4,7 +4,7 @@ const kamHarakat=matchMedia('(prefers-reduced-motion:reduce)');
 /* Bo'lim almashganda sahifa silliq o'tadi; darsda esa kartadagi rasm videoga aylanadi.
    Ovoz yoki mikrofonni ishga tushiradigan tugmalarga tegilmaydi: ular bosilgan zahoti ishlashi kerak. */
 let otyapti=false;
-document.addEventListener('click',e=>{const b=e.target.closest?.('#yorliq button,#yon nav button[data-s],.ybr,.hv,.dars,.dvr,.nvb,#orqa,#lugorqa,#lugoch,#uy .shf button');
+document.addEventListener('click',e=>{const b=e.target.closest?.('#yorliq button,#yon nav button[data-s],.ybr,.hv,.dars,.dvr,.nvb,#tanla .t,#orqa,#lugorqa,#lugoch,#uy .shf button');
  if(!b||otyapti||!e.isTrusted||!document.startViewTransition||kamHarakat.matches)return;
  e.preventDefault();e.stopImmediatePropagation();const r=b.querySelector('.rasm');if(r)r.style.viewTransitionName='kadr';
  const t=document.startViewTransition(()=>{if(r)r.style.viewTransitionName='';if(r)$('ekran').style.viewTransitionName='kadr';otyapti=true;try{b.click()}finally{otyapti=false}});

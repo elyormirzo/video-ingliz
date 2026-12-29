@@ -46,7 +46,7 @@ function ytPleyer(d){let p,tayyor=false,yopiq=false,rate=1,ks=null,kp=false;cons
 /* --- Bosh sahifa --- */
 function uy(){P&&P.yop();P=null;navbat++;ttKarta();jimRec();$('dars').hidden=$('lugat').hidden=$('sozdars').hidden=true;$('uy').hidden=false;const mm=lug.filter(x=>x.k<=Date.now()).length;const lb=$('lugoch'),ls=el('i',mm?'bor':'',mm||lug.length);lb.replaceChildren(ik('kitob',18),el('b',0,"Lug'atim"),ls);lb.setAttribute('aria-label',`Lug'atim: ${lug.length} ta so'z`+(mm?`, ${mm} tasi takrorlashga tayyor`:''));lb.title=lb.getAttribute('aria-label');const r=$('royxat');r.replaceChildren();
  for(const d of[...ozim,...NAMUNA]){const g=el('div'),b=el('button','dars'),ra=el('span','rasm'),i=el('span','mal'),n=d.q.filter((_,k)=>tt.b[d.id+':'+k]).length;
-  if(d.yt){const m=el('img');m.alt='';m.loading='lazy';m.src='https://i.ytimg.com/vi/'+d.yt+'/mqdefault.jpg';m.onerror=()=>m.remove();ra.append(m)}
+  if(d.yt){const m=el('img');m.alt='';m.loading='lazy';m.src='https://i.ytimg.com/vi/'+d.yt+'/hqdefault.jpg';m.onerror=()=>m.remove();ra.append(m)}
   ra.append(el('span','dj',d.daraja),el('span','uzunl',vaqt((d.oxiri||d.q.at(-1).b)-(d.boshi||0))));i.append(el('b',0,d.nom),el('small',0,(d.yt?'Video':'Namuna')+', '+(n?`${n} / ${d.q.length} gap aytildi`:d.q.length+' ta gap')));if(n)i.append(chizgi(n/d.q.length));
   b.append(ra,i);b.onclick=()=>och(d);g.append(b);r.append(g);
   if(ozim.includes(d)){const x=el('button','t',"«"+d.nom+"» darsini o'chirish");x.style.marginTop='8px';b.style.height='auto';x.onclick=()=>{if(confirm("Dars o'chirilsinmi?")){ozim=ozim.filter(y=>y!==d);localStorage.vi_darslar=JSON.stringify(ozim);uy()}};g.append(x)}}}
@@ -123,12 +123,10 @@ function ketma(){let n=0,i=tt.kun.includes(sana())?0:1;while(tt.kun.includes(san
 function chizgi(f=bugun()/MAQSAD){const c=el('div','chiz'),i=el('i');i.style.width=Math.min(100,f*100)+'%';c.append(i);return c}
 function pill(){const k=ketma();document.querySelectorAll('.pill.kun').forEach(p=>{p.hidden=!k;p.replaceChildren(ik('olov',16),k+' kun')});document.querySelector('.pill.bug').textContent=`Bugun ${bugun()} / ${MAQSAD}`}
 function bahola(n,q,v,ok){const A=yoy(q.en),[s,f]=v.map(s=>[yoy(s),solishtir(A,yoy(s)).foiz]).sort((a,b)=>b[1]-a[1])[0];natija({en:q.en,uz:rejim==='tt'?'':q.uz},s,A);if(f>=OTISH)ok();else n.append(el('p',0,"Yana bir marta tinglab, sekinroq ayting."))}
-function ttKarta(){pill();const n=bugun(),k=ketma(),x=TT[tt.o]||TT[0],ra=el('span','rasm'),m=el('img'),ij=el('span','ijrob'),nq=el('div','nuq');
- $('ttoch').replaceChildren(ik('sha',22),el('span',0,n?'Davom etish':'Tinglab takrorla'));for(let i=0;i<MAQSAD;i++)nq.append(el('i',i<n?'b':''));
+function ttKarta(){pill();const n=bugun(),k=ketma(),x=TT[tt.o]||TT[0],nq=el('div','nuq'),bl=el('span','nbel'),m=el('span','nmt'),en=el('span','en');
+ $('ttoch').replaceChildren(ik('sha',20),el('span',0,n?'Davom etish':'Tinglab takrorla'));for(let i=0;i<MAQSAD;i++)nq.append(el('i',i<n?'b':''));
  $('kunlik').replaceChildren(nq,el('span',0,(n>=MAQSAD?`Bugungi maqsad bajarildi: ${n} ta gap`:`Bugun ${n} / ${MAQSAD} ta gap`)+(k?`. Ketma-ket ${k} kun`:'')));$('navbatdagi').setAttribute('aria-label',`Navbatdagi gap: ${x.q.en} ${x.q.uz}`);
- m.alt='';m.src='https://i.ytimg.com/vi/'+x.d.yt+'/hqdefault.jpg';m.onerror=()=>m.remove();ij.append(ik('ijro',26));ra.append(m,ij);const en=el('span','en'),es=el('span','eshit'),ov=el('span','ovoz');x.q.en.split(' ').forEach((w,i)=>{if(i)en.append(' ');const e=el('i',0,w);e.style.setProperty('--n',i);en.append(e)});
- for(let i=0;i<26;i++){const u=el('u');u.style.setProperty('--n',i);u.style.setProperty('--h',(.3+.7*Math.abs(Math.sin(i*1.7)*Math.cos(i*.6))).toFixed(2));ov.append(u)}
- es.append(ik('sha',20),ov);$('navbatdagi').replaceChildren(ra,en,el('span','uz',x.q.uz),es)}
+ x.q.en.split(' ').forEach((w,i)=>{if(i)en.append(' ');const e=el('i',0,w);e.style.setProperty('--n',i);en.append(e)});bl.append(ik('ijro',20));m.append(en,el('span','uz',x.q.uz));$('navbatdagi').replaceChildren(bl,m)}
 /* "I'm" va "I am" gapirganda bitta narsa: taqqoslashdan oldin yoyiladi */
 const yoy=s=>s.replace(/[’`]/g,"'").replace(/\blet's\b/gi,'let us').replace(/'m\b/gi,' am').replace(/'re\b/gi,' are').replace(/\b(it|he|she|who|how|what|where|that|there)'s\b/gi,'$1 is');
 function ttBelgi(k){if(tt.s!==sana()){tt.s=sana();tt.k=[]}if(!tt.k.includes(k))tt.k.push(k);if(!tt.kun.includes(tt.s))tt.kun=[...tt.kun,tt.s].slice(-400);tt.b[k]=1;ttSaqla()}
