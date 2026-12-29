@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Video ingliz: videodan ingliz tili</title>
+<title>Tinglab: videodan ingliz tili</title>
+<meta name="description" content="Tingla. Takrorla. Videolar orqali ingliz tili: ikki tilli subtitr, shadowing, diktant va lug'at.">
+<meta property="og:title" content="Tinglab: videodan ingliz tili"><meta property="og:description" content="Quloq tinglaydi, lab takrorlaydi. Videolar orqali ingliz tilini o'rganing.">
+<meta name="theme-color" content="#2b3bb8"><link rel="icon" href="belgi.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="belgi-180.png"><link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--fon:#f4f5f8;--qogoz:#fff;--matn:#171a2b;--xira:#61667c;--chiziq:#dcdfe8;--asos:#3346d3;--asosfon:#e9ecff;--soz:#b83b12;--ha:#167044;--yoq:#b3261e;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--fon:#11131d;--qogoz:#1a1d2b;--matn:#eef0f8;--xira:#a0a6bd;--chiziq:#2e3346;--asos:#a3afff;--asosfon:#262d52;--soz:#ffac7d;--ha:#74d6a1;--yoq:#ff9c94;color-scheme:dark}}
@@ -9,6 +12,7 @@
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--asos);outline-offset:2px}[hidden]{display:none!important}
 .ich{max-width:680px;margin:auto;padding:24px 16px 48px}h1{font-size:28px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}h2{font-size:18px;margin:32px 0 10px}p{margin:0 0 12px}.x{color:var(--xira)}
+.nishon{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;letter-spacing:-.03em;margin-bottom:24px}.nishon img{border-radius:11px}.nishon b{color:var(--soz)}
 .dars{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--qogoz);border:1px solid var(--chiziq);border-radius:12px;padding:14px;margin-bottom:10px;min-height:64px}
 .dars b,.dars small{display:block}.dars small{color:var(--xira)}.dars>span:nth-child(2){flex:1;min-width:0}
 .dj{font-weight:700;color:var(--asos);background:var(--asosfon);border-radius:8px;padding:6px 9px}
@@ -31,7 +35,8 @@ dialog{border:0;border-radius:16px 16px 0 0;background:var(--qogoz);color:var(--
 .yashirin{display:flex;flex-wrap:wrap;gap:6px}.yashirin span{border:1px dashed var(--xira);border-radius:7px;padding:3px 8px}
 .mashq{padding:10px 4px}.katta{font-size:22px;line-height:1.4;font-weight:600;margin:8px 0}.ha{color:var(--ha)}.yoq{color:var(--yoq)}.yoq.w2{text-decoration:line-through}#natija{min-height:52px}
 </style></head><body>
-<main class="ich" id="uy"><h1>Videodan ingliz tilini o'rganing</h1><p class="x">Tinglang, takrorlang, yozing. Har bir gapning o'zbekchasi yonida.</p>
+<main class="ich" id="uy"><div class="nishon"><img src="belgi.svg" alt="" width="44" height="44"><span>ting<b>lab</b></span></div>
+<h1>Quloq tinglaydi, lab takrorlaydi</h1><p class="x">Videodan ingliz tilini o'rganing. Har bir gapning o'zbekchasi yonida.</p>
 <button class="t" id="lugoch" style="margin:4px 0 16px"></button>
 <div id="royxat"></div>
 <h2>YouTube'dan dars qo'shish</h2>
@@ -40,7 +45,7 @@ dialog{border:0;border-radius:16px 16px 0 0;background:var(--qogoz);color:var(--
 <label for="fd">Daraja</label><select id="fd"><option>A1<option>A2<option selected>B1<option>B2<option>C1</select>
 <label for="fe">Inglizcha matn (vaqtlari bilan)</label><p class="x" style="margin:0 0 6px">Kompyuterda YouTube videosi ostidagi tavsifni ochib, "Show transcript"ni bosing va matnni ko'chiring. SRT va VTT ham bo'ladi.</p><textarea id="fe" required></textarea>
 <label for="fu">O'zbekcha subtitr (ixtiyoriy)</label><textarea id="fu"></textarea>
-<p id="fx" class="yoq" role="alert"></p><button class="t a">Darsni saqlash</button></form></main>
+<p id="fx" class="yoq" role="alert"></p><button class="t a">Darsni saqlash</button></form><p class="x" style="margin-top:32px">Tinglab YouTube videolari bilan ishlaydi.</p></main>
 <main class="ich" id="lugat" hidden><button class="t" id="lugorqa">Darslar</button><h1 style="margin-top:20px">Lug'atim</h1><div id="lugich"></div></main>
 <dialog id="varaq"></dialog>
 <section id="dars" hidden><div id="bosh"><button class="t" id="orqa">Darslar</button><b id="nom"></b></div>

@@ -1,4 +1,4 @@
-# video-ingliz
+# Tinglab
 
 Videodan ingliz tili: inglizcha–o'zbekcha darslar. Subtitr, Shadowing, Diktant va Bo'sh joy mashqlari.
 
