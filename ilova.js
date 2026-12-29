@@ -1,6 +1,6 @@
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const vaqt=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60|0).padStart(2,'0');
-const tok=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\b([a-z])-(?=[a-z]\b)/g,'$1').match(/[a-z0-9']+/g)||[];
+const tok=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\b([a-z])-(?=[a-z]\b)/g,'$1').replace(/\bd\.c\b\.?/g,'dc').replace(/(\d)-(?=\d)/g,'$1').match(/[a-z0-9']+/g)||[];
 let ozim=[];try{ozim=JSON.parse(localStorage.vi_darslar||'[]')}catch{}
 let lug=[];try{lug=JSON.parse(localStorage.vi_lugat||'[]')}catch{}
 const saqla=()=>{try{localStorage.vi_lugat=JSON.stringify(lug);return true}catch{return false}},KUN=864e5,ORALIQ=[0,1,3,7,16,35];
@@ -37,7 +37,7 @@ function ovozPleyer(d){let t=0,on=false,rate=1,gap=-1,gapir=false,kut=0,old=perf
 let ytApi;function ytYukla(){return ytApi||=new Promise((ok,no)=>{window.onYouTubeIframeAPIReady=ok;const s=el('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytApi=null;no()};document.head.append(s)})}
 function ytPleyer(d){let p,tayyor=false,yopiq=false,rate=1;const xato=m=>{if(!yopiq){const s=el('div','sahna');s.append(el('b',0,m));$('ekran').replaceChildren(s)}};
  $('ekran').replaceChildren(el('div'));const joy=$('ekran').firstChild;
- ytYukla().then(()=>{if(yopiq)return;p=new YT.Player(joy,{videoId:d.yt,playerVars:{playsinline:1,rel:0,cc_load_policy:0,...(d.boshi?{start:d.boshi}:{})},events:{onReady(){tayyor=true;p.setPlaybackRate(rate)},onError(){tayyor=false;xato("Bu video ochilmadi. Egasi boshqa saytlarda ko'rsatishni yopgan bo'lishi mumkin.")}}})},()=>xato("YouTube'ga ulanib bo'lmadi. Internetni tekshiring."));
+ ytYukla().then(()=>{if(yopiq)return;p=new YT.Player(joy,{videoId:d.yt,playerVars:{playsinline:1,rel:0,cc_load_policy:0,...(d.boshi?{start:Math.floor(d.boshi)}:{})},events:{onReady(){tayyor=true;p.setPlaybackRate(rate)},onError(){tayyor=false;xato("Bu video ochilmadi. Egasi boshqa saytlarda ko'rsatishni yopgan bo'lishi mumkin.")}}})},()=>xato("YouTube'ga ulanib bo'lmadi. Internetni tekshiring."));
  return{ol:()=>tayyor?p.getCurrentTime():0,on:()=>tayyor&&p.getPlayerState()===1,uzun:()=>d.oxiri||tayyor&&p.getDuration()||d.q.at(-1).b,play(){tayyor&&p.playVideo()},pause(){tayyor&&p.pauseVideo()},yashir(){},seek(x){tayyor&&p.seekTo(x,true)},tez(r){rate=r;tayyor&&p.setPlaybackRate(r)},tik(){if(d.oxiri&&this.on()&&this.ol()>=d.oxiri)this.pause()},yop(){yopiq=true;tayyor&&p.destroy()}}}
 
 /* --- Bosh sahifa --- */
@@ -93,9 +93,9 @@ function mashq(j){if(rejim==='test')return test(j);const q=D.q[ix],m=el('div','m
  if(rejim==='dik'){const f=el('form'),i=el('input');i.setAttribute('aria-label','Eshitganingizni yozing');i.placeholder='Eshitganingizni yozing';i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;const t=el('button','t a','Tekshirish');t.style.marginTop='8px';
   const W=tok(q.en);let och=0;const yp=el('p','yashirin'),yz=()=>yp.replaceChildren(...W.map((w,k)=>el('span',0,k<och?w:'•'.repeat(w.length))));yz();const yb=tugma("1 ta so'z ochish",()=>{och++;yz();if(och>=W.length)yb.disabled=true});yb.style.margin='8px 0 0 8px';
   f.append(yp,i,t,yb);f.onsubmit=e=>{e.preventDefault();if(i.value.trim())natija(q,i.value)};m.append(tb,f,n)}
- if(rejim==='bosh'){const w=q.en.split(' '),nom=w.map((x,i)=>[tok(x)[0]||'',i]).sort((a,b)=>b[0].length-a[0].length),[soz,o]=nom[0];
+ if(rejim==='bosh'){const w=q.en.split(' '),nom=w.map((x,i)=>[tok(x)[0]||'',i]).sort((a,b)=>/\d/.test(a[0])-/\d/.test(b[0])||b[0].length-a[0].length),[soz,o]=nom[0];
   const p=el('p','katta');w.forEach((x,i)=>{if(i)p.append(' ');p.append(el('span',i===o?'bosh':'',i===o?'_____':x))});m.append(p);if(uzk&&q.uz)m.append(el('p','x',q.uz));
-  const h=[...new Set(D.q.flatMap(x=>tok(x.en)))].filter(x=>x!==soz&&!tok(q.en).includes(x)).sort((a,b)=>Math.abs(a.length-soz.length)-Math.abs(b.length-soz.length)).slice(0,3);
+  const h=[...new Set(D.q.flatMap(x=>tok(x.en)))].filter(x=>x!==soz&&!/\d/.test(x)&&!tok(q.en).includes(x)).sort((a,b)=>Math.abs(a.length-soz.length)-Math.abs(b.length-soz.length)).slice(0,3);
   const v=el('div','q');[soz,...h].sort().forEach(x=>v.append(tugma(x,e=>{if(x===soz){p.querySelector('.bosh').textContent=w[o];p.querySelector('.bosh').className='ha';n.replaceChildren(el('b','ha',"To'g'ri!"));v.querySelectorAll('button').forEach(b=>b.disabled=true)}else{e.target.disabled=true;n.replaceChildren(el('b','yoq',"Bu emas. Yana tinglab ko'ring."))}})));m.append(tb,v,n)}
  const nav=el('div','q'),o=tugma('Oldingi',()=>ot(-1)),k=tugma('Keyingi',()=>ot(1));o.disabled=!ix;k.disabled=ix===D.q.length-1;nav.append(o,k);m.append(nav);j.append(m)}
 function ot(n){rec&&rec.abort();ix+=n;chiz();gap(ix)}
