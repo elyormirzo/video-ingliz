@@ -19,7 +19,7 @@ async function sinx2(){if(!hisob)return;try{for(let i=0;i<4;i++){
   hisob.v=r.versiya;hsSaqla();if(!hisob.iflos)return;
   const n=oz;try{const s=await sora('saqla',{malumot:{lug,tt},versiya:hisob.v});if(!hisob)return;hisob.v=s.versiya;if(n===oz)hisob.iflos=0;hsSaqla();if(n===oz)return}catch(e){if(e.x!=='eski')throw e}}
  }catch(e){if(e.x==='sessiya'){hisob=null;hsSaqla();hsTugma()}throw e}}
-function hsTugma(){const b=$('hisob');b.classList.toggle('kirgan',!!hisob);b.replaceChildren(hisob&&rasmi()?yuz(''):ik('odam',18),el('b',0,hisob?tt.prof?.n||hisob.ism||'Hisobim':'Kirish'));b.title=hisob?'Hisobim':"Kirish: natijalarni saqlash";b.setAttribute('aria-label',b.title);if(yorliq==='men'&&!$('uy').hidden)natijalar()}
+function hsTugma(){const b=$('hisob');b.classList.toggle('kirgan',!!hisob);b.replaceChildren(hisob&&rasmi()?yuz(''):ik('odam',18),el('b',0,hisob?tt.prof?.n||hisob.ism||'Hisobim':'Kirish'));b.title=hisob?'Hisobim':"Kirish: natijalarni saqlash";b.setAttribute('aria-label',b.title);if(yorliq==='men'&&!$('uy').hidden)natijalar();yonChiz()}
 /* --- Profil: ism, username, rasm, daraja --- */
 const rasmi=()=>{const r=tt.prof?.r;return typeof r==='string'&&r.startsWith('data:image/jpeg;base64,')?r:''};
 function yuz(ism,r=rasmi()){const s=el('span','yuz',r?'':([...ism][0]||'').toUpperCase());if(r){const i=el('img');i.src=r;i.alt='';s.append(i)}return s}
