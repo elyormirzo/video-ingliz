@@ -6,7 +6,7 @@ const vaqt=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60|0).padStart(2,'0');
 const tok=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\b([a-z])-(?=[a-z]\b)/g,'$1').replace(/\bd\.c\b\.?/g,'dc').replace(/(\d)-(?=\d)/g,'$1').replace(/\ba\.m\b\.?/g,"a'm").replace(/\bco-work/g,'cowork').match(/[a-z0-9']+/g)||[];
 let ozim=[];try{ozim=JSON.parse(localStorage.vi_darslar||'[]')}catch{}
 let lug=[];try{lug=JSON.parse(localStorage.vi_lugat||'[]')}catch{}
-const saqla=()=>{try{localStorage.vi_lugat=JSON.stringify(lug);return true}catch{return false}},KUN=864e5,ORALIQ=[0,1,3,7,16,35];
+const saqla=()=>{try{localStorage.vi_lugat=JSON.stringify(lug);window.ozgardi&&ozgardi();return true}catch{return false}},KUN=864e5,ORALIQ=[0,1,3,7,16,35];
 let D,P,rejim='sub',ix=0,uzk=true,oxirgi=-1,rec,navbat=0,uzh=1,halqa=false,kutH=0;
 
 /* --- Subtitr o'qish --- */
@@ -105,7 +105,7 @@ function eshit(n,ok){const bu=navbat;P.pause();tugash=null;rec&&rec.abort();cons
 /* --- Tinglab takrorla: bitta gapni eshitib, ovoz chiqarib qaytarish --- */
 const TT=NAMUNA.filter(d=>d.yt).flatMap(d=>d.q.map((q,i)=>({d,q,k:d.id+':'+i}))),MAQSAD=10,OTISH=60;
 let tt={o:0,b:{},s:'',k:[],kun:[]};try{tt={...tt,...JSON.parse(localStorage.vi_takror||'{}')}}catch{}
-const ttSaqla=()=>{try{localStorage.vi_takror=JSON.stringify(tt)}catch{}};
+const ttSaqla=()=>{try{localStorage.vi_takror=JSON.stringify(tt);window.ozgardi&&ozgardi()}catch{}};
 const sana=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
 const bugun=()=>tt.s===sana()?tt.k.length:0;
 function ketma(){let n=0,i=tt.kun.includes(sana())?0:1;while(tt.kun.includes(sana(i++)))n++;return n}
