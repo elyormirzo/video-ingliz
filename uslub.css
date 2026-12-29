@@ -95,3 +95,4 @@ dialog:focus-visible{outline:0}
 #ekran video{display:block;width:100%;height:100%;object-fit:contain;background:#000;cursor:pointer}.sahna .t{margin-top:12px;justify-self:center}.sahna span{overflow-wrap:anywhere}
 .fk{position:relative;overflow:hidden;cursor:pointer}.fk input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.fk:focus-within{outline:3px solid var(--asos);outline-offset:2px}.fhl{min-height:22px;font-weight:500;overflow-wrap:anywhere}.fhl:empty{display:none}#fayld details .t{display:inline-flex;align-items:center;gap:7px;margin:8px 0 14px;font-weight:500}
 .surish{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px;margin-bottom:8px;border-radius:16px;background:var(--fon);font-size:14.5px;text-align:center}.surish .t{flex:none;margin:0;min-height:40px;padding:0 14px}
+#menid{scroll-margin-top:88px}
