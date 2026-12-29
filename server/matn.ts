@@ -40,11 +40,11 @@ async function matn(b: Record<string, any>) {
   if (m) return m.en ? { en: m.en, uz: m.uz, s: 200 } : { x: "yoq", s: 404 };
   const kalit = Deno.env.get("SUPADATA_KEY");
   if (!kalit) return { x: "yopiq", s: 503 };
-  const [e] = typeof b.token === "string" && /^[0-9a-f]{64}$/.test(b.token) ? await sql`select odam from tl.sessiya where xesh = ${await imzo(b.token)} and oxirgi > now() - interval '180 days'` : [];
+  const [e] = typeof b.token === "string" && /^[0-9a-f]{64}$/.test(b.token) ? await sql`select s.odam, o.cheksiz from tl.sessiya s join tl.odam o on o.id = s.odam where s.xesh = ${await imzo(b.token)} and s.oxirgi > now() - interval '180 days'` : [];
   if (!e) return { x: "kirish", s: 401 };
   await sql`delete from tl.matn_kun where kun < (now() at time zone 'Asia/Tashkent')::date`;
   const [k] = await sql`insert into tl.matn_kun(odam, kun, n) values(${e.odam}, (now() at time zone 'Asia/Tashkent')::date, 1)
-    on conflict(odam, kun) do update set n = tl.matn_kun.n + 1 where tl.matn_kun.n < ${KUNIGA} returning n`;
+    on conflict(odam, kun) do update set n = tl.matn_kun.n + 1 where tl.matn_kun.n < ${KUNIGA} or ${e.cheksiz}::boolean returning n`; // cheksiz: sayt egasi, faqat oylik chegara qoladi
   if (!k) return { x: "kun", s: 429 };
   const kunQayt = () => sql`update tl.matn_kun set n = greatest(n - 1, 0) where odam = ${e.odam}`;
   const [o] = await sql`insert into tl.matn_oy(oy, n) values(date_trunc('month', now())::date, 1)
