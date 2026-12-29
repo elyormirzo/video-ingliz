@@ -106,7 +106,8 @@ higher|ˈhaɪər|balandroq|The plane went higher.|Samolyot balandroq ko'tarildi.
 /* Ko'rish sahifasi */
 let tomP=null;
 function tomYop(){const M=$('tomosha');if(!M.hidden){tomP=null;M.hidden=true;M.replaceChildren()}}
-function tomOch(d){P&&P.yop();P=null;$('uy').hidden=true;$('sozdars').hidden=$('lugat').hidden=true;const M=$('tomosha');M.hidden=false;scrollTo(0,0);D={id:d.id,q:[]};TEST[d.id]=d.t;navbat++;
+/* Odam shu videoni o'zi dars qilib qo'shgan bo'lsa, o'sha ochiladi: gaplar video ostida, tarjimasi bilan. Test ham qo'shiladi */
+function tomOch(d){const oz=ozim.find(x=>x.yt===d.yt);if(oz){tomYop();TEST[oz.id]=d.t;return och(oz)}P&&P.yop();P=null;$('uy').hidden=true;$('sozdars').hidden=$('lugat').hidden=true;const M=$('tomosha');M.hidden=false;scrollTo(0,0);D={id:d.id,q:[]};TEST[d.id]=d.t;navbat++;
  const tep=el('div','tmt'),o=el('button','ik'),f=el('iframe'),v=el('div','tmv'),chap=el('div','tmc'),man=el('p','x tmm','Video: '),a=el('a',0,"Netflix Jr., YouTube'dagi rasmiy kanal");o.type='button';o.append(ik('chap'));o.setAttribute('aria-label','Orqaga');o.onclick=uy;tep.append(o,el('h1',0,d.nom),el('span','dj',d.daraja));
  f.src=`https://www.youtube.com/embed/${d.yt}?cc_load_policy=1&cc_lang_pref=${d.cc}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;f.title=d.nom;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';v.append(f);a.href='https://www.youtube.com/watch?v='+d.yt;a.target='_blank';a.rel='noopener';man.append(a,". O'zbekcha subtitrni YouTube avtomatik tarjima qiladi, xatosi bo'lishi mumkin. TingLab Netflix bilan bog'liq emas.");
  /* Subtitrni YouTube pleyerining o'zi ko'rsatadi va tarjima qiladi: matn bizdan o'tmaydi. Pleyer buyruqni faqat video yurganda qabul qiladi */

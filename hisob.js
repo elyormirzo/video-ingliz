@@ -7,9 +7,9 @@ async function sora(amal,b={}){const r=await fetch(SERVER,{method:'POST',body:JS
  if(!r.ok){const e=new Error(j.x||'server');e.x=j.x;throw e}return j}
 /* Ikki qurilmadagi ma'lumot qo'shiladi, hech qaysi so'z yoki kun yo'qolmaydi */
 function qosh2(m){if(!m)return;for(const s of m.lug){const b=lug.find(x=>x.w===s.w);if(!b)lug.push(s);else if(s.k>b.k)Object.assign(b,s)}
- const s=m.tt;tt.b={...s.b,...tt.b};tt.sz={...s.sz,...tt.sz};if(s.sh)tt.sh={...s.sh,...tt.sh};if(s.vq){const v={...tt.vq};for(const k in s.vq){v[k]={...v[k]};for(const q in s.vq[k])v[k][q]=Math.max(v[k][q]||0,s.vq[k][q])}tt.vq=v}if((s.prof?.v||0)>(tt.prof?.v||0))tt.prof=s.prof;tt.kun=[...new Set([...(s.kun||[]),...tt.kun])].sort().slice(-400);
+ const s=m.tt;tt.b={...s.b,...tt.b};tt.sz={...s.sz,...tt.sz};if(s.sh)tt.sh={...s.sh,...tt.sh};if(s.vq){const v={...tt.vq};for(const k in s.vq){v[k]={...v[k]};for(const q in s.vq[k])v[k][q]=Math.max(v[k][q]||0,s.vq[k][q])}tt.vq=v}if((s.prof?.v||0)>(tt.prof?.v||0))tt.prof=s.prof;if(s.dr){const r={...tt.dr};for(const y in s.dr)if(!r[y]||s.dr[y].v>r[y].v)r[y]=s.dr[y];tt.dr=r}tt.kun=[...new Set([...(s.kun||[]),...tt.kun])].sort().slice(-400);
  if(s.s>tt.s){tt.s=s.s;tt.k=s.k;tt.o=s.o}else if(s.s===tt.s){tt.k=[...new Set([...s.k,...tt.k])];tt.o=Math.max(tt.o,s.o)}}
-const yoz2=()=>{try{localStorage.vi_lugat=JSON.stringify(lug);localStorage.vi_takror=JSON.stringify(tt)}catch{}if(!$('uy').hidden)uy();else pill()};
+const yoz2=()=>{try{localStorage.vi_lugat=JSON.stringify(lug);localStorage.vi_takror=JSON.stringify(tt)}catch{}if(!$('uy').hidden)uy();else pill();drSol()};
 /* saqla() va ttSaqla() har o'zgarishda chaqiradi */
 function ozgardi(){if(!hisob)return;oz++;hisob.iflos=1;hsSaqla();clearTimeout(hsKut);hsKut=setTimeout(()=>sinx().catch(()=>{}),2500)}
 function sinx(){return hsIsh||(hsIsh=sinx2().finally(()=>{hsIsh=null}))}
@@ -48,7 +48,7 @@ function profOch(yangi){const d=$('kir');d.className='';d.replaceChildren();if(!
 /* Hisobni o'chirish: alohida oynada tasdiqlanadi */
 function ochirOch(){const d=$('kir'),x=el('p','yoq'),h=tugma("Ha, o'chirilsin",async()=>{h.disabled=true;x.textContent='';try{clearTimeout(hsKut);await sora('ochir');hisob=null;hsSaqla();hsTugma();d.close();if(!$('uy').hidden)uy()}catch{h.disabled=false;x.textContent="O'chmadi. Internetni tekshirib, qayta urinib ko'ring."}});x.setAttribute('role','alert');d.className='';
  d.replaceChildren(el('h2',0,"Hisobni o'chirasizmi?"),el('p','x',"Serverdagi lug'at, natijalar va profilingiz butunlay o'chadi, qaytarib bo'lmaydi. Shu qurilmadagi nusxasi qoladi."),x,h,tugma('Bekor qilish',()=>d.close()));if(!d.open)d.showModal()}
-async function chiqish(b,x){b.disabled=true;x.textContent='';try{clearTimeout(hsKut);if(hisob.iflos)await sinx();if(hisob?.iflos)throw 0;await sora('chiq').catch(e=>{if(e.x!=='sessiya')throw e});hisob=null;hsSaqla();lug=[];tt={o:0,b:{},s:'',k:[],kun:[]};yoz2();hsTugma();$('kir').close()}catch{b.disabled=false;if(!hisob)return hsOch();x.textContent="Internet yo'q. Oxirgi natijalar saqlanmay qolmasligi uchun keyinroq chiqing."}}
+async function chiqish(b,x){b.disabled=true;x.textContent='';try{clearTimeout(hsKut);if(hisob.iflos)await sinx();if(hisob?.iflos)throw 0;await sora('chiq').catch(e=>{if(e.x!=='sessiya')throw e});hisob=null;hsSaqla();ozim=ozim.filter(d=>!(d.av&&tt.dr?.[d.yt]));try{localStorage.vi_darslar=JSON.stringify(ozim)}catch{}lug=[];tt={o:0,b:{},s:'',k:[],kun:[]};yoz2();hsTugma();$('kir').close()}catch{b.disabled=false;if(!hisob)return hsOch();x.textContent="Internet yo'q. Oxirgi natijalar saqlanmay qolmasligi uchun keyinroq chiqing."}}
 /* Profil menyusi: ketma-ket kunlar, takrorlash, so'zlar yo'li, taklif, sozlamalar */
 function menyu(d){const ism=tt.prof?.n||hisob.ism||'Hisobim',n=ketma(),ng=[3,7,14,30,60,100,200,365].find(k=>k>n)||n+100,tk=takror().length,yop=()=>d.close(),bor=(y,f)=>()=>{yop();yorliq=y;uy();scrollTo(0,0);f&&f()};d.className='menyu';
  const t=el('button','mt'),tm=el('span');tm.append(el('b',0,ism),el('small',0,"Profilni ko'rish"));t.append(yuz(ism),tm);t.onclick=bor('men');
@@ -75,3 +75,14 @@ function hsOch(e){const d=$('kir'),yop=tugma('Yopish',()=>d.close());d.className
  d.append(lg,h,p,f,x,el('p','x ajrat',"Kodingiz yo'qmi?"),bot,el('p','x kichik',"Kirish ixtiyoriy: darslar kirmasdan ham ochiq. Kirsangiz, lug'at va natijalaringiz boshqa qurilmada ham ko'rinadi."),yop);i.focus()}
 $('hisob').onclick=hsOch;hsTugma();uy();sinx().catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!hisob)return;if(document.hidden){if(hisob.iflos)sinx().catch(()=>{})}else if(Date.now()-hsVaqt>3e4)sinx().catch(()=>{})});
+/* --- O'zi qo'shgan YouTube darslari qurilmalar orasida. Hisobda faqat ro'yxat turadi (tt.dr: video raqami, nomi, bo'limi), matnni har bir qurilma o'zi oladi. Fayldan va qo'lda qo'yilgan matndan yasalganlari qurilmada qoladi --- */
+function drBelgi(d,och){if(!d.av||!d.yt)return;tt.dr={...tt.dr,[d.yt]:och?{v:Date.now(),x:1}:{v:Date.now(),i:d.id,n:d.nom,k:d.kanal,d:d.daraja,...(d.bolim?{b:d.bolim}:{})}};ttSaqla()}
+let drIsh=0;
+async function drSol(){if(drIsh)return;drIsh=1;try{const R=tt.dr||{},yangi=[];let oz=ozim.filter(d=>!(d.av&&R[d.yt]?.x)),uzg=oz.length!==ozim.length;
+  for(const d of oz){const r=R[d.yt];if(d.av&&r&&(r.b||'')!==(d.bolim||'')){if(r.b)d.bolim=r.b;else delete d.bolim;uzg=true}}
+  const kerak=Object.entries(R).filter(([y,r])=>!r.x&&/^[\w-]{11}$/.test(y)&&!ozim.some(d=>d.yt===y));
+  for(let i=0;i<kerak.length;i+=3)yangi.push(...(await Promise.all(kerak.slice(i,i+3).map(async([yt,r])=>{try{const j=await matnSo({amal:'matn',yt}),q=birlashtir(tozaQ(j.en.map(([a,t])=>({a,t}))),uzQ(j.uz));return q.length?{id:r.i,yt,kanal:r.k||'',nom:r.n||'Mening videom',daraja:r.d||'B1',...(r.b?{bolim:r.b}:{}),av:1,q}:null}catch{return null}}))).filter(Boolean));
+  if(!uzg&&!yangi.length)return;const bor=new Set(yangi.map(d=>d.yt));oz=[...ozim.filter(d=>!(d.av&&tt.dr?.[d.yt]?.x)&&!bor.has(d.yt)),...yangi.filter(d=>tt.dr?.[d.yt]&&!tt.dr[d.yt].x)].sort((a,b)=>(+b.id.slice(1)||0)-(+a.id.slice(1)||0));
+  localStorage.vi_darslar=JSON.stringify(oz);ozim=oz;if(!$('uy').hidden)uy()}catch{/* joy yetmasa yoki internet uzilsa, keyingi safar */}finally{drIsh=0}}
+for(const d of[...ozim].reverse())if(d.av&&d.yt&&!tt.dr?.[d.yt])drBelgi(d);
+drSol();

@@ -15,7 +15,7 @@ $('havola').onsubmit=async e=>{e.preventDefault();const h=$('fh').value.trim(),y
 /* Matnni server oladi. Tarjima keyin qo'shilsa, saqlangan darsga o'zi tushadi */
 const MATN='https://qdfpxafkpxixwlbilyil.supabase.co/functions/v1/tinglab-matn',uzQ=u=>(u||[]).map(([a,b,t])=>({a,b,t})),darajaH=()=>['A1','A2','B1','B2','C1','C2'].includes(profD())?profD():'B1';
 async function matnSo(b){const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);try{const r=await fetch(MATN,{method:'POST',body:JSON.stringify(b),signal:c.signal}),j=await r.json().catch(()=>({}));if(!r.ok)throw{x:j.x||'xizmat'};return j}finally{clearTimeout(t)}}
-function darsQosh(x){const d={id:'y'+Date.now(),yt:yvid.yt,kanal:yvid.kanal,...x};try{localStorage.vi_darslar=JSON.stringify([d,...ozim])}catch{return false}ozim.unshift(d);if($('yangi').open)$('yangi').close();$('havola').reset();holatH();ochYangi=d;och(d);ochYangi=null;return true}
+function darsQosh(x){const d={id:'y'+Date.now(),yt:yvid.yt,kanal:yvid.kanal,...x};try{localStorage.vi_darslar=JSON.stringify([d,...ozim])}catch{return false}ozim.unshift(d);drBelgi(d);if($('yangi').open)$('yangi').close();$('havola').reset();holatH();ochYangi=d;och(d);ochYangi=null;return true}
 async function tarjimalar(){const k=ozim.filter(d=>d.av&&!d.q.some(q=>q.uz&&q.m));if(!k.length)return;const j=await matnSo({amal:'tarjima',yt:k.map(d=>d.yt).slice(0,50)});let n=0;for(const d of k){const m=j.q.find(x=>x.yt===d.yt);if(!m||d===D&&$('uy').hidden)continue;d.q=birlashtir(tozaQ(m.en.map(([a,t])=>({a,t}))),uzQ(m.uz));n++}
  if(n){try{localStorage.vi_darslar=JSON.stringify(ozim)}catch{}if(!$('uy').hidden)uy()}}
 setTimeout(()=>tarjimalar().catch(()=>{}),1500);
