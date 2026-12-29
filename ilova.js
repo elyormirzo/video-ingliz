@@ -4,6 +4,7 @@ const IK={kar:'M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 1
 function ik(n,o=20){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');for(const[k,v]of Object.entries({width:o,height:o,viewBox:'0 0 24 24',fill:['ijro','oldin','key'].includes(n)?'currentColor':'none',stroke:'currentColor','stroke-width':n==='tox'?4:2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))s.setAttribute(k,v);p.setAttribute('d',IK[n]);s.append(p);return s}
 const vaqt=s=>String(s/60|0).padStart(2,'0')+':'+String(s%60|0).padStart(2,'0');
 const tok=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/\b([a-z])-(?=[a-z]\b)/g,'$1').replace(/\bd\.c\b\.?/g,'dc').replace(/(\d)-(?=\d)/g,'$1').replace(/\ba\.m\b\.?/g,"a'm").replace(/\bco-work/g,'cowork').match(/[a-z0-9']+/g)||[];
+const muqova=d=>d.rasm||'https://i.ytimg.com/vi/'+d.yt+'/hqdefault.jpg';
 let ozim=[];try{ozim=JSON.parse(localStorage.vi_darslar||'[]')}catch{}
 let lug=[];try{lug=JSON.parse(localStorage.vi_lugat||'[]')}catch{}
 const saqla=()=>{try{localStorage.vi_lugat=JSON.stringify(lug);window.ozgardi&&ozgardi();return true}catch{return false}},KUN=864e5,ORALIQ=[0,1,3,7,16,35];
@@ -54,7 +55,7 @@ function ytPleyer(d){let p,tayyor=false,yopiq=false,rate=1,ks=null,kp=false;cons
 /* --- Bosh sahifa --- */
 function uy(){P&&P.yop();P=null;navbat++;ttKarta();jimRec();$('dars').hidden=$('lugat').hidden=$('sozdars').hidden=true;$('uy').hidden=false;const mm=lug.filter(x=>x.k<=Date.now()).length;const lb=$('lugoch'),ls=el('i',mm?'bor':'',mm||lug.length);lb.replaceChildren(ik('kitob',18),el('b',0,"Lug'atim"),ls);lb.setAttribute('aria-label',`Lug'atim: ${lug.length} ta so'z`+(mm?`, ${mm} tasi takrorlashga tayyor`:''));lb.title=lb.getAttribute('aria-label');const r=$('royxat');r.replaceChildren();
  for(const d of[...ozim,...NAMUNA]){const g=el('div'),b=el('button','dars'),ra=el('span','rasm'),i=el('span','mal'),n=d.q.filter((_,k)=>tt.b[d.id+':'+k]).length;
-  if(d.yt){const m=el('img');m.alt='';m.loading='lazy';m.src='https://i.ytimg.com/vi/'+d.yt+'/hqdefault.jpg';m.onerror=()=>m.remove();ra.append(m)}
+  if(d.yt){const m=el('img');m.alt='';m.loading='lazy';m.src=muqova(d);m.onerror=()=>m.remove();ra.append(m)}
   ra.append(el('span','dj',d.daraja),el('span','uzunl',vaqt((d.oxiri||d.q.at(-1).b)-(d.boshi||0))));i.append(el('b',0,d.nom),el('small',0,(d.yt?'Video':'Namuna')+', '+(n?`${n} / ${d.q.length} gap aytildi`:d.q.length+' ta gap')));if(n)i.append(chizgi(n/d.q.length));
   b.append(ra,i);b.onclick=()=>och(d);g.append(b);r.append(g);
   if(ozim.includes(d)){const x=el('button','t',"«"+d.nom+"» darsini o'chirish");x.style.marginTop='8px';b.style.height='auto';x.onclick=()=>{if(confirm("Dars o'chirilsinmi?")){ozim=ozim.filter(y=>y!==d);localStorage.vi_darslar=JSON.stringify(ozim);uy()}};g.append(x)}}}

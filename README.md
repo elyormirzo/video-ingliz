@@ -10,6 +10,7 @@ python3 -m http.server 8000
 
 - `index.html`: sahifa va uslub
 - `darslar.js`: namuna darslar (fayl boshida YouTube darsi formati yozilgan)
+- `kino.js`: Multfilm va Kino bo'limlari (faqat ochiq litsenziyali filmlar), muqovalar `kino/` papkasida
 - `lugat.js`: namuna darslar lug'ati va test savollari
 - `ilova.js`: pleyerlar, subtitr o'qish va mashqlar
 
