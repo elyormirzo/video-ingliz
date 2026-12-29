@@ -141,7 +141,57 @@ same|seɪm|bir xil, o'sha|We go to the same school.|Biz bitta maktabda o'qiymiz.
 except|ɪkˈsept|dan tashqari|Everyone came except Ali.|Alidan tashqari hamma keldi.|🚫
 mate|meɪt|do'st, og'ayni|He is my best mate.|U mening eng yaqin do'stim.|🤝
 ahead|əˈhed|oldinda|There is a long road ahead.|Oldinda uzoq yo'l bor.|➡️
-luck|lʌk|omad|I wish you luck in the exam.|Imtihonda sizga omad tilayman.|🍀`,t:[["What are they watching?", ["A film", "A football game", "A race"], 1], ["Which team are Mum and Dad both on?", ["Purple", "Green", "Gold"], 2], ["Who is not on the gold team?", ["Mackenzie", "Mum", "Dad"], 0]]}
+luck|lʌk|omad|I wish you luck in the exam.|Imtihonda sizga omad tilayman.|🍀`,t:[["What are they watching?", ["A film", "A football game", "A race"], 1], ["Which team are Mum and Dad both on?", ["Purple", "Green", "Gold"], 2], ["Who is not on the gold team?", ["Mackenzie", "Mum", "Dad"], 0]]},
+{id:'mk5',yt:'myrwy3T_syI',nom:"Qorli sarguzasht",daraja:'A2',uz:279,film:'Yangi multfilmlar',asar:'Puffin Rock',kanal:'Netflix Jr.',e:'❄️',s:`snowflake|ˈsnoʊfleɪk|qor parchasi|A snowflake fell on my hand.|Qo'limga qor parchasi tushdi.|❄️
+storm|stɔːrm|bo'ron|The storm broke our window.|Bo'ron derazamizni sindirdi.|🌪️
+winter|ˈwɪntər|qish|It is very cold in winter.|Qishda juda sovuq bo'ladi.|☃️
+weather|ˈweðər|ob-havo|The weather is nice today.|Bugun ob-havo yaxshi.|🌦️
+deep|diːp|chuqur, qalin|The lake is very deep.|Ko'l juda chuqur.|🕳️
+feather|ˈfeðər|pat|I found a white feather.|Oq pat topib oldim.|🪶
+breakfast|ˈbrekfəst|nonushta|We eat eggs for breakfast.|Nonushtaga tuxum yeymiz.|🍳
+warm|wɔːrm|iliq, issiq|This coat is very warm.|Bu palto juda issiq.|🧥
+entrance|ˈentrəns|kirish joyi|The entrance is on the left.|Kirish joyi chap tomonda.|🚪
+cosy|ˈkoʊzi|shinam|Their house is small but cosy.|Ularning uyi kichkina, lekin shinam.|🏡`,t:[["Why is the snow hard for Baba?", ["He is too small", "He is too old", "He is asleep"], 0], ["Where do the friends go to play?", ["To the beach", "To the pond", "To the cave"], 1], ["What happens suddenly?", ["It starts to rain", "The sun comes out", "A snow storm starts"], 2], ["How do they get home?", ["Through the burrows", "By boat", "They fly"], 0]]},
+{id:'mk6',yt:'QolyhjmbKfc',nom:"Qo'zichoqni qutqarish",daraja:'A2',uz:262,film:'Yangi multfilmlar',asar:'Puffin Rock',kanal:'Netflix Jr.',e:'🐑',s:`lamb|læm|qo'zichoq|The lamb is drinking milk.|Qo'zichoq sut ichyapti.|🐑
+meadow|ˈmedoʊ|o'tloq|Cows are eating grass in the meadow.|Sigirlar o'tloqda o't yeyapti.|🌾
+lost|lɔːst|adashgan, yo'qolgan|We were lost in the big city.|Biz katta shaharda adashib qoldik.|🗺️
+follow|ˈfɑːloʊ|ortidan yurmoq|Please follow me to the office.|Iltimos, ortimdan idoraga yuring.|👣
+curious|ˈkjʊriəs|qiziquvchan|My son is curious about everything.|O'g'lim hamma narsaga qiziqadi.|🤔
+nest|nest|uya (qushniki)|There is a nest in the tree.|Daraxtda qush uyasi bor.|🪺
+young|jʌŋ|yosh|She is too young to drive.|U mashina haydashga hali yosh.|👶
+alone|əˈloʊn|yolg'iz|My grandfather lives alone.|Bobom yolg'iz yashaydi.|🧍
+confused|kənˈfjuːzd|chalkashib qolgan|I am confused by this question.|Bu savol meni chalkashtirib qo'ydi.|😵‍💫
+quickly|ˈkwɪkli|tez|He finished his work quickly.|U ishini tez tugatdi.|⚡`,t:[["Who is lost at the beginning?", ["A puffin", "A lamb", "A frog"], 1], ["What does the lamb try to eat?", ["Mama's nest", "A fish", "A berry"], 0], ["Where do lambs live?", ["In the sea", "In a cave", "In the meadow"], 2], ["How does a lamb know its mom?", ["By the sound of her baa", "By her colour", "By her name"], 0]]},
+{id:'mk7',yt:'DTkkpbtWQIo',nom:"Shamol qo'shig'i",daraja:'A2',uz:235,film:'Yangi multfilmlar',asar:'Puffin Rock',kanal:'Netflix Jr.',e:'🌙',s:`wind|wɪnd|shamol|The wind is strong today.|Bugun shamol kuchli.|🌬️
+sing|sɪŋ|qo'shiq aytmoq|They sing in the car.|Ular mashinada qo'shiq aytishadi.|🎤
+voice|vɔɪs|ovoz|She has a beautiful voice.|Uning ovozi chiroyli.|🗣️
+whisper|ˈwɪspər|shivirlamoq|Don't whisper in class.|Darsda shivirlamang.|🤫
+grass|ɡræs|o't, maysa|The grass is wet in the morning.|Ertalab maysa ho'l bo'ladi.|🌿
+frog|frɔːɡ|qurbaqa|A green frog sat by the water.|Yashil qurbaqa suv bo'yida o'tirardi.|🐸
+midnight|ˈmɪdnaɪt|yarim tun|The train leaves at midnight.|Poyezd yarim tunda jo'naydi.|🕛
+noisy|ˈnɔɪzi|shovqinli|This street is very noisy.|Bu ko'cha juda shovqinli.|📢
+cave|keɪv|g'or|Bears sleep in a cave.|Ayiqlar g'orda uxlaydi.|🪨
+together|təˈɡeðər|birga|We cook dinner together.|Kechki ovqatni birga pishiramiz.|👭`,t:[["When does this story happen?", ["In the morning", "At night", "At lunch time"], 1], ["Who is whistling in the grass?", ["The wind", "A bird", "Baba"], 0], ["Which animal wants to sing too?", ["A whale", "A dog", "A frog"], 2], ["Where do they go swimming?", ["To the cave", "To the pond", "To the river"], 0]]},
+{id:'mk8',yt:'TU0-HHvUz7M',nom:"Dadamning eski xati",daraja:'B1',uz:163,film:'Yangi multfilmlar',cc:'en',av:1,asar:'Bluey',kanal:'Bluey',e:'✉️',s:`letter|ˈletər|xat|I wrote a letter to my friend.|Do'stimga xat yozdim.|✉️
+spell|spel|harflab yozmoq|How do you spell your name?|Ismingiz qanday yoziladi?|🔤
+birthday|ˈbɜːrθdeɪ|tug'ilgan kun|Her birthday is in May.|Uning tug'ilgan kuni may oyida.|🎂
+skateboard|ˈskeɪtbɔːrd|skeytbord|He rides his skateboard to the park.|U parkka skeytbordda boradi.|🛹
+driveway|ˈdraɪvweɪ|uy oldidagi yo'lak|The car is in the driveway.|Mashina uy oldidagi yo'lakda turibdi.|🛣️
+beak|biːk|tumshuq (qushniki)|The bird has a yellow beak.|Qushning tumshug'i sariq.|🐦
+shout|ʃaʊt|baqirmoq|You don't have to shout.|Baqirishingiz shart emas.|📣
+especially|ɪˈspeʃəli|ayniqsa|I love fruit, especially apples.|Mevani yaxshi ko'raman, ayniqsa olmani.|🍎
+disgusting|dɪsˈɡʌstɪŋ|jirkanch|This old milk smells disgusting.|Bu eski sutning hidi jirkanch.|🤢
+dinner|ˈdɪnər|kechki ovqat|What's for dinner tonight?|Bugun kechki ovqatga nima bor?|🍝`,t:[["Who wrote the letter?", ["Bluey", "Dad, when he was a boy", "A teacher"], 1], ["What was Conan?", ["A dog", "A friend", "A bird"], 2], ["What does the letter say about his mum's food?", ["It tastes disgusting", "It is the best", "It is too hot"], 0]]},
+{id:'mk9',yt:'HL_0OL7vZ44',nom:"Qora tuynuk",daraja:'A2',uz:419,film:'Yangi multfilmlar',cc:'en',asar:'Pocoyo',kanal:'Pocoyo English',e:'🕳️',s:`marble|ˈmɑːrbəl|shisha sharcha|The marble rolled under the bed.|Shisha sharcha karavot tagiga dumalab ketdi.|🔮
+hole|hoʊl|teshik|There is a hole in my sock.|Paypog'imda teshik bor.|⚫
+middle|ˈmɪdəl|o'rta|The table is in the middle of the room.|Stol xonaning o'rtasida.|🎯
+jump|dʒʌmp|sakramoq|Cats can jump very high.|Mushuklar juda baland sakray oladi.|🤸
+yellow|ˈjeloʊ|sariq|I like your yellow dress.|Sariq ko'ylagingiz menga yoqadi.|🟡
+paper|ˈpeɪpər|qog'oz|Write your name on the paper.|Ismingizni qog'ozga yozing.|📄
+balloon|bəˈluːn|havo shari|The red balloon flew away.|Qizil havo shari uchib ketdi.|🎈
+world|wɜːrld|dunyo|He wants to see the world.|U dunyoni ko'rmoqchi.|🌍
+rocket|ˈrɑːkɪt|raketa|The rocket went to the moon.|Raketa Oyga uchdi.|🚀
+magical|ˈmædʒɪkəl|sehrli|It was a magical evening.|Bu sehrli oqshom edi.|🪄`,t:[["What are they playing with?", ["Marbles", "Cards", "Dolls"], 0], ["What does the black marble make?", ["A river", "A black hole", "A house"], 1], ["What colour is Pato in the new world?", ["Yellow", "Blue", "Purple"], 2], ["What does Pocoyo use at the end?", ["A car", "A rocket", "A boat"], 1]]}
 ].map(d=>({film:'Trash Truck',kanal:'Netflix Jr.',e:'🚛',...d,cc:d.cc||'en-US',tur:'multfilm',s:d.s.split('\n').map(x=>{const[w,i,t,g,u,e]=x.split('|');IPA[w]??=i;LUGAT[w]??=t;return{w,t,g,u,e}})}));
 /* Ko'rish sahifasi */
 let tomP=null;
