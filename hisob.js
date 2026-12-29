@@ -7,7 +7,7 @@ async function sora(amal,b={}){const r=await fetch(SERVER,{method:'POST',body:JS
  if(!r.ok){const e=new Error(j.x||'server');e.x=j.x;throw e}return j}
 /* Ikki qurilmadagi ma'lumot qo'shiladi, hech qaysi so'z yoki kun yo'qolmaydi */
 function qosh2(m){if(!m)return;for(const s of m.lug){const b=lug.find(x=>x.w===s.w);if(!b)lug.push(s);else if(s.k>b.k)Object.assign(b,s)}
- const s=m.tt;tt.b={...s.b,...tt.b};tt.kun=[...new Set([...(s.kun||[]),...tt.kun])].sort().slice(-400);
+ const s=m.tt;tt.b={...s.b,...tt.b};tt.sz={...s.sz,...tt.sz};tt.kun=[...new Set([...(s.kun||[]),...tt.kun])].sort().slice(-400);
  if(s.s>tt.s){tt.s=s.s;tt.k=s.k;tt.o=s.o}else if(s.s===tt.s){tt.k=[...new Set([...s.k,...tt.k])];tt.o=Math.max(tt.o,s.o)}}
 const yoz2=()=>{try{localStorage.vi_lugat=JSON.stringify(lug);localStorage.vi_takror=JSON.stringify(tt)}catch{}if(!$('uy').hidden)uy();else pill()};
 /* saqla() va ttSaqla() har o'zgarishda chaqiradi */
@@ -19,7 +19,7 @@ async function sinx2(){if(!hisob)return;try{for(let i=0;i<4;i++){
   hisob.v=r.versiya;hsSaqla();if(!hisob.iflos)return;
   const n=oz;try{const s=await sora('saqla',{malumot:{lug,tt},versiya:hisob.v});if(!hisob)return;hisob.v=s.versiya;if(n===oz)hisob.iflos=0;hsSaqla();if(n===oz)return}catch(e){if(e.x!=='eski')throw e}}
  }catch(e){if(e.x==='sessiya'){hisob=null;hsSaqla();hsTugma()}throw e}}
-function hsTugma(){const b=$('hisob');b.classList.toggle('kirgan',!!hisob);b.replaceChildren(ik('odam',18),el('b',0,hisob?hisob.ism||'Hisobim':'Kirish'));b.title=hisob?'Hisobim':"Kirish: natijalarni saqlash";b.setAttribute('aria-label',b.title)}
+function hsTugma(){const b=$('hisob');b.classList.toggle('kirgan',!!hisob);b.replaceChildren(ik('odam',18),el('b',0,hisob?hisob.ism||'Hisobim':'Kirish'));b.title=hisob?'Hisobim':"Kirish: natijalarni saqlash";b.setAttribute('aria-label',b.title);if(yorliq==='men'&&!$('uy').hidden)natijalar()}
 function hsOch(){const d=$('kir'),yop=tugma('Yopish',()=>d.close());d.replaceChildren();if(!d.open)d.showModal();
  const lg=el('img');lg.src='belgi.svg?2';lg.alt='';lg.width=lg.height=56;const x=el('p','yoq');x.setAttribute('role','alert');
  if(hisob){const h=el('h2',0,hisob.ism||'Hisobim'),p=el('p','x',"Lug'atingiz va natijalaringiz hisobingizda saqlanadi. Boshqa qurilmada ham shu Telegram bilan kiring.");
@@ -37,5 +37,5 @@ function hsOch(){const d=$('kir'),yop=tugma('Yopish',()=>d.close());d.replaceChi
  i.onpaste=e=>{e.preventDefault();i.value=(e.clipboardData.getData('text').match(/\d/g)||[]).join('').slice(0,6);i.oninput()};
  const bot=el('a','t a botga','Botni ochish');bot.href=a.href;bot.target='_blank';bot.rel='noopener';
  d.append(lg,h,p,f,x,el('p','x ajrat',"Kodingiz yo'qmi?"),bot,el('p','x kichik',"Kirish ixtiyoriy: darslar kirmasdan ham ochiq. Kirsangiz, lug'at va natijalaringiz boshqa qurilmada ham ko'rinadi."),yop);i.focus()}
-$('hisob').onclick=hsOch;hsTugma();sinx().catch(()=>{});
+$('hisob').onclick=hsOch;hsTugma();uy();sinx().catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!hisob)return;if(document.hidden){if(hisob.iflos)sinx().catch(()=>{})}else if(Date.now()-hsVaqt>3e4)sinx().catch(()=>{})});

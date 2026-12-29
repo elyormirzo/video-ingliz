@@ -44,7 +44,7 @@ function ytPleyer(d){let p,tayyor=false,yopiq=false,rate=1,ks=null,kp=false;cons
  return{ol:()=>tayyor?p.getCurrentTime():0,on:()=>tayyor&&p.getPlayerState()===1,uzun:()=>d.oxiri||tayyor&&p.getDuration()||d.q.at(-1).b,play(){tayyor?p.playVideo():kp=true},pause(){tayyor?p.pauseVideo():kp=false},yashir(){},seek(x){tayyor?p.seekTo(x,true):ks=x},tez(r){rate=r;tayyor&&p.setPlaybackRate(r)},tik(){if(d.oxiri&&this.on()&&this.ol()>=d.oxiri)this.pause()},yop(){yopiq=true;tayyor&&p.destroy()}}}
 
 /* --- Bosh sahifa --- */
-function uy(){P&&P.yop();P=null;navbat++;ttKarta();jimRec();$('dars').hidden=$('lugat').hidden=true;$('uy').hidden=false;const mm=lug.filter(x=>x.k<=Date.now()).length;const lb=$('lugoch'),ls=el('i',mm?'bor':'',mm||lug.length);lb.replaceChildren(ik('kitob',18),el('b',0,"Lug'atim"),ls);lb.setAttribute('aria-label',`Lug'atim: ${lug.length} ta so'z`+(mm?`, ${mm} tasi takrorlashga tayyor`:''));lb.title=lb.getAttribute('aria-label');const r=$('royxat');r.replaceChildren();
+function uy(){P&&P.yop();P=null;navbat++;ttKarta();jimRec();$('dars').hidden=$('lugat').hidden=$('sozdars').hidden=true;$('uy').hidden=false;const mm=lug.filter(x=>x.k<=Date.now()).length;const lb=$('lugoch'),ls=el('i',mm?'bor':'',mm||lug.length);lb.replaceChildren(ik('kitob',18),el('b',0,"Lug'atim"),ls);lb.setAttribute('aria-label',`Lug'atim: ${lug.length} ta so'z`+(mm?`, ${mm} tasi takrorlashga tayyor`:''));lb.title=lb.getAttribute('aria-label');const r=$('royxat');r.replaceChildren();
  for(const d of[...ozim,...NAMUNA]){const g=el('div'),b=el('button','dars'),ra=el('span','rasm'),i=el('span','mal'),n=d.q.filter((_,k)=>tt.b[d.id+':'+k]).length;
   if(d.yt){const m=el('img');m.alt='';m.loading='lazy';m.src='https://i.ytimg.com/vi/'+d.yt+'/mqdefault.jpg';m.onerror=()=>m.remove();ra.append(m)}
   ra.append(el('span','dj',d.daraja),el('span','uzunl',vaqt((d.oxiri||d.q.at(-1).b)-(d.boshi||0))));i.append(el('b',0,d.nom),el('small',0,(d.yt?'Video':'Namuna')+', '+(n?`${n} / ${d.q.length} gap aytildi`:d.q.length+' ta gap')));if(n)i.append(chizgi(n/d.q.length));
@@ -88,7 +88,7 @@ function soz(w,q){const k=tok(w)[0];if(!k)return;P.pause();tugash=null;const d=$
   if(bor)bor.t=v;else lug.push({w:k,t:v,g:q.en,u:q.uz,n:0,k:Date.now()});if(saqla())d.close();else n.textContent="Brauzer xotirasida joy qolmadi."},true),tugma('Yopish',()=>d.close()));
  d.append(h,oqil(k),l,i,el('p','x',q.en),n,t);d.showModal();t.firstChild.focus()}
 $('varaq').onclick=e=>{if(e.target===$('varaq'))$('varaq').close()};
-function lugatOch(){$('uy').hidden=true;$('lugat').hidden=false;const j=$('lugich');j.replaceChildren();
+function lugatOch(){$('uy').hidden=$('sozdars').hidden=true;$('lugat').hidden=false;const j=$('lugich');j.replaceChildren();
  if(!lug.length)return j.append(el('p','x',"Hali so'z yo'q. Darsda istalgan so'zni bosing va lug'atga saqlang."));
  const m=lug.filter(x=>x.k<=Date.now());if(m.length)j.append(tugma(`Takrorlash (${m.length})`,()=>karta(m),true));else j.append(el('p','x',"Bugungi so'zlar takrorlandi."));
  for(const x of lug){const r=el('div','lq'),s=el('div');const u=el('div','lqs');u.append(el('b',0,x.w),oqil(x.w));s.append(u,el('div','x',x.t));const o=tugma("O'chirish",()=>{lug=lug.filter(y=>y!==x);saqla();lugatOch()});o.setAttribute('aria-label',x.w+" so'zini o'chirish");r.append(s,o);j.append(r)}}
@@ -183,4 +183,3 @@ setInterval(()=>{if(!P)return;const edi=P.on();P.tik();const t=P.ol(),hq=halqa&&
  if(rejim!=='sub')return;
  const i=D.q.findLastIndex(q=>q.a<=t+.01),qs=$('qatorlar').children;if(i!==oxirgi){qs[oxirgi]?.classList.remove('on');qs[oxirgi]?.querySelectorAll('.w.on').forEach(w=>w.classList.remove('on'));oxirgi=i;if(i>=0){ix=i;izoh(D.q[i]);qs[i].classList.add('on');if(!$('izla')?.value)$('joy').scrollTo({top:qs[i].offsetTop-$('joy').clientHeight/3,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
  if(i>=0){const q=D.q[i],f=(t-q.a)/(q.b-q.a)*q.en.length;for(const e of[qs[i],$('izoh')]){let s=0;e.querySelectorAll('.w').forEach(w=>{const e=s+w.textContent.length+1;w.classList.toggle('on',f>=s&&f<e);s=e})}}},80);
-uy();
