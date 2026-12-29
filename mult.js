@@ -191,7 +191,47 @@ paper|ˈpeɪpər|qog'oz|Write your name on the paper.|Ismingizni qog'ozga yozing
 balloon|bəˈluːn|havo shari|The red balloon flew away.|Qizil havo shari uchib ketdi.|🎈
 world|wɜːrld|dunyo|He wants to see the world.|U dunyoni ko'rmoqchi.|🌍
 rocket|ˈrɑːkɪt|raketa|The rocket went to the moon.|Raketa Oyga uchdi.|🚀
-magical|ˈmædʒɪkəl|sehrli|It was a magical evening.|Bu sehrli oqshom edi.|🪄`,t:[["What are they playing with?", ["Marbles", "Cards", "Dolls"], 0], ["What does the black marble make?", ["A river", "A black hole", "A house"], 1], ["What colour is Pato in the new world?", ["Yellow", "Blue", "Purple"], 2], ["What does Pocoyo use at the end?", ["A car", "A rocket", "A boat"], 1]]}
+magical|ˈmædʒɪkəl|sehrli|It was a magical evening.|Bu sehrli oqshom edi.|🪄`,t:[["What are they playing with?", ["Marbles", "Cards", "Dolls"], 0], ["What does the black marble make?", ["A river", "A black hole", "A house"], 1], ["What colour is Pato in the new world?", ["Yellow", "Blue", "Purple"], 2], ["What does Pocoyo use at the end?", ["A car", "A rocket", "A boat"], 1]]},
+{id:'mk10',yt:'GYFiJoCc9rc',nom:"Oyimga jele",daraja:'A2',uz:312,film:'Yangi multfilmlar',cc:'en',av:1,asar:'Peppa Pig',kanal:'Peppa Pig',e:'🐷',s:`jelly|ˈdʒeli|jele|The jelly is red and sweet.|Jele qizil va shirin.|🍮
+kitchen|ˈkɪtʃən|oshxona|My mother is in the kitchen.|Onam oshxonada.|👩‍🍳
+bowl|boʊl|kosa|Put the soup in a bowl.|Sho'rvani kosaga soling.|🥣
+shop|ʃɑːp|do'kon|The shop closes at nine.|Do'kon soat to'qqizda yopiladi.|🏪
+strawberry|ˈstrɔːberi|qulupnay|I ate a sweet strawberry.|Shirin qulupnay yedim.|🍓
+stir|stɜːr|aralashtirmoq|Stir the tea with a spoon.|Choyni qoshiq bilan aralashtiring.|🥄
+melt|melt|erimoq|Ice will melt in the sun.|Muz oftobda erib ketadi.|🫠
+fridge|frɪdʒ|muzlatkich|The milk is in the fridge.|Sut muzlatkichda.|🧊
+plate|pleɪt|likopcha|There is bread on the plate.|Likopchada non bor.|🍽️
+share|ʃer|bo'lishmoq|Please share the cake with your sister.|Iltimos, tortni singlingiz bilan bo'lishing.|🤲`,t:[["Who is the jelly for?", ["Miss Rabbit", "Mummy Pig", "Daddy Pig"], 1], ["Where do they buy the jelly?", ["At the supermarket", "At school", "At a café"], 0], ["Which flavour do they choose?", ["Lemon", "Orange", "Strawberry"], 2], ["What makes the jelly cold?", ["The fridge", "The snow", "The wind"], 0]]},
+{id:'mk11',yt:'Fdi7Z1mOOU4',nom:"Eng zo'r barg",daraja:'A2',uz:187,film:'Yangi multfilmlar',asar:'Llama Llama',kanal:'Netflix Jr.',e:'🍂',s:`leaf|liːf|barg|A yellow leaf fell from the tree.|Daraxtdan sariq barg tushdi.|🍂
+perfect|ˈpɜːrfɪkt|mukammal|Nobody is perfect.|Hech kim mukammal emas.|💯
+art|ɑːrt|san'at|She studies art at school.|U maktabda san'atni o'rganadi.|🎨
+project|ˈprɑːdʒekt|loyiha, ijodiy ish|Our school project is ready.|Maktab loyihamiz tayyor.|📋
+branch|bræntʃ|shox|A bird sat on the branch.|Qush shoxga qo'ndi.|🌿
+trunk|trʌŋk|daraxt tanasi|The tree has a thick trunk.|Daraxtning tanasi yo'g'on.|🪵
+paint|peɪnt|bo'yamoq, rasm chizmoq|I want to paint a house.|Men uy rasmini chizmoqchiman.|🖌️
+friendship|ˈfrendʃɪp|do'stlik|Their friendship is very strong.|Ularning do'stligi juda mustahkam.|🤝
+crooked|ˈkrʊkɪd|qiyshiq|The picture on the wall is crooked.|Devordagi rasm qiyshiq turibdi.|📐
+missing|ˈmɪsɪŋ|yetishmayotgan, yo'qolgan|One page is missing from this book.|Bu kitobning bir varag'i yetishmaydi.|🧩`,t:[["What are they looking for?", ["The perfect leaf", "A lost cat", "A paintbrush"], 0], ["What do they make together?", ["A snowman", "A friendship tree", "A boat"], 1], ["What is art all about, they say?", ["Being the best", "Being fast", "Having fun"], 2]]},
+{id:'mk12',yt:'moLFLEZSEfI',nom:"Toshbaqaning soch turmagi",daraja:'A2',uz:320,film:'Yangi multfilmlar',asar:'The Creature Cases',kanal:'Netflix Jr.',e:'🐢',s:`turtle|ˈtɜːrtəl|toshbaqa|The turtle walks very slowly.|Toshbaqa juda sekin yuradi.|🐢
+jaw|dʒɔː|jag'|A lion has a strong jaw.|Sherning jag'i kuchli.|🦷
+teeth|tiːθ|tishlar|Brush your teeth every night.|Har kecha tishlaringizni yuving.|😁
+shell|ʃel|kosa, chig'anoq|The turtle hid in its shell.|Toshbaqa kosasiga yashirindi.|🐚
+underwater|ˌʌndərˈwɔːtər|suv ostida|He can swim underwater.|U suv ostida suza oladi.|🤿
+haircut|ˈherkʌt|soch oldirish|I need a haircut.|Sochimni oldirishim kerak.|💇
+nervous|ˈnɜːrvəs|hayajonlangan, asabiy|I feel nervous before exams.|Imtihon oldidan hayajonlanaman.|😬
+calm|kɑːm|xotirjam|Stay calm and breathe slowly.|Xotirjam bo'ling, sekin nafas oling.|😌
+finger|ˈfɪŋɡər|barmoq|I cut my finger with a knife.|Barmog'imni pichoq bilan kesib oldim.|☝️
+strange|streɪndʒ|g'alati|I heard a strange noise.|G'alati tovush eshitdim.|👀`,t:[["What do they first think the animal is?", ["A dinosaur", "A rabbit", "A fish"], 0], ["Why can't the turtle see?", ["It is dark", "Algae covers her eyes", "She is asleep"], 1], ["What do Sam and Kit give her?", ["Some food", "A bath", "A haircut"], 2], ["Where does the turtle want to go?", ["To the water", "To the desert", "To a tree"], 0]]},
+{id:'mk13',yt:'oJEAg0MjMCo',nom:"Paddington va janob Karri",daraja:'B1',uz:329,film:'Yangi multfilmlar',cc:'en',av:1,asar:'Paddington',kanal:'Paddington Bear',e:'🐻',s:`boat|boʊt|qayiq|They crossed the river by boat.|Ular daryodan qayiqda o'tishdi.|⛵
+hobby|ˈhɑːbi|sevimli mashg'ulot|My hobby is reading.|Sevimli mashg'ulotim kitob o'qish.|🎣
+piece|piːs|bo'lak|Can I have a piece of cake?|Bir bo'lak tort olsam bo'ladimi?|🍰
+armchair|ˈɑːrmtʃer|kreslo|Grandpa is sleeping in his armchair.|Bobom kresloda uxlayapti.|🛋️
+dangerous|ˈdeɪndʒərəs|xavfli|This road is dangerous at night.|Bu yo'l kechasi xavfli.|⚠️
+knee|niː|tizza|My knee hurts when I run.|Yugurganimda tizzam og'riydi.|🦵
+skeleton|ˈskelɪtən|skelet|We saw a dinosaur skeleton in the museum.|Muzeyda dinozavr skeletini ko'rdik.|💀
+swallow|ˈswɑːloʊ|yutmoq|Swallow this pill with water.|Bu dorini suv bilan yuting.|💊
+measure|ˈmeʒər|o'lchamoq|Measure the table before you buy it.|Stolni sotib olishdan oldin o'lchang.|📏
+squirrel|ˈskwɜːrəl|olmaxon|The squirrel ran up the tree.|Olmaxon daraxtga chopib chiqdi.|🐿️`,t:[["What is Mr. Curry building?", ["A model boat", "A house", "A chair"], 0], ["What does Paddington use to test his reflexes?", ["A spoon", "A hammer", "A ball"], 1], ["Which animal makes Mr. Curry angry?", ["Cats", "Birds", "Squirrels"], 2]]}
 ].map(d=>({film:'Trash Truck',kanal:'Netflix Jr.',e:'🚛',...d,cc:d.cc||'en-US',tur:'multfilm',s:d.s.split('\n').map(x=>{const[w,i,t,g,u,e]=x.split('|');IPA[w]??=i;LUGAT[w]??=t;return{w,t,g,u,e}})}));
 /* Ko'rish sahifasi */
 let tomP=null;
