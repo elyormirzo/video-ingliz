@@ -15,14 +15,14 @@ function srt(s){const n=x=>x.replace(',','.').split(':').reduce((a,b)=>a*60+ +b,
   const [a,b]=l[i].split('-->').map(x=>n(x.trim().split(/\s+/)[0])),t=l.slice(i+1).join(' ').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();if(t&&b>a)r.push({a,b,t})}
  return r.sort((x,y)=>x.a-y.a)}
 /* YouTube'ning "Show transcript" oynasidan ko'chirilgan matn: "0:05" va undan keyin gap */
-function transkript(s){const r=[];for(let l of s.replace(/\r/g,'').split('\n')){l=l.trim();if(!l||/^(\d+ (hours?|minutes?|seconds?),? ?)+$/.test(l))continue;
+function transkript(s){const r=[];for(let l of s.replace(/\r/g,'').split('\n')){l=l.trim();if(!l||/^(\d+\s+(hours?|minutes?|seconds?|час\S*|минут\S*|секунд\S*|soat|daqiqa|soniya|sekund),?\s*)+$/i.test(l))continue;
   const m=l.match(/^((?:\d+:)?\d{1,2}:\d{2})(?:\s+(.*))?$/);if(m)r.push({a:m[1].split(':').reduce((a,b)=>a*60+ +b,0),t:m[2]||''});else if(r.length)r.at(-1).t+=' '+l}
  const q=r.filter(x=>x.t=x.t.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim());q.forEach((x,i)=>{const k=q[i+1];const uz=x.a+2+x.t.split(' ').length*.6;x.b=k&&k.a>x.a?Math.min(k.a,uz):uz});return q}
 const oqi=s=>s.includes('-->')?srt(s):transkript(s);
 function ytId(h){const m=h.trim().match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)||h.trim().match(/^([\w-]{11})$/);return m&&m[1]}
 /* Bo'lak-bo'lak subtitrni to'liq gaplarga yig'adi: tarjima surilib ketmaydi */
-function gaplar(en){const r=[];for(const e of en){const o=r.at(-1);
- if(o&&!/[.?!]["')\]]*$/.test(o.t)&&e.a-o.b<1.2&&e.b-o.a<=12&&(o.t+' '+e.t).split(' ').length<=22){o.t+=' '+e.t;o.b=Math.max(o.b,e.b)}else r.push({...e})}return r}
+function gaplar(en){const r=[],jm=en.reduce((n,e)=>n+e.t.split(' ').length,0),nuq=en.filter(e=>/[.?!]/.test(e.t)).length*25>=jm,sek=nuq?12:6,soz=nuq?22:12;/* avtomatik subtitrda nuqta bo'lmaydi: qisqa bo'laklar qoladi */for(const e of en){const o=r.at(-1);
+ if(o&&!/[.?!]["')\]]*$/.test(o.t)&&e.a-o.b<1.2&&e.b-o.a<=sek&&(o.t+' '+e.t).split(' ').length<=soz){o.t+=' '+e.t;o.b=Math.max(o.b,e.b)}else r.push({...e})}return r}
 function birlashtir(en,uz){en=gaplar(en);
  const r=en.map(e=>({a:e.a,b:e.b,en:e.t,uz:''}));
  uz.forEach(u=>{let k=-1,eng=0;r.forEach((e,i)=>{const o=Math.min(e.b,u.b)-Math.max(e.a,u.a);if(o>eng){eng=o;k=i}});if(k>=0)r[k].uz+=(r[k].uz?' ':'')+u.t});return r}
@@ -50,12 +50,6 @@ function uy(){P&&P.yop();P=null;navbat++;ttKarta();jimRec();$('dars').hidden=$('
   ra.append(el('span','dj',d.daraja),el('span','uzunl',vaqt((d.oxiri||d.q.at(-1).b)-(d.boshi||0))));i.append(el('b',0,d.nom),el('small',0,(d.yt?'Video':'Namuna')+', '+(n?`${n} / ${d.q.length} gap aytildi`:d.q.length+' ta gap')));if(n)i.append(chizgi(n/d.q.length));
   b.append(ra,i);b.onclick=()=>och(d);g.append(b);r.append(g);
   if(ozim.includes(d)){const x=el('button','t',"«"+d.nom+"» darsini o'chirish");x.style.marginTop='8px';b.style.height='auto';x.onclick=()=>{if(confirm("Dars o'chirilsinmi?")){ozim=ozim.filter(y=>y!==d);localStorage.vi_darslar=JSON.stringify(ozim);uy()}};g.append(x)}}}
-$('qosh').onsubmit=e=>{e.preventDefault();const yt=ytId($('fh').value),en=oqi($('fe').value),uz=oqi($('fu').value),x=$('fx');
- if(!yt)return x.textContent="YouTube havolasi noto'g'ri.";if(!en.length)return x.textContent="Inglizcha subtitrda vaqtlar topilmadi. YouTube transkriptini vaqtlari bilan yoki SRT matnini qo'ying.";
- const d={id:'y'+Date.now(),nom:$('fn').value.trim(),daraja:$('fd').value,yt,q:birlashtir(en,uz)};
- try{localStorage.vi_darslar=JSON.stringify([d,...ozim])}catch{return x.textContent="Brauzer xotirasida joy qolmadi."}
- ozim.unshift(d);x.textContent='';e.target.reset();och(d)};
-
 /* --- Dars --- */
 const REJIM={sub:'Subtitr',sha:'Shadowing',dik:'Diktant',bosh:"Bo'sh joy",test:'Test'};
 function och(d){$('dars').className=uzh===2?'xiral':'';halqaQoy(false);pill();D=d;ix=0;oxirgi=-1;tugash=null;$('uy').hidden=true;$('dars').hidden=false;$('nom').textContent=d.nom;rejim='sub';$('tez').textContent='1x';P=d.yt?ytPleyer(d):ovozPleyer(d);chiz()}
