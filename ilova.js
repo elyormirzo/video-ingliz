@@ -81,7 +81,7 @@ function ayt(x){const S=window.speechSynthesis;if(!S)return;S.cancel();const u=n
 /* [talaffuz] yozuvi va karnay tugmasi; yozuvi yo'q so'zda faqat karnay */
 function oqil(w){const p=el('span','ipa'),b=el('button','kar');b.type='button';b.append(ik('kar',18));b.title='Talaffuzini eshitish';b.setAttribute('aria-label',w+' talaffuzini eshitish');b.onclick=()=>ayt(w);if(IPA[w])p.append(el('span',0,'['+IPA[w]+']'));p.append(b);return p}
 function soz(w,q){const k=tok(w)[0];if(!k)return;P?.pause();tugash=null;const d=$('varaq'),bor=lug.find(x=>x.w===k);d.replaceChildren();
- const h=el('h2',0,k),i=el('input');h.style.marginTop=0;i.id='varaqt';i.value=bor?bor.t:LUGAT[k]||'';const l=el('label',0,"O'zbekcha tarjimasi");l.htmlFor='varaqt';if(!i.value)i.placeholder="Tarjimasi hali yo'q, o'zingiz yozing";
+ const h=el('h2',0,k),i=el('input');h.style.marginTop=0;i.id='varaqt';i.value=bor?bor.t:sozT(k);const l=el('label',0,"O'zbekcha tarjimasi");l.htmlFor='varaqt';if(!i.value)i.placeholder="Tarjimasi hali yo'q, o'zingiz yozing";
  const n=el('p','yoq'),t=el('div','q');n.setAttribute('role','alert');t.append(tugma(bor?'Yangilash':"Lug'atga saqlash",()=>{const v=i.value.trim();if(!v){n.textContent='Avval tarjimasini yozing.';return}
   if(bor)bor.t=v;else lug.push({w:k,t:v,g:q.en,u:q.uz,n:0,k:Date.now()});if(saqla())d.close();else n.textContent="Brauzer xotirasida joy qolmadi."},true),tugma('Yopish',()=>d.close()));
  d.append(h,oqil(k),l,i,el('p','x',q.en),n,t);d.showModal();t.firstChild.focus()}
