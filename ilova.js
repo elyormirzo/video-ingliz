@@ -55,13 +55,13 @@ function ytPleyer(d){let p,tayyor=false,yopiq=false,rate=1,ks=null,kp=false;cons
 /* --- Bosh sahifa --- */
 function uy(){P&&P.yop();P=null;navbat++;ttKarta();jimRec();$('dars').hidden=$('lugat').hidden=$('sozdars').hidden=true;$('uy').hidden=false;const mm=lug.filter(x=>x.k<=Date.now()).length;const lb=$('lugoch'),ls=el('i',mm?'bor':'',mm||lug.length);lb.replaceChildren(ik('kitob',18),el('b',0,"Lug'atim"),ls);lb.setAttribute('aria-label',`Lug'atim: ${lug.length} ta so'z`+(mm?`, ${mm} tasi takrorlashga tayyor`:''));lb.title=lb.getAttribute('aria-label');const r=$('royxat');r.replaceChildren();
  for(const d of[...ozim,...NAMUNA]){const g=el('div'),b=el('button','dars'),ra=el('span','rasm'),i=el('span','mal'),n=d.q.filter((_,k)=>tt.b[d.id+':'+k]).length;
-  if(d.yt){const m=el('img');m.alt='';m.loading='lazy';m.src=muqova(d);m.onerror=()=>m.remove();ra.append(m)}
-  ra.append(el('span','dj',d.daraja),el('span','uzunl',vaqt((d.oxiri||d.q.at(-1).b)-(d.boshi||0))));i.append(el('b',0,d.nom),el('small',0,(d.yt?'Video':'Namuna')+', '+(n?`${n} / ${d.q.length} gap aytildi`:d.q.length+' ta gap')));if(n)i.append(chizgi(n/d.q.length));
+  if(d.yt||d.rasm){const m=el('img');m.alt='';m.loading='lazy';m.src=muqova(d);m.onerror=()=>m.remove();ra.append(m)}
+  ra.append(el('span','dj',d.daraja),el('span','uzunl',vaqt((d.oxiri||d.q.at(-1).b)-(d.boshi||0))));i.append(el('b',0,d.nom),el('small',0,(d.yt||d.fayl?'Video':'Namuna')+', '+(n?`${n} / ${d.q.length} gap aytildi`:d.q.length+' ta gap')));if(n)i.append(chizgi(n/d.q.length));
   b.append(ra,i);b.onclick=()=>och(d);g.append(b);r.append(g);
   if(ozim.includes(d)){const x=el('button','t',"«"+d.nom+"» darsini o'chirish");x.style.marginTop='8px';b.style.height='auto';x.onclick=()=>{if(confirm("Dars o'chirilsinmi?")){ozim=ozim.filter(y=>y!==d);localStorage.vi_darslar=JSON.stringify(ozim);uy()}};g.append(x)}}}
 /* --- Dars --- */
 const REJIM={sub:'Subtitr',sha:'Shadowing',dik:'Diktant',bosh:"Bo'sh joy",test:'Test'};
-function och(d){$('dars').className=uzh===2?'xiral':'';halqaQoy(false);pill();D=d;ix=0;oxirgi=-1;tugash=null;$('uy').hidden=true;$('dars').hidden=false;$('nom').textContent=d.nom;rejim='sub';$('tez').textContent='1x';P=d.yt?ytPleyer(d):ovozPleyer(d);chiz()}
+function och(d){$('dars').className=uzh===2?'xiral':'';halqaQoy(false);pill();D=d;ix=0;oxirgi=-1;tugash=null;$('uy').hidden=true;$('dars').hidden=false;$('nom').textContent=d.nom;rejim='sub';$('tez').textContent='1x';P=d.yt?ytPleyer(d):d.fayl?faylPleyer(d):ovozPleyer(d);chiz()}
 let tugash=null;const gap=i=>gap2(D.q[i]);function gap2(q){P.pause();P.seek(q.a);tugash=q.b;P.play()}
 function almash(r){jimRec();P.pause();tugash=null;rejim=r;oxirgi=-1;halqaQoy(false);P.yashir();chiz()}
 function chiz(){navbat++;const r=$('rejim');r.replaceChildren(...Object.entries(REJIM).filter(([k])=>k!=='test'||TEST[D.id]).map(([k,n])=>{const b=el('button');b.append(ik(k),el('span',0,n));b.setAttribute('aria-pressed',k===rejim);b.onclick=()=>almash(k);return b}));

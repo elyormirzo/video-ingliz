@@ -19,7 +19,7 @@ const otish=y=>{yorliq=y;uy();scrollTo(0,0)};
 IK.kino='M4 9h16v11H4zM4 9l1-4 15-2 .5 3.500M9 4.500l2 4M14 3.800l2 4';IK.mult='M12 3l2.500 5.500 6 .7-4.500 4 1.300 6L12 16.200 6.700 19.200l1.300-6-4.500-4 6-.7z';
 /* Bosh sahifadagi katalogni kerakli bo'limda ochadi */
 const turOch=k=>{bT=k;bM='';yorliq='video';uy();$('tanla').scrollIntoView({block:'start'})};
-function rasmcha(d){const r=el('span','rasm');if(d.yt){const m=el('img');m.alt='';m.src=muqova(d);m.onerror=()=>m.remove();r.append(m)}r.append(el('span','dj',d.daraja),el('span','uzunl',vaqt((d.oxiri||d.q.at(-1).b)-(d.boshi||0))));return r}
+function rasmcha(d){const r=el('span','rasm');if(d.yt||d.rasm){const m=el('img');m.alt='';m.src=muqova(d);m.onerror=()=>m.remove();r.append(m)}r.append(el('span','dj',d.daraja),el('span','uzunl',vaqt((d.oxiri||d.q.at(-1).b)-(d.boshi||0))));return r}
 function boshChiz(){
  /* Davom ettirish: hali dars ochilmagan bo'lsa, birinchi dars taklif qilinadi */
  const ox=oxDars(),d=ox||hozDars(),dv=$('davom');dv.replaceChildren();
@@ -31,7 +31,7 @@ function boshChiz(){
   if(nv.length){const p=panel('Navbatda');p.classList.add('nvp');for(const x of nv){const b=el('button','nvb'),s=el('span'),y=aytildi(x);s.append(el('b',0,x.nom),el('small',0,`${x.daraja}, `+(y?`${y} / ${x.q.length} gap aytildi`:`${x.q.length} ta gap`)));b.append(rasmcha(x),s);b.onclick=()=>och(x);p.append(b)}g.append(p)}
   dv.append(sarlavha(ox?'Davom ettirish':"Birinchi darsingiz",havola('Natijalarim',()=>otish('men'))),g)}
  /* Tez o'tish */
- $('tezyol').replaceChildren(el('span','x','Yoki:'),...[['mult','Multfilm',()=>turOch('multfilm')],['kino','Kino',()=>turOch('kino')],['shorts','Shorts',()=>shOch(Math.max(0,SHORTS.findIndex(s=>!shKor(s))))],['kitob',"10 ta so'z",()=>sozDars(SDARS.find(x=>!szTam(x))||SDARS[0])],['dik','Diktant',()=>mashqOch(hozDars(),'dik')]].map(([i,t,f])=>{const b=el('button','t');b.type='button';b.append(ik(i,17),el('span',0,t));b.onclick=f;return b}));
+ $('tezyol').replaceChildren(el('span','x','Yoki:'),...[['mult','Multfilm',()=>turOch('multfilm')],['kino','Kino',()=>turOch('kino')],['fayl','Faylni ochish',()=>faylOch()],['shorts','Shorts',()=>shOch(Math.max(0,SHORTS.findIndex(s=>!shKor(s))))],['kitob',"10 ta so'z",()=>sozDars(SDARS.find(x=>!szTam(x))||SDARS[0])],['dik','Diktant',()=>mashqOch(hozDars(),'dik')]].map(([i,t,f])=>{const b=el('button','t');b.type='button';b.append(ik(i,17),el('span',0,t));b.onclick=f;return b}));
  /* Ko'nikmalar */
  const kn=el('div','kng'),h=hozDars(),t=SDARS.filter(szTam).length*10;for(const[i,n,z,f]of[['qulq','Tinglash','Video darsni ikki tilli subtitr bilan tinglang.',()=>och(h)],['sha','Gapirish','Bitta gapni eshiting va ovoz chiqarib qaytaring.',ttOch],['dik','Yozish',"Eshitganingizni yozing, xatolaringizni ko'ring.",()=>mashqOch(h,'dik')],['yol',"So'zlar",t?`A1 so'zlari: ${t} / ${SDARS.length*10} ta o'rganildi.`:"200 ta A1 so'zi, har darsda 10 tadan.",()=>otish('soz')]]){const c=el('button','knk'),s=el('span','mi');c.type='button';s.append(ik(i,20));const o=el('i',0,'Ochish');o.append(ik('ong',16));c.append(s,el('b',0,n),el('small',0,z),o);c.onclick=f;kn.append(c)}
  $('konik').replaceChildren(sarlavha("Ko'nikmalar"),kn);
