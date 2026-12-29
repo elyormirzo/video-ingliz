@@ -18,7 +18,7 @@ const sarlavha=(n,...x)=>{const d=el('div','bolb');d.append(el('h2',0,n),...x);r
 const otish=y=>{yorliq=y;uy();scrollTo(0,0)};
 IK.kino='M4 9h16v11H4zM4 9l1-4 15-2 .5 3.500M9 4.500l2 4M14 3.800l2 4';IK.mult='M12 3l2.500 5.500 6 .7-4.500 4 1.300 6L12 16.200 6.700 19.200l1.300-6-4.500-4 6-.7z';
 /* Bosh sahifadagi katalogni kerakli bo'limda ochadi */
-/* O'zi qo'shgan darslar: daraja va bo'limdan qat'i nazar doim ko'rinadi */
+/* O'zi qo'shgan darslar: darajadan qat'i nazar ko'rinadi. Video darslarda hammasi, Multfilm va Kinoda o'z bo'limidagisi */
 const meniOch=()=>{bT='video';bM='';yorliq='video';uy();$('menid')?.scrollIntoView({block:'start'})};
 const turOch=k=>{bT=k;bM='';yorliq='video';uy();$('tanla').scrollIntoView({block:'start'})};
 function rasmcha(d){const r=el('span','rasm');if(d.yt||d.rasm){const m=el('img');m.alt='';m.src=muqova(d);m.onerror=()=>m.remove();r.append(m)}r.append(el('span','dj',d.daraja),el('span','uzunl',vaqt((d.oxiri||d.q.at(-1).b)-(d.boshi||0))));return r}
@@ -48,7 +48,7 @@ function katalog(){const R=$('royxat');if(!R.querySelector(':scope>.knl'))bK=[..
  const dz=$('dizoh');dz.hidden=true;if(xoh&&!bD){dz.textContent=`${xoh} darajada hali ${ism} yo'q, shuning uchun hammasi ko'rsatildi.`;dz.hidden=false}else if(bD&&bD===profD()){dz.textContent=`${bD} sizning darajangiz, shunga mos darslar tanlandi.`;dz.hidden=false}
  $('kmavzu').hidden=M.length<2;$('kmavzu').replaceChildren(...['',...M].map(x=>tg(x||(FL?'Hamma filmlar':'Barcha mavzular'),x===bM,()=>{bM=x;katalog()},MIK[x])));
  const mos=x=>(!bD||dj(x)===bD)&&(!bM||mv(x)===bM),knl=(bel,nom,izoh,ich,...x)=>{const p=el('section','panel knl'),h=el('div','knh'),b=el('span','knb'),t=el('div');b.append(bel);t.append(el('h2',0,nom),el('p','x',izoh));h.append(b,t,...x);p.append(h,ich);return p},P=[],tola=(c,E)=>{const g=el('div',c);g.append(...E);return g};
- if((bT==='video'||FL)&&ozim.length&&(!bM||bM==='Mening darslarim')){const p=knl(ik('odam',24),'Mening darslarim',`${ozim.length} ta dars, o'zingiz qo'shgan videolar`,tola('ktl',bK.slice(0,ozim.length)));p.id='menid';P.push(p)}
+ const OZ=bT==='video'||FL&&!bM?ozim.map((d,i)=>bT==='video'||bolim(d)===bT?bK[i]:0).filter(Boolean):[];if(OZ.length&&(!bM||bM==='Mening darslarim')){const p=knl(ik(FL?bT==='kino'?'kino':'mult':'odam',24),{multfilm:'Mening multfilmlarim',kino:'Mening kinolarim'}[bT]||'Mening darslarim',`${OZ.length} ta dars, faqat sizga ko'rinadi`,tola('ktl',OZ));p.id='menid';P.push(p)}
  if(bT==='video'){const G=[["Let's Learn English",x=>!ozim.includes(x)&&x.yt&&!x.tur,()=>'VOA','VOA Learning English, Anna hikoyasi'],['TingLab suhbatlari',x=>!ozim.includes(x)&&!x.yt,()=>{const m=el('img');m.src='belgi.svg?3';m.alt='';return m},"videosiz qisqa suhbatlar"]];
   for(const[n,f,bl,iz]of G){const E=A.map((x,i)=>f(x)&&mos(x)?bK[i]:0).filter(Boolean);if(E.length)P.push(knl(bl(),n,`${E.length} ta dars, ${iz}`,tola('ktl',E)))}}
  else if(FL)for(const n of new Set(L.map(mv))){const E=A.map((x,i)=>x.film===n&&x.tur===bT&&mos(x)?bK[i]:0).filter(Boolean),f=FILM[n];if(E.length)P.push(knl(ik(bT==='kino'?'kino':'mult',24),n,`${f.i}. ${E.length} ta sahna, Blender, ${f.y}`,tola('ktl',E)))}
