@@ -22,6 +22,7 @@ function izlaOch(){if($('izlash').open)return;const d=$('izlash'),t=el('div','iz
  const chiz=()=>{const s=past(f.value.trim()),bor=(...a)=>a.some(z=>past(z||'').includes(s)),G=[],D=DARS();
   const yop=g=>()=>{d.close();g()};
   G.push(['Darslar',D.filter(k=>bor(k.nom)).slice(0,s?5:3).map(k=>['film',k.nom,`${k.daraja}, ${k.q.length} ta gap`,yop(()=>och(k))])]);
+  if(s)G.push(['Multfilmlar',TOMOSHA.filter(k=>bor(k.nom,k.film)).slice(0,5).map(k=>['mult',k.nom,`${k.film}, ${k.daraja}`,yop(()=>tomOch(k))])]);
   G.push(['Shorts',SHORTS.map((k,i)=>[k,i]).filter(([k])=>bor(k.nom)).slice(0,s?5:3).map(([k,i])=>['shorts',k.nom,`${k.d}, ${vaqt(k.D)}`,yop(()=>shOch(i))])]);
   if(s){const W=SDARS.flatMap(k=>k.s).filter(k=>bor(k.w,k.t));W.sort((a,b)=>(past(b.w)===s||past(b.t)===s)-(past(a.w)===s||past(a.t)===s)||past(b.w).startsWith(s)-past(a.w).startsWith(s));
    G.push(["So'zlar",W.slice(0,5).map(k=>['kitob',k.w,k.t,yop(()=>soz(k.w,{en:k.g,uz:k.u}))])]);

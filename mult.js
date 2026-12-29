@@ -1,0 +1,114 @@
+// Hammaga ochiq multfilm videolari: rasmiy YouTube pleyeri, o'zimiz tuzgan so'zlar va test.
+// Multfilmning matni va tarjimasi bu yerda YO'Q va qo'shilmaydi: ularning huquqi egasiniki. Misol gaplar o'zimizniki.
+// So'z: so'z|talaffuz|tarjima|misol|misol tarjimasi|belgi
+const TOMOSHA=[
+{id:'tk1',yt:'VZ8DBbHJb6E',nom:"Dinozavrlar o'lkasi",daraja:'A2',uz:131,s:`lizard|ˈlɪzərd|kaltakesak|A lizard is sleeping in the sun.|Kaltakesak oftobda uxlayapti.|🦎
+chase|tʃeɪs|quvlamoq|Dogs like to chase cats.|Itlar mushuklarni quvlashni yaxshi ko'radi.|🏃
+edge|edʒ|chet, qirra|Don't stand near the edge.|Chetiga yaqin turmang.|🧗
+keep|kiːp|olib qolmoq, saqlamoq|You can keep this book.|Bu kitobni o'zingizda olib qolishingiz mumkin.|📘
+million|ˈmɪljən|million|This city has a million people.|Bu shaharda bir million odam yashaydi.|🔢
+mammoth|ˈmæməθ|mamont|A mammoth had long hair.|Mamontning yungi uzun bo'lgan.|🦣
+horn|hɔːrn|shox|The goat has one horn.|Echkining bitta shoxi bor.|🐐
+roar|rɔːr|o'kirmoq|Lions roar at night.|Sherlar kechasi o'kiradi.|🦁
+dinosaur|ˈdaɪnəsɔːr|dinozavr|I saw a dinosaur in the museum.|Muzeyda dinozavrni ko'rdim.|🦕
+land|lænd|o'lka, yer|This land is very old.|Bu o'lka juda qadimiy.|🏞️`,t:[['What animal are they trying to catch?',['A cat','A lizard','A bird'],1],['What does Trash Truck turn into?',['A mammoth','A lion','A plane'],0],['What does Donny have on his head?',['A hat','A bird','A horn'],2],['Where are they?',['At school','In Dino Land','At the beach'],1]]},
+{id:'tk2',yt:'niNddIaApfA',nom:"Bekinmachoq o'ynash",daraja:'A2',uz:197,s:`hide|haɪd|yashirinmoq|The children hide behind the door.|Bolalar eshik orqasiga yashirinadi.|🙈
+count|kaʊnt|sanamoq|Count from one to ten.|Birdan o'ngacha sanang.|🔟
+turn|tɜːrn|navbat|It is your turn to cook.|Ovqat qilish navbati sizniki.|🔄
+spot|spɑːt|joy|This is a good spot for a picnic.|Bu piknik uchun yaxshi joy.|📍
+quiet|ˈkwaɪət|jim, sokin|Please be quiet in the library.|Kutubxonada jim bo'ling.|🤫
+trouble|ˈtrʌbəl|muammo, tashvish|The old car gives us trouble.|Eski mashina bizga tashvish keltiradi.|⚠️
+tail|teɪl|dum|My dog has a short tail.|Itimning dumi kalta.|🐕
+stuck|stʌk|tiqilib qolgan|The key is stuck in the lock.|Kalit qulfda tiqilib qoldi.|🔒
+fair|fer|adolatli, insofli|That is a fair price.|Bu insofli narx.|⚖️
+easy|ˈiːzi|oson|This question is easy.|Bu savol oson.|👌`,t:[['What game do they play?',['Football','Chess','Hide-and-seek'],2],['Who is Hank hiding from?',['Trash Truck','His mom','Ms. Mona'],0],['What does Donny think Hank hates?',['Pizza','Baths','School'],1],['What do you do first in this game?',['Sleep','Eat','Count'],2]]},
+{id:'tk3',yt:'5zYYbPngxgc',nom:'Plyajdagi kun',daraja:'A1',uz:198,s:`beach|biːtʃ|plyaj|We walked on the beach.|Plyajda sayr qildik.|🏖️
+shovel|ˈʃʌvəl|belkurak|He has a small red shovel.|Uning kichkina qizil belkuragi bor.|⛏️
+mermaid|ˈmɜːrmeɪd|suv parisi|She drew a mermaid.|U suv parisini chizdi.|🧜‍♀️
+sand|sænd|qum|The sand is hot today.|Bugun qum issiq.|🏜️
+wave|weɪv|to'lqin|A big wave hit the boat.|Katta to'lqin qayiqqa urildi.|🌊
+dig|dɪɡ|qazimoq|We dig in the garden in spring.|Bahorda bog'da yer qaziymiz.|🕳️
+find|faɪnd|topmoq|I can't find my keys.|Kalitlarimni topa olmayapman.|🔍
+best|best|eng yaxshi|This is the best cake.|Bu eng yaxshi tort.|🏆
+wonderful|ˈwʌndərfəl|ajoyib|We had a wonderful day.|Ajoyib kun o'tkazdik.|🌟
+sea|siː|dengiz|The sea is calm.|Dengiz tinch.|🌅`,t:[['Where are they?',['At the beach','At school','At home'],0],['What does Hank get back?',['His hat','His book','His shovel'],2],['Who finds it?',['Mom','Trash Truck','Donny'],1]]},
+{id:'tk4',yt:'oGtwrggZbq0',nom:'Xenkning birinchi mehmonda tunashi',daraja:'A2',uz:275,s:`sleepover|ˈsliːpoʊvər|do'stinikida tunash|The sleepover was fun.|Do'stimnikida tunash maroqli bo'ldi.|🛌
+tent|tent|chodir|We slept in a tent.|Chodirda uxladik.|⛺
+dark|dɑːrk|qorong'i|It is dark in this room.|Bu xona qorong'i.|🌑
+scared|skerd|qo'rqqan|The cat is scared of water.|Mushuk suvdan qo'rqadi.|😨
+wash|wɑːʃ|yuvmoq|Wash the apples first.|Avval olmalarni yuving.|🧼
+rinse|rɪns|chaymoq|Rinse the rice with cold water.|Guruchni sovuq suvda chaying.|🚿
+hungry|ˈhʌŋɡri|och|I am hungry after work.|Ishdan keyin qornim och bo'ladi.|😋
+spicy|ˈspaɪsi|achchiq|This soup is too spicy.|Bu sho'rva juda achchiq.|🌶️
+table|ˈteɪbəl|stol|Put the plates on the table.|Likopchalarni stolga qo'ying.|🍽️
+outside|ˌaʊtˈsaɪd|tashqarida|The kids are playing outside.|Bolalar tashqarida o'ynayapti.|🌳`,t:[['What do they eat?',['Soup','Pizza','Rice'],1],['What do they do before they eat?',['Wash their hands','Go to sleep','Watch a movie'],0],['Where do they sleep?',['In the kitchen','In a car','In a tent'],2],['Why does Hank have a night light?',['He likes to read','He is sometimes scared of the dark','He lost his lamp'],1]]},
+{id:'tk5',yt:'cvaJrqzw8aU',nom:"Eng zo'r ixtirolar",daraja:'B1',uz:630,s:`wings|wɪŋz|qanotlar|The bird opened its wings.|Qush qanotlarini yozdi.|🦅
+fly|flaɪ|uchmoq|Penguins cannot fly.|Pingvinlar ucha olmaydi.|✈️
+awake|əˈweɪk|uyg'oq|The baby is still awake.|Chaqaloq haliyam uyg'oq.|👀
+loud|laʊd|baland (ovoz)|The music is too loud.|Musiqa juda baland.|🔊
+fur|fɜːr|yung|The rabbit has soft fur.|Quyonning yungi mayin.|🐇
+whistle|ˈwɪsəl|hushtak chalmoq|My father can whistle well.|Dadam yaxshi hushtak chaladi.|😙
+instrument|ˈɪnstrəmənt|cholg'u asbobi|The piano is a big instrument.|Pianino katta cholg'u asbobi.|🎹
+secret|ˈsiːkrət|sir, maxfiy|She told me a secret.|U menga bir sir aytdi.|🤐
+practice|ˈpræktɪs|mashq|Good English needs practice.|Yaxshi ingliz tiliga mashq kerak.|📝
+worse|wɜːrs|yomonroq, battar|The weather is worse today.|Bugun ob-havo yomonroq.|🌧️`,t:[['What do they want Trash Truck to do first?',['Fly','Swim','Cook'],0],["What is Walter's problem?",['He is hungry','He is lost','He is sleepy'],2],['What does Ms. Mona teach them?',['To drive','To make music','To read'],1],['What problem does Trash Truck have at the end?',['Hiccups','A broken light','A cold'],0]]},
+{id:'tk6',yt:'TTWVpndLU-8',nom:'Muzqaymoq uchun chipta',daraja:'A2',uz:201,s:`ticket|ˈtɪkɪt|chipta|I bought a ticket online.|Chiptani internetdan oldim.|🎫
+flavor|ˈfleɪvər|ta'm|My favorite flavor is vanilla.|Eng yoqtirgan ta'mim vanil.|🍦
+free|friː|tekin|The museum is free on Sunday.|Yakshanba kuni muzey tekin.|🆓
+smell|smel|hid|I love the smell of bread.|Non hidini yaxshi ko'raman.|👃
+mint|mɪnt|yalpiz|I put mint in my tea.|Choyimga yalpiz soldim.|🌿
+hurry|ˈhɜːri|shoshilmoq|We must hurry to the station.|Vokzalga shoshilishimiz kerak.|⏰
+line|laɪn|navbat|There is a long line at the bank.|Bankda navbat uzun.|🧍
+backpack|ˈbækpæk|ryukzak|My books are in my backpack.|Kitoblarim ryukzagimda.|🎒
+taste|teɪst|tatib ko'rmoq|Taste this soup, please.|Bu sho'rvani tatib ko'ring.|👅
+new|nuː|yangi|We have a new teacher.|Bizda yangi o'qituvchi bor.|🆕`,t:[['What is new at the shop?',['A cake','An ice cream flavor','A toy'],1],['How many cones do you get for one ticket?',['One','Five','Two'],2],['What happens to the ticket?',['It flies away','Walter eats it','They sell it'],0]]},
+{id:'tk7',yt:'8_0ZcvcxSM8',nom:'Kinoteatrni qutqarish',daraja:'A2',uz:203,s:`movie|ˈmuːvi|kino|We watched a movie last night.|Kecha kechqurun kino ko'rdik.|🎬
+popcorn|ˈpɑːpkɔːrn|popkorn|Can I have some popcorn?|Popkorndan olsam bo'ladimi?|🍿
+start|stɑːrt|boshlanmoq|The lessons start at nine.|Darslar soat to'qqizda boshlanadi.|▶️
+broken|ˈbroʊkən|buzilgan, singan|My phone is broken.|Telefonim buzilgan.|🛠️
+light|laɪt|chiroq, yorug'lik|Turn on the light, please.|Chiroqni yoqing.|💡
+refund|ˈriːfʌnd|pulni qaytarish|The shop gave me a refund.|Do'kon pulimni qaytarib berdi.|💵
+idea|aɪˈdiːə|fikr, g'oya|I like your idea.|Fikringiz menga yoqdi.|💭
+hero|ˈhɪroʊ|qahramon|The firefighter is a hero.|O't o'chiruvchi qahramon.|🦸
+enough|ɪˈnʌf|yetarli|We have enough time.|Vaqtimiz yetarli.|✅
+theater|ˈθiːətər|teatr, kinoteatr|The theater is near the park.|Teatr park yonida.|🎭`,t:[['Where are the friends?',['At a movie theater','At a zoo','At a shop'],0],['Why does the movie stop?',['It is too late','The light is broken','People are sleeping'],1],['Who has a good idea?',['Donny','The man','Trash Truck'],2]]},
+{id:'tk8',yt:'jF2CbO3em2o',nom:"Mos cholg'u topish",daraja:'A2',uz:242,s:`band|bænd|musiqa guruhi|My brother plays in a band.|Akam musiqa guruhida chaladi.|🎸
+beat|biːt|ritm|This song has a fast beat.|Bu qo'shiqning ritmi tez.|🎶
+drums|drʌmz|baraban|She plays the drums.|U baraban chaladi.|🥁
+guitar|ɡɪˈtɑːr|gitara|His guitar is old.|Uning gitarasi eski.|🎼
+play|pleɪ|chalmoq, o'ynamoq|I play the piano.|Men pianino chalaman.|🎹
+try|traɪ|urinib ko'rmoq|Please try again.|Yana bir bor urinib ko'ring.|🎯
+stop|stɑːp|to'xtamoq|Cars stop at the red light.|Mashinalar qizil chiroqda to'xtaydi.|🛑
+raise|reɪz|ko'tarmoq|Raise your hand, please.|Qo'lingizni ko'taring.|✋
+musical|ˈmjuːzɪkəl|musiqaga qobiliyatli|Their family is very musical.|Ularning oilasi musiqaga juda qobiliyatli.|🎵
+everything|ˈevriθɪŋ|hamma narsa|Everything is ready.|Hamma narsa tayyor.|🧺`,t:[['What do the friends want to be?',['A team','A family','A band'],2],['What does Trash Truck try first?',['The drums','The piano','A song'],0],['Can Trash Truck play the guitar?',['Yes, very well','No, he cannot','He does not try'],1],['What is Trash Truck at the end?',['An instrument','A teacher','A singer'],0]]},
+{id:'tk9',yt:'GF0dRtLa-1Q',nom:'Uolter va Donni axlatga qarshi',daraja:'A2',uz:217,s:`sick|sɪk|kasal|I am sick today.|Bugun kasalman.|🤒
+cough|kɔːf|yo'talmoq|I cough a lot in winter.|Qishda ko'p yo'talaman.|😷
+healthy|ˈhelθi|sog'lom|Fruit is healthy food.|Meva sog'lom ovqat.|🍎
+rest|rest|dam olish|You need some rest.|Sizga biroz dam kerak.|😴
+garbage|ˈɡɑːrbɪdʒ|axlat|Take out the garbage, please.|Axlatni chiqarib tashlang.|🗑️
+collect|kəˈlekt|yig'moq|I collect old coins.|Men eski tangalarni yig'aman.|🪙
+worry|ˈwɜːri|xavotir olmoq|Don't worry about the test.|Testdan xavotir olmang.|😟
+couch|kaʊtʃ|divan|The cat sleeps on the couch.|Mushuk divanda uxlaydi.|🛋️
+remote|rɪˈmoʊt|pult|The remote is under the pillow.|Pult yostiq tagida.|📺
+route|ruːt|yo'nalish|This bus route is long.|Bu avtobus yo'nalishi uzun.|🗺️`,t:[['What is wrong with Trash Truck?',['He is lost','He is sick','He is angry'],1],['Who does his work?',['Donny and Walter','Hank and his mom','Nobody'],0],['What do Donny and Walter do with the garbage?',['They sell it','They burn it','They eat some of it'],2]]},
+{id:'tk10',yt:'MR45DdzL9_A',nom:'Santaga yordam',daraja:'A2',uz:274,s:`sleigh|sleɪ|chana|Horses pulled the sleigh.|Otlar chanani tortdi.|🛷
+deliver|dɪˈlɪvər|yetkazib bermoq|They deliver food at night.|Ular kechasi ovqat yetkazib beradi.|📦
+present|ˈprezənt|sovg'a|This present is for you.|Bu sovg'a sizga.|🎁
+strong|strɔːŋ|kuchli|Elephants are very strong.|Fillar juda kuchli.|💪
+carry|ˈkæri|ko'tarmoq, tashimoq|Can you carry this bag?|Bu sumkani ko'tarib bera olasizmi?|🛍️
+bright|braɪt|yorqin, yorug'|The moon is bright tonight.|Bu kecha oy yorug'.|🌕
+heavy|ˈhevi|og'ir|This box is heavy.|Bu quti og'ir.|🏋️
+miracle|ˈmɪrəkəl|mo'jiza|It was a real miracle.|Bu haqiqiy mo'jiza edi.|✨
+beautiful|ˈbjuːtɪfəl|chiroyli|The mountains are beautiful.|Tog'lar chiroyli.|🏔️
+higher|ˈhaɪər|balandroq|The plane went higher.|Samolyot balandroq ko'tarildi.|🛫`,t:[['What does Santa need?',['A new coat','A new sleigh','A map'],1],['Who becomes the sleigh?',['Trash Truck','Walter','Hank'],0],['What helps them fly?',['Wings','A plane','Magic dust'],2]]}
+].map(d=>({...d,tur:'multfilm',film:'Trash Truck',kanal:'Netflix Jr.',e:'🚛',s:d.s.split('\n').map(x=>{const[w,i,t,g,u,e]=x.split('|');IPA[w]??=i;LUGAT[w]??=t;return{w,t,g,u,e}})}));
+/* Ko'rish sahifasi */
+function tomYop(){const M=$('tomosha');if(!M.hidden){M.hidden=true;M.replaceChildren()}}
+function tomOch(d){P&&P.yop();P=null;$('uy').hidden=true;$('sozdars').hidden=$('lugat').hidden=true;const M=$('tomosha');M.hidden=false;scrollTo(0,0);D={id:d.id,q:[]};TEST[d.id]=d.t;navbat++;
+ const tep=el('div','tmt'),o=el('button','ik'),f=el('iframe'),v=el('div','tmv'),chap=el('div','tmc'),man=el('p','x tmm','Video: '),a=el('a',0,"Netflix Jr., YouTube'dagi rasmiy kanal");o.type='button';o.append(ik('chap'));o.setAttribute('aria-label','Orqaga');o.onclick=uy;tep.append(o,el('h1',0,d.nom),el('span','dj',d.daraja));
+ f.src=`https://www.youtube.com/embed/${d.yt}?cc_load_policy=1&cc_lang_pref=en&rel=0&playsinline=1`;f.title=d.nom;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';v.append(f);a.href='https://www.youtube.com/watch?v='+d.yt;a.target='_blank';a.rel='noopener';man.append(a,". Subtitr chiqmasa, videodagi CC tugmasini bosing. TingLab Netflix bilan bog'liq emas.");
+ const ts=el('section','panel'),tj=el('div');ts.append(el('h2',0,'Tushundingizmi?'),tj);chap.append(v,man,ts);test(tj);
+ const sz=el('section','panel tms'),L=el('ul');for(const x of d.s){const l=el('li'),t=el('div'),b=el('i',0,x.e);b.setAttribute('aria-hidden','true');t.append(el('b',0,x.w),el('span','x',x.t));l.append(b,t,oqil(x.w));L.append(l)}
+ sz.append(el('h2',0,"Avval shu 10 ta so'zni biling"),tugma(szTam(d)?"So'zlarni takrorlash":"So'zlarni o'rganish",()=>sozDars(d),true),L);const g=el('div','tmg');g.append(chap,sz);M.replaceChildren(tep,g);o.focus({preventScroll:true})}
+function tomKarta(d){const g=el('div'),b=el('button','dars'),r=el('span','rasm'),i=el('span','mal'),m=el('img');b.type='button';m.alt='';m.loading='lazy';m.src=muqova(d);m.onerror=()=>m.remove();r.append(m,el('span','dj',d.daraja),el('span','uzunl',vaqt(d.uz)));i.append(el('b',0,d.nom),el('small',0,"Video, 10 ta so'z, test"));b.append(r,i);b.onclick=()=>tomOch(d);g.append(b);return g}
