@@ -50,11 +50,13 @@ function kodXabar(kod: string) {
   };
 }
 async function profXabar(id: number) {
-  const [o] = await sql`select ism, nom, malumot from tl.odam where id = ${id}`;
-  const t = o.malumot?.tt ?? {}, p = t.prof ?? {}, sz = Object.keys(t.sz ?? {}).length;
+  const [o] = await sql`select ism, nom, malumot, to_char(yaratilgan at time zone 'Asia/Tashkent', 'DD.MM.YYYY') as sana, to_char(now() at time zone 'Asia/Tashkent', 'YYYY-MM-DD') as bugun,
+    (select count(*)::int from tl.sessiya where odam = ${id}) as qur from tl.odam where id = ${id}`;
+  const t = o.malumot?.tt ?? {}, p = t.prof ?? {}, v = t.vq ?? {};
+  const son = (x: unknown) => Object.keys(x ?? {}).length, daq = (k: string) => Object.values(v[k] ?? {}).reduce((a: number, b) => a + (Number(b) || 0), 0) / 60;
   return {
-    text: `👤 <b>${toza(p.n || o.ism)}</b>${o.nom ? "\n@" + o.nom + " (TingLab)" : ""}\n\n🎯 Daraja: ${toza(p.l || "tanlanmagan")}\n📚 Lug'atdagi so'zlar: ${o.malumot?.lug?.length ?? 0}\n🗣 Aytilgan gaplar: ${Object.keys(t.b ?? {}).length}\n✅ Tugatilgan so'z darslari: ${sz}\n📅 Mashq kunlari: ${t.kun?.length ?? 0}`,
-    reply_markup: { inline_keyboard: [[SAYTGA]] },
+    text: `👤 <b>Profil</b>\n\nIsm: <b>${toza(p.n || o.ism)}</b>${o.nom ? `\nUsername: <b>${o.nom}</b>` : ""}\nDaraja: <b>${toza(p.l || "tanlanmagan")}</b>\nRo'yxatdan o'tgan: ${o.sana}\n\n🎧 Mashq: bugun ${Math.floor(daq(o.bugun))} daq · jami ${Math.floor(Object.keys(v).reduce((a, k) => a + daq(k), 0))} daq\n📅 Mashq kunlari: <b>${son(t.kun)}</b>\n🗣 Aytilgan gaplar: <b>${son(t.b)}</b>\n✅ So'z darslari: <b>${son(t.sz)}</b>\n📚 Lug'atdagi so'zlar: <b>${son(o.malumot?.lug)}</b>\n🎁 Taklif qilganlaringiz: <b>${await dostlar(id)}</b>`,
+    reply_markup: { inline_keyboard: [[{ text: `📱 Qurilmalar (${o.qur})`, callback_data: "qur" }, { text: "🎁 Taklif qilish", callback_data: "taklif" }], [SAYTGA]] },
   };
 }
 async function qurXabar(id: number) {
@@ -89,6 +91,7 @@ async function bot(req: Request) {
     await tg("answerCallbackQuery", { callback_query_id: c.id });
     if (c.data === "kod") await yangila(kodXabar(await kodBer(id)));
     else if (c.data === "taklif") await yubor(await takXabar(id));
+    else if (c.data === "qur") await yubor(await qurXabar(id));
     else if (c.data === "chiq") { await sql`delete from tl.sessiya where odam = ${id}`; await yangila(await qurXabar(id)); }
   } else if (matn.includes("Profil")) await yubor(await profXabar(id));
   else if (matn.includes("Qurilmalar")) await yubor(await qurXabar(id));
