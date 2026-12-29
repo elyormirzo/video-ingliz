@@ -13,5 +13,8 @@ python3 -m http.server 8000
 - `lugat.js`: namuna darslar lug'ati va test savollari
 - `ilova.js`: pleyerlar, subtitr o'qish va mashqlar
 
+Yangi dars qo'shish: `darslar.js` ga dars (`yt`, `q`), `lugat.js` ga uning so'zlari va test savollari yoziladi.
+Inglizcha matn YouTube transkriptidan (vaqtlari bilan) yoki SRT/VTT fayldan olinadi.
+
 YouTube darslari faqat http(s) orqali ochilganda ishlaydi, `file://` orqali emas.
 Foydalanuvchi qo'shgan darslar brauzerning `localStorage` xotirasida saqlanadi.
