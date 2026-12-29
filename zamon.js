@@ -35,3 +35,13 @@ $('izlash').addEventListener('click',e=>{if(e.target===$('izlash'))$('izlash').c
  /* Keng ekranda qidiruv tepadagi qatorda turadi */
  const mq=matchMedia('(min-width:1000px)'),q=()=>mq.matches?$('izjoy').after(b):$('b-video').prepend(b);mq.addEventListener('change',q);q()}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'&&!$('uy').hidden&&!document.querySelector('dialog[open]')&&$('shorts').hidden){e.preventDefault();izlaOch()}});
+/* Brauzerning "orqaga" tugmasi: ochiq dars, Shorts yoki bo'limni yopadi, saytdan chiqarib yubormaydi */
+{let hz=0,kut=false,ty=0,tb=yorliq,och1=$('uy').hidden;history.scrollRestoration='manual';history.replaceState({c:0},'');
+ const chuq=()=>(yorliq!=='video')+$('uy').hidden;
+ const tekis=()=>{if(kut)return;const c=chuq();while(hz<c)history.pushState({c:++hz},'');if(hz>c){kut=true;history.go(c-hz);hz=c}};
+ addEventListener('scroll',()=>{if(!$('uy').hidden)ty=scrollY},{passive:true});
+ new MutationObserver(()=>{const h=$('uy').hidden;if(och1&&!h&&tb===yorliq)scrollTo(0,ty);och1=h;tb=yorliq;tekis()}).observe($('uy'),{attributes:true,attributeFilter:['hidden'],subtree:true,childList:true});
+ addEventListener('popstate',e=>{const c=e.state?.c||0;if(kut){kut=false;hz=c;tekis();return}hz=c;if(document.querySelector('dialog[open]')){document.querySelector('dialog[open]').close();tekis();return}
+  window.speechSynthesis?.cancel();if($('uy').hidden)uy();else if(yorliq!=='video')otish('video');tekis()});tekis()}
+/* Shorts: videodan tashqaridagi qora joyni bossa ham yopiladi */
+$('shorts').addEventListener('click',e=>{if(e.target===$('shorts'))uy()});

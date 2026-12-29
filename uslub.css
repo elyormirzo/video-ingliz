@@ -70,3 +70,7 @@ dialog:focus-visible{outline:0}
 @media(max-width:480px){.dvk .q{display:grid;grid-template-columns:1.25fr 1fr 1fr}.dvk .t{justify-content:center;padding-inline:6px;white-space:nowrap}.dvk .t:not(.a) svg{display:none}}
 @media(max-width:374px){.dvk .q{grid-template-columns:1fr 1fr}.dvk .t.a{grid-column:1/-1}}
 .dvn{padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left}.dvn:hover{color:var(--asos)}
+/* Bitta gap mashqidagi dars subtitri */
+.dsub{margin:20px 0 14px;padding-top:14px;border-top:1px solid var(--chiziq)}.dsub h2{margin:0 0 10px;font-size:18px}.tttin [aria-pressed=true]{background:var(--asosfon);color:var(--asos)}@media(max-width:480px){.tttin .t{padding-inline:12px}#dars.tt .tttin{gap:6px}}.dsl{position:relative;display:grid;gap:4px;max-height:min(42dvh,420px);overflow-y:auto;scrollbar-width:thin}.dsl .qator{width:100%;margin:0;padding:9px 12px;text-align:left;border-radius:14px;background:none}.dsl .qator:hover:not(.on){background:var(--kul)}.dsl .qator.on{background:var(--asosfon)}.dsl .en{font-size:16px;font-weight:500}.dst{display:inline-flex;align-items:center;gap:8px;margin-top:12px}
+/* Shorts'dan chiqish ko'rinib tursin */
+.sht .shy:first-child{background:#f5f5f7;color:#000}.sho .chq{background:#f5f5f7;color:#000;margin-bottom:20px}
