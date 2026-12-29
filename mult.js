@@ -231,7 +231,57 @@ knee|niː|tizza|My knee hurts when I run.|Yugurganimda tizzam og'riydi.|🦵
 skeleton|ˈskelɪtən|skelet|We saw a dinosaur skeleton in the museum.|Muzeyda dinozavr skeletini ko'rdik.|💀
 swallow|ˈswɑːloʊ|yutmoq|Swallow this pill with water.|Bu dorini suv bilan yuting.|💊
 measure|ˈmeʒər|o'lchamoq|Measure the table before you buy it.|Stolni sotib olishdan oldin o'lchang.|📏
-squirrel|ˈskwɜːrəl|olmaxon|The squirrel ran up the tree.|Olmaxon daraxtga chopib chiqdi.|🐿️`,t:[["What is Mr. Curry building?", ["A model boat", "A house", "A chair"], 0], ["What does Paddington use to test his reflexes?", ["A spoon", "A hammer", "A ball"], 1], ["Which animal makes Mr. Curry angry?", ["Cats", "Birds", "Squirrels"], 2]]}
+squirrel|ˈskwɜːrəl|olmaxon|The squirrel ran up the tree.|Olmaxon daraxtga chopib chiqdi.|🐿️`,t:[["What is Mr. Curry building?", ["A model boat", "A house", "A chair"], 0], ["What does Paddington use to test his reflexes?", ["A spoon", "A hammer", "A ball"], 1], ["Which animal makes Mr. Curry angry?", ["Cats", "Birds", "Squirrels"], 2]]},
+{id:'mk14',yt:'n0WHZ-YhAhQ',nom:"Birinchi parvoz",daraja:'A2',uz:203,film:'Yangi multfilmlar',asar:'Llama Llama',kanal:'Netflix Jr.',e:'✈️',s:`airport|ˈerpɔːrt|aeroport|We arrived at the airport early.|Aeroportga erta yetib keldik.|🛫
+plane|pleɪn|samolyot|The plane is above the clouds.|Samolyot bulutlar ustida.|✈️
+flight|flaɪt|parvoz|Our flight is at six o'clock.|Parvozimiz soat oltida.|🎫
+cloud|klaʊd|bulut|A white cloud covered the sun.|Oq bulut quyoshni to'sdi.|☁️
+seat|siːt|o'rindiq|Is this seat free?|Bu o'rindiq bo'shmi?|💺
+toy|tɔɪ|o'yinchoq|The boy lost his favorite toy.|Bola sevimli o'yinchog'ini yo'qotdi.|🧸
+cousin|ˈkʌzən|amakivachcha, xolavachcha|My cousin lives in Samarkand.|Amakivachcham Samarqandda yashaydi.|👫
+snack|snæk|yengil tamaddi|I had a small snack at school.|Maktabda yengil tamaddi qildim.|🥨
+excited|ɪkˈsaɪtɪd|juda xursand, hayajonda|We are excited about the trip.|Biz safardan juda xursandmiz.|🤩
+vacation|veɪˈkeɪʃən|ta'til|They are on vacation in Turkey.|Ular Turkiyada ta'tilda.|🧳`,t:[["Where does Llama Llama go first?", ["To school", "To the airport", "To the beach"], 1], ["How many times has he flown before?", ["Never", "Once", "Many times"], 0], ["What do the houses look like from the plane?", ["Boxes", "Clouds", "Toys"], 2], ["Whom will he meet after the flight?", ["His cousins", "His teacher", "A pilot"], 0]]},
+{id:'mk15',yt:'ZqkbnGO5YSE',nom:"Qor haykallari tanlovi",daraja:'B1',uz:275,film:'Yangi multfilmlar',asar:'Llama Llama',kanal:'Netflix Jr.',e:'⛄',s:`sculpture|ˈskʌlptʃər|haykal|There is a big sculpture in the park.|Parkda katta haykal bor.|🗿
+contest|ˈkɑːntest|tanlov|She won the singing contest.|U qo'shiq tanlovida g'olib bo'ldi.|🏁
+judge|dʒʌdʒ|hakam|The judge gave me ten points.|Hakam menga o'n ball berdi.|⚖️
+winner|ˈwɪnər|g'olib|The winner gets a prize.|G'olib sovrin oladi.|🥇
+choose|tʃuːz|tanlamoq|Choose one book from the shelf.|Javondan bitta kitob tanlang.|👉
+decide|dɪˈsaɪd|qaror qilmoq|I can't decide what to wear.|Nima kiyishni hal qila olmayapman.|🤔
+different|ˈdɪfrənt|har xil, boshqacha|My two sisters are very different.|Ikki opam juda har xil.|🎭
+library|ˈlaɪbreri|kutubxona|The library is quiet in the morning.|Ertalab kutubxona tinch bo'ladi.|📚
+sunglasses|ˈsʌnɡlæsɪz|quyosh ko'zoynagi|Wear your sunglasses at the beach.|Plyajda quyosh ko'zoynagi taqing.|🕶️
+trophy|ˈtroʊfi|kubok|Our team brought home a trophy.|Jamoamiz uyga kubok olib keldi.|🏆`,t:[["What is Llama Llama's job in the contest?", ["He is the judge", "He is a player", "He sells cocoa"], 0], ["Why is it hard to choose?", ["It is too dark", "All the sculptures are different", "He is sleepy"], 1], ["Who wins in the end?", ["Only Nelly", "Nobody", "Everyone, in a different category"], 2], ["What does Euclid get?", ["A trophy", "A ribbon", "A hat"], 0]]},
+{id:'mk16',yt:'eEJoft6Xpfw',nom:"Yo'qolgan makkajo'xori",daraja:'B1',uz:228,film:'Yangi multfilmlar',asar:'The Creature Cases',kanal:'Netflix Jr.',e:'🍿',s:`corn|kɔːrn|makkajo'xori|We grow corn in our garden.|Bog'imizda makkajo'xori ekamiz.|🌽
+shortcut|ˈʃɔːrtkʌt|qisqa yo'l|I know a shortcut to the station.|Bekatga qisqa yo'l bilaman.|↪️
+catch|kætʃ|tutmoq|Catch the ball with both hands.|To'pni ikki qo'lingiz bilan tuting.|🧤
+bait|beɪt|xo'rak (tutish uchun)|He used bread as bait for the fish.|U baliqqa xo'rak qilib non ishlatdi.|🪤
+battery|ˈbætəri|batareya|My phone battery is low.|Telefonimning batareyasi kam qoldi.|🔋
+cafeteria|ˌkæfəˈtɪriə|oshxona (maktab, ishxonada)|We eat lunch in the cafeteria.|Biz oshxonada tushlik qilamiz.|🍱
+misunderstanding|ˌmɪsʌndərˈstændɪŋ|tushunmovchilik|It was just a misunderstanding.|Bu shunchaki tushunmovchilik edi.|❓
+gift|ɡɪft|sovg'a|I bought a gift for my mother.|Onamga sovg'a sotib oldim.|🎁
+fancy|ˈfænsi|nafis, hashamatli|They ate at a fancy restaurant.|Ular hashamatli restoranda ovqatlanishdi.|💎
+steal|stiːl|o'g'irlamoq|It is wrong to steal.|O'g'irlash yomon ish.|🕵️`,t:[["Whom are Sam and Kit chasing?", ["A squirrel", "A cat", "A chicken"], 0], ["How do they catch him?", ["With a net", "With the smell of popcorn", "With a rope"], 1], ["What do they tell Director Scratch?", ["Go home", "Be quiet", "Happy birthday"], 2]]},
+{id:'mk17',yt:'cRDaHnHLJbU',nom:"G'ordagi qutqaruv",daraja:'A2',uz:192,film:'Yangi multfilmlar',asar:'Not Quite Narwhal',kanal:'Netflix Jr.',e:'🦄',s:`crab|kræb|qisqichbaqa|A crab walks sideways.|Qisqichbaqa yonlamasiga yuradi.|🦀
+dragon|ˈdræɡən|ajdaho|The dragon in the story breathes fire.|Ertakdagi ajdaho olov purkaydi.|🐉
+safe|seɪf|xavfsiz|This place is safe for children.|Bu joy bolalar uchun xavfsiz.|🛟
+glow|ɡloʊ|nur sochmoq|The stars glow at night.|Yulduzlar kechasi nur sochadi.|🌟
+bubble|ˈbʌbəl|pufak|The child made a big bubble.|Bola katta pufak chiqardi.|🫧
+echo|ˈekoʊ|aks sado|I heard my echo in the mountains.|Tog'da aks sadoyimni eshitdim.|🔊
+anywhere|ˈeniwer|istalgan joyda|You can sit anywhere.|Istalgan joyga o'tirishingiz mumkin.|📍
+brilliant|ˈbrɪljənt|juda zo'r, daho|That is a brilliant idea.|Bu juda zo'r fikr.|🧠
+dance|dæns|raqsga tushmoq|We dance at every wedding.|Har to'yda raqsga tushamiz.|💃
+feel|fiːl|his qilmoq|I feel cold without my coat.|Paltosiz sovuqni his qilyapman.|🤚`,t:[["Whom are they looking for?", ["Crabby", "A dragon", "Pixie"], 0], ["Why is it hard to find him?", ["He is asleep", "There is an echo", "He is too small"], 1], ["What do they do to help him?", ["They sing", "They swim", "They dance"], 2]]},
+{id:'mk18',yt:'1BmcE6OFRyE',nom:"Murabbo kuni",daraja:'A2',uz:398,film:'Yangi multfilmlar',cc:'en-GB',asar:'Masha and the Bear',kanal:'Masha and the Bear',e:'🍓',s:`jam|dʒæm|murabbo|I like bread with jam.|Murabboli nonni yaxshi ko'raman.|🍓
+bear|ber|ayiq|A bear sleeps all winter.|Ayiq butun qish uxlaydi.|🐻
+salt|sɔːlt|tuz|The soup needs more salt.|Sho'rvaga yana tuz kerak.|🧂
+astronaut|ˈæstrənɔːt|astronavt|She wants to be an astronaut.|U astronavt bo'lmoqchi.|🧑‍🚀
+ear|ɪr|quloq|My left ear hurts.|Chap qulog'im og'riyapti.|👂
+pot|pɑːt|qozon|The pot is on the stove.|Qozon plita ustida.|🍲
+carrot|ˈkærət|sabzi|Rabbits love a fresh carrot.|Quyonlar yangi sabzini yaxshi ko'radi.|🥕
+peek|piːk|mo'ralamoq|Don't peek at your present.|Sovg'angizga mo'ralamang.|🫣
+weird|wɪrd|g'alati|This cheese has a weird taste.|Bu pishloqning ta'mi g'alati.|🤨
+ready|ˈredi|tayyor|Dinner is ready.|Kechki ovqat tayyor.|✅`,t:[["What does Masha say she is?", ["A doctor", "An astronaut", "A teacher"], 1], ["What does she cook?", ["Jam", "Soup", "Bread"], 0], ["Which vegetable does she add?", ["Potatoes", "Onions", "Carrots"], 2]]}
 ].map(d=>({film:'Trash Truck',kanal:'Netflix Jr.',e:'🚛',...d,cc:d.cc||'en-US',tur:'multfilm',s:d.s.split('\n').map(x=>{const[w,i,t,g,u,e]=x.split('|');IPA[w]??=i;LUGAT[w]??=t;return{w,t,g,u,e}})}));
 /* Ko'rish sahifasi */
 let tomP=null;
