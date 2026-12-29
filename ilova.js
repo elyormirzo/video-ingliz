@@ -20,7 +20,8 @@ function belgisiz(l,a){let s=l,n=0,k=0;for(;!k||n<a;k++){const m=s.match(/^[\s,]
 function transkript(s){const r=[];let yangi=false;for(let l of s.replace(/\r/g,'').split('\n')){l=l.trim();if(!l||/^(эпизод|глава|раздел|chapter|bo'lim|bob|qism) \d+: /i.test(l))continue;
   const m=l.match(/^((?:\d+:)?\d{1,2}:[0-5]\d)(.*)$/);if(m){const a=m[1].split(':').reduce((a,b)=>a*60+ +b,0),t=m[2].trim();r.push({a,t:belgisiz(t,a)});yangi=!t;continue}
   const o=r.at(-1);if(!o)continue;if(yangi){yangi=false;l=belgisiz(l,o.a)}else if(/[а-яё]/i.test(l)&&!/[a-z]/i.test(l)&&/[a-z]/i.test(o.t))continue;o.t+=' '+l}
- const q=r.filter(x=>x.t=x.t.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim());q.forEach((x,i)=>{const k=q[i+1];const uz=x.a+2+x.t.split(' ').length*.6;x.b=k&&k.a>x.a?Math.min(k.a,uz):uz});return q}
+ return tozaQ(r)}
+function tozaQ(r){const q=r.filter(x=>x.t=x.t.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim());q.forEach((x,i)=>{const k=q[i+1];const uz=x.a+2+x.t.split(' ').length*.6;x.b=k&&k.a>x.a?Math.min(k.a,uz):uz});return q}
 const oqi=s=>s.includes('-->')?srt(s):transkript(s);
 function ytId(h){const m=h.trim().match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)||h.trim().match(/^([\w-]{11})$/);return m&&m[1]}
 /* Bo'lak-bo'lak subtitrni to'liq gaplarga yig'adi: tarjima surilib ketmaydi */
