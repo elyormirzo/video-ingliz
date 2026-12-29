@@ -7,7 +7,7 @@ async function sora(amal,b={}){const r=await fetch(SERVER,{method:'POST',body:JS
  if(!r.ok){const e=new Error(j.x||'server');e.x=j.x;throw e}return j}
 /* Ikki qurilmadagi ma'lumot qo'shiladi, hech qaysi so'z yoki kun yo'qolmaydi */
 function qosh2(m){if(!m)return;for(const s of m.lug){const b=lug.find(x=>x.w===s.w);if(!b)lug.push(s);else if(s.k>b.k)Object.assign(b,s)}
- const s=m.tt;tt.b={...s.b,...tt.b};tt.sz={...s.sz,...tt.sz};if(s.vq){const v={...tt.vq};for(const k in s.vq){v[k]={...v[k]};for(const q in s.vq[k])v[k][q]=Math.max(v[k][q]||0,s.vq[k][q])}tt.vq=v}if((s.prof?.v||0)>(tt.prof?.v||0))tt.prof=s.prof;tt.kun=[...new Set([...(s.kun||[]),...tt.kun])].sort().slice(-400);
+ const s=m.tt;tt.b={...s.b,...tt.b};tt.sz={...s.sz,...tt.sz};if(s.sh)tt.sh={...s.sh,...tt.sh};if(s.vq){const v={...tt.vq};for(const k in s.vq){v[k]={...v[k]};for(const q in s.vq[k])v[k][q]=Math.max(v[k][q]||0,s.vq[k][q])}tt.vq=v}if((s.prof?.v||0)>(tt.prof?.v||0))tt.prof=s.prof;tt.kun=[...new Set([...(s.kun||[]),...tt.kun])].sort().slice(-400);
  if(s.s>tt.s){tt.s=s.s;tt.k=s.k;tt.o=s.o}else if(s.s===tt.s){tt.k=[...new Set([...s.k,...tt.k])];tt.o=Math.max(tt.o,s.o)}}
 const yoz2=()=>{try{localStorage.vi_lugat=JSON.stringify(lug);localStorage.vi_takror=JSON.stringify(tt)}catch{}if(!$('uy').hidden)uy();else pill()};
 /* saqla() va ttSaqla() har o'zgarishda chaqiradi */

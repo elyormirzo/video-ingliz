@@ -173,10 +173,10 @@ function uzQoy(){uzk=uzh>0;const b=$('uzk');b.textContent='UZ';b.setAttribute('a
 $('uzk').onclick=()=>{uzh=(uzh+1)%3;uzQoy();oxirgi=-1;chiz()};uzQoy();
 function rangQoy(){const t=document.documentElement.dataset.k==='tun';document.querySelectorAll('.rang').forEach(b=>{b.replaceChildren(ik(t?'quyosh':'oy'));b.setAttribute('aria-label',t?"Yorug' ko'rinish":"Tungi ko'rinish")});document.querySelector('meta[name=theme-color]').content=t?'#0f111b':'#f3f4f9'}
 document.querySelectorAll('.rang').forEach(b=>b.onclick=()=>{const k=document.documentElement.dataset.k==='tun'?'kun':'tun';document.documentElement.dataset.k=k;try{localStorage.vi_rang=k}catch{}rangQoy()});rangQoy();
-document.addEventListener('keydown',e=>{if(!P||$('varaq').open||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+document.addEventListener('keydown',e=>{if(!P||P.sh||$('varaq').open||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();surish(e.key==='ArrowLeft'?-1:1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){e.preventDefault();rejim==='tt'?(P.on()?P.pause():gap2(TT[tt.o].q)):ijro()}});
 let holat=null;
-setInterval(()=>{if(!P)return;const edi=P.on();P.tik();const t=P.ol(),hq=halqa&&rejim!=='tt'&&rejim!=='test'?D.q[ix]:null;
+setInterval(()=>{if(!P||P.sh)return;const edi=P.on();P.tik();const t=P.ol(),hq=halqa&&rejim!=='tt'&&rejim!=='test'?D.q[ix]:null;
  const y=$('yol');y.min=D.boshi||0;y.max=P.uzun();if(document.activeElement!==y||P.on())y.value=t;y.style.setProperty('--f',100*(y.value-y.min)/(y.max-y.min||1)+'%');if(holat!==P.on()){holat=P.on();$('oyna').replaceChildren(ik(holat?'tox':'ijro'));$('oyna').setAttribute('aria-label',holat?"To'xtatish":'Boshlash')}$('soat').textContent=vaqt(Math.max(0,t-(D.boshi||0)))+' / '+vaqt(P.uzun()-(D.boshi||0));
  if(hq&&edi&&t>=hq.b-.01){if(Date.now()-kutH>700){kutH=Date.now();tugash=null;P.seek(hq.a);P.play()}return}
  if(tugash!=null&&!hq&&t>=tugash-.03){P.pause();tugash=null}
