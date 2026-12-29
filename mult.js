@@ -23,7 +23,7 @@ stuck|stʌk|tiqilib qolgan|The key is stuck in the lock.|Kalit qulfda tiqilib qo
 fair|fer|adolatli, insofli|That is a fair price.|Bu insofli narx.|⚖️
 easy|ˈiːzi|oson|This question is easy.|Bu savol oson.|👌`,t:[['What game do they play?',['Football','Chess','Hide-and-seek'],2],['Who is Hank hiding from?',['Trash Truck','His mom','Ms. Mona'],0],['What does Donny think Hank hates?',['Pizza','Baths','School'],1],['What do you do first in this game?',['Sleep','Eat','Count'],2]]},
 {id:'tk3',yt:'5zYYbPngxgc',nom:'Plyajdagi kun',daraja:'A1',uz:198,s:`beach|biːtʃ|plyaj|We walked on the beach.|Plyajda sayr qildik.|🏖️
-shovel|ˈʃʌvəl|belkurak|He has a small red shovel.|Uning kichkina qizil belkuragi bor.|⛏️
+shovel|ˈʃʌvəl|belkurak|He has a small red shovel.|Uning kichkina qizil belkuragi bor.|🧑‍🌾
 mermaid|ˈmɜːrmeɪd|suv parisi|She drew a mermaid.|U suv parisini chizdi.|🧜‍♀️
 sand|sænd|qum|The sand is hot today.|Bugun qum issiq.|🏜️
 wave|weɪv|to'lqin|A big wave hit the boat.|Katta to'lqin qayiqqa urildi.|🌊
