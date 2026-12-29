@@ -101,15 +101,55 @@ bright|braɪt|yorqin, yorug'|The moon is bright tonight.|Bu kecha oy yorug'.|�
 heavy|ˈhevi|og'ir|This box is heavy.|Bu quti og'ir.|🏋️
 miracle|ˈmɪrəkəl|mo'jiza|It was a real miracle.|Bu haqiqiy mo'jiza edi.|✨
 beautiful|ˈbjuːtɪfəl|chiroyli|The mountains are beautiful.|Tog'lar chiroyli.|🏔️
-higher|ˈhaɪər|balandroq|The plane went higher.|Samolyot balandroq ko'tarildi.|🛫`,t:[['What does Santa need?',['A new coat','A new sleigh','A map'],1],['Who becomes the sleigh?',['Trash Truck','Walter','Hank'],0],['What helps them fly?',['Wings','A plane','Magic dust'],2]]}
-].map(d=>({...d,cc:d.cc||'en-US',tur:'multfilm',film:'Trash Truck',kanal:'Netflix Jr.',e:'🚛',s:d.s.split('\n').map(x=>{const[w,i,t,g,u,e]=x.split('|');IPA[w]??=i;LUGAT[w]??=t;return{w,t,g,u,e}})}));
+higher|ˈhaɪər|balandroq|The plane went higher.|Samolyot balandroq ko'tarildi.|🛫`,t:[['What does Santa need?',['A new coat','A new sleigh','A map'],1],['Who becomes the sleigh?',['Trash Truck','Walter','Hank'],0],['What helps them fly?',['Wings','A plane','Magic dust'],2]]},
+{id:'mk1',yt:'bdKuavwb6G0',nom:"Adashib qolgan kit bolasi",daraja:'A2',uz:286,film:'Yangi multfilmlar',asar:'Puffin Rock',e:'🐧',kanal:'Netflix Jr.',s:`whale|weɪl|kit|A whale is bigger than a bus.|Kit avtobusdan katta.|🐋
+seal|siːl|tyulen|The seal is lying on the rock.|Tyulen tosh ustida yotibdi.|🦭
+swimmer|ˈswɪmər|suzuvchi|My sister is a good swimmer.|Singlim yaxshi suzuvchi.|🏊
+jellyfish|ˈdʒelifɪʃ|meduza|Don't touch the jellyfish.|Meduzaga tegmang.|🪼
+sting|stɪŋ|chaqmoq|Bees can sting you.|Arilar sizni chaqishi mumkin.|🐝
+unhappy|ʌnˈhæpi|xafa, baxtsiz|Why is the baby unhappy?|Chaqaloq nega xafa?|😟
+shallow|ˈʃæloʊ|sayoz|The river is shallow here.|Daryo bu yerda sayoz.|🏖️
+ocean|ˈoʊʃən|okean|This fish lives in the ocean.|Bu baliq okeanda yashaydi.|🌊
+dolphin|ˈdɑːlfɪn|delfin|The dolphin jumped out of the water.|Delfin suvdan sakrab chiqdi.|🐬
+shore|ʃɔːr|qirg'oq|We walked along the shore.|Biz qirg'oq bo'ylab yurdik.|🏝️`,t:[["Who is lost?", ["A young seal", "A young whale", "A dolphin"], 1], ["What is a group of whales called?", ["A pod", "A team", "A school"], 0], ["Who comes to help Oona?", ["The jellyfish", "The crabs", "The dolphins"], 2], ["Where does the whale need to go?", ["To the beach", "To the open ocean", "To a river"], 1]]},
+{id:'mk2',yt:'pYCZ6XJ_7RA',nom:"Sirli kalit",daraja:'A1',uz:433,cc:'en',film:'Yangi multfilmlar',asar:'Pocoyo',e:'🔑',kanal:'Pocoyo English',s:`key|kiː|kalit|I can't find my key.|Kalitimni topa olmayapman.|🔑
+treasure|ˈtreʒər|xazina|The children looked for treasure.|Bolalar xazina qidirishdi.|💰
+shiny|ˈʃaɪni|yaltiroq|She has shiny new shoes.|Uning yaltiroq yangi tuflisi bor.|🌟
+chest|tʃest|sandiq|The old chest is full of toys.|Eski sandiq o'yinchoqlarga to'la.|🧰
+pirate|ˈpaɪrət|qaroqchi|The pirate has a black hat.|Qaroqchining qora shlyapasi bor.|🏴‍☠️
+unlock|ʌnˈlɑːk|qulfni ochmoq|Please unlock the door.|Iltimos, eshik qulfini oching.|🔓
+basement|ˈbeɪsmənt|yerto'la|We keep potatoes in the basement.|Biz kartoshkani yerto'lada saqlaymiz.|🪜
+bottom|ˈbɑːtəm|tub, eng pasti|The coin is at the bottom of the glass.|Tanga stakan tubida.|⬇️
+inside|ɪnˈsaɪd|ichida|It is warm inside the house.|Uy ichida iliq.|📦
+explore|ɪkˈsplɔːr|o'rganib chiqmoq|Let's explore the old city.|Keling, eski shaharni o'rganib chiqamiz.|🧭`,t:[["What does Pocoyo find first?", ["A key", "A hat", "A ball"], 0], ["What does he want to find?", ["A friend", "Treasure", "Food"], 1], ["Whom does he wake up?", ["Sleepy Bird", "Pato", "Elly"], 0], ["What is in the chest?", ["Sweets", "Toys", "Lots of keys"], 2]]},
+{id:'mk3',yt:'cG6ne6Xn6vM',nom:"Changyutgich yutgan mashina",daraja:'A1',uz:447,cc:'en',av:1,film:'Yangi multfilmlar',asar:'Bing',e:'🐰',kanal:'Bing',s:`floor|flɔːr|pol|The cat is sleeping on the floor.|Mushuk polda uxlayapti.|🧹
+coffee|ˈkɔːfi|qahva|My father drinks coffee every morning.|Otam har kuni ertalab qahva ichadi.|☕
+thirsty|ˈθɜːrsti|chanqagan|I am thirsty, give me some water.|Chanqadim, menga suv bering.|🥤
+crisps|krɪsps|chips|I bought two bags of crisps.|Ikki paket chips sotib oldim.|🍟
+sleepy|ˈsliːpi|uyqusi kelgan|I feel sleepy after lunch.|Tushlikdan keyin uyqum keladi.|😴
+tummy|ˈtʌmi|qorin (bolalar tilida)|The baby has a full tummy.|Chaqaloqning qorni to'q.|🍲
+hurt|hɜːrt|og'rimoq|My feet hurt after the long walk.|Uzoq yurishdan keyin oyoqlarim og'riyapti.|🤕
+spill|spɪl|to'kib yubormoq|Be careful, don't spill the milk.|Ehtiyot bo'ling, sutni to'kib yubormang.|🥛
+button|ˈbʌtən|tugma|Press the red button.|Qizil tugmani bosing.|🔴
+careful|ˈkerfəl|ehtiyotkor|Be careful with that knife.|O'sha pichoq bilan ehtiyot bo'ling.|⚠️`,t:[["What does Flop want to drink?", ["Milk", "Coffee", "Juice"], 1], ["What is Voo Voo?", ["A vacuum cleaner", "A dog", "A baby"], 0], ["What does Voo Voo eat by accident?", ["Flop's cup", "A frog", "Bing's car"], 2], ["Where do they find the car?", ["In Voo Voo's tummy", "Under the bed", "In the garden"], 0]]},
+{id:'mk4',yt:'CVWNu3Drxpw',nom:"Oltin jamoa",daraja:'B1',uz:122,cc:'en',av:1,film:'Yangi multfilmlar',asar:'Bluey',e:'🏉',kanal:'Bluey',s:`team|tiːm|jamoa|Our team won the match.|Jamoamiz o'yinda yutdi.|👥
+gold|ɡoʊld|oltin, oltin rang|She has a gold ring.|Uning oltin uzugi bor.|🥇
+purple|ˈpɜːrpəl|binafsharang|He is wearing a purple shirt.|U binafsharang ko'ylak kiygan.|🟣
+sweetie|ˈswiːti|shirinim, jonim|Good night, sweetie.|Xayrli tun, shirinim.|💕
+both|boʊθ|ikkalasi ham|They are both doctors.|Ularning ikkalasi ham shifokor.|✌️
+same|seɪm|bir xil, o'sha|We go to the same school.|Biz bitta maktabda o'qiymiz.|🟰
+except|ɪkˈsept|dan tashqari|Everyone came except Ali.|Alidan tashqari hamma keldi.|🚫
+mate|meɪt|do'st, og'ayni|He is my best mate.|U mening eng yaqin do'stim.|🤝
+ahead|əˈhed|oldinda|There is a long road ahead.|Oldinda uzoq yo'l bor.|➡️
+luck|lʌk|omad|I wish you luck in the exam.|Imtihonda sizga omad tilayman.|🍀`,t:[["What are they watching?", ["A film", "A football game", "A race"], 1], ["Which team are Mum and Dad both on?", ["Purple", "Green", "Gold"], 2], ["Who is not on the gold team?", ["Mackenzie", "Mum", "Dad"], 0]]}
+].map(d=>({film:'Trash Truck',kanal:'Netflix Jr.',e:'🚛',...d,cc:d.cc||'en-US',tur:'multfilm',s:d.s.split('\n').map(x=>{const[w,i,t,g,u,e]=x.split('|');IPA[w]??=i;LUGAT[w]??=t;return{w,t,g,u,e}})}));
 /* Ko'rish sahifasi */
 let tomP=null;
 function tomYop(){const M=$('tomosha');if(!M.hidden){tomP=null;M.hidden=true;M.replaceChildren()}}
 /* Odam shu videoni o'zi dars qilib qo'shgan bo'lsa, o'sha ochiladi: gaplar video ostida, tarjimasi bilan. Test ham qo'shiladi */
 function tomOch(d){const oz=ozim.find(x=>x.yt===d.yt);if(oz){tomYop();TEST[oz.id]=d.t;return och(oz)}P&&P.yop();P=null;$('uy').hidden=true;$('sozdars').hidden=$('lugat').hidden=true;const M=$('tomosha');M.hidden=false;scrollTo(0,0);D={id:d.id,q:[]};TEST[d.id]=d.t;navbat++;
- const tep=el('div','tmt'),o=el('button','ik'),f=el('iframe'),v=el('div','tmv'),chap=el('div','tmc'),man=el('p','x tmm','Video: '),a=el('a',0,"Netflix Jr., YouTube'dagi rasmiy kanal");o.type='button';o.append(ik('chap'));o.setAttribute('aria-label','Orqaga');o.onclick=uy;tep.append(o,el('h1',0,d.nom),el('span','dj',d.daraja));
- f.src=`https://www.youtube.com/embed/${d.yt}?cc_load_policy=1&cc_lang_pref=${d.cc}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;f.title=d.nom;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';v.append(f);a.href='https://www.youtube.com/watch?v='+d.yt;a.target='_blank';a.rel='noopener';man.append(a,". O'zbekcha subtitrni YouTube avtomatik tarjima qiladi, xatosi bo'lishi mumkin. TingLab Netflix bilan bog'liq emas.");
+ const tep=el('div','tmt'),o=el('button','ik'),f=el('iframe'),v=el('div','tmv'),chap=el('div','tmc'),man=el('p','x tmm','Video: '),a=el('a',0,d.kanal+", YouTube'dagi rasmiy kanal");o.type='button';o.append(ik('chap'));o.setAttribute('aria-label','Orqaga');o.onclick=uy;tep.append(o,el('h1',0,d.nom),el('span','dj',d.daraja));
+ f.src=`https://www.youtube.com/embed/${d.yt}?cc_load_policy=1&cc_lang_pref=${d.cc}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;f.title=d.nom;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';v.append(f);a.href='https://www.youtube.com/watch?v='+d.yt;a.target='_blank';a.rel='noopener';man.append(a,(d.av?". Subtitrni YouTube avtomatik yozadi va tarjima qiladi":". O'zbekcha subtitrni YouTube avtomatik tarjima qiladi")+", xatosi bo'lishi mumkin. TingLab bu kanal bilan bog'liq emas.");
  /* Subtitrni YouTube pleyerining o'zi ko'rsatadi va tarjima qiladi: matn bizdan o'tmaydi. Pleyer buyruqni faqat video yurganda qabul qiladi */
  let til='en',p=null,yoniq=false;const sozla=()=>{if(p&&tomP===p&&til!=='yoq')try{p.setOption('captions','track',{languageCode:d.cc,...(til==='uz'?{translationLanguage:{languageCode:'uz',languageName:'Uzbek'}}:{})})}catch{}},qoy=()=>{if(!p||tomP!==p)return;try{if(til==='yoq'){yoniq=false;return p.unloadModule('captions')}if(yoniq)return sozla();yoniq=true;p.loadModule('captions')}catch{}setTimeout(sozla,700)};
  const st=el('div','tmb'),B=[['en','Inglizcha'],['uz',"O'zbekcha"],['yoq',"O'chiq"]].map(([k,n])=>{const b=tugma(n,()=>{til=k;B.forEach(x=>x.setAttribute('aria-pressed',x===b));qoy()});b.setAttribute('aria-pressed',k===til);return b});st.setAttribute('role','group');st.setAttribute('aria-label','Subtitr tili');st.append(el('span','x','Subtitr:'),...B);
@@ -117,4 +157,4 @@ function tomOch(d){const oz=ozim.find(x=>x.yt===d.yt);if(oz){tomYop();TEST[oz.id
  const ts=el('section','panel'),tj=el('div');ts.append(el('h2',0,'Tushundingizmi?'),tj);chap.append(v,st,man,ts);test(tj);
  const sz=el('section','panel tms'),L=el('ul');for(const x of d.s){const l=el('li'),t=el('div'),b=el('i',0,x.e);b.setAttribute('aria-hidden','true');t.append(el('b',0,x.w),el('span','x',x.t));l.append(b,t,oqil(x.w));L.append(l)}
  sz.append(el('h2',0,"Avval shu 10 ta so'zni biling"),tugma(szTam(d)?"So'zlarni takrorlash":"So'zlarni o'rganish",()=>sozDars(d),true),L);const g=el('div','tmg');g.append(chap,sz);M.replaceChildren(tep,g);o.focus({preventScroll:true})}
-function tomKarta(d){const g=el('div'),b=el('button','dars'),r=el('span','rasm'),i=el('span','mal'),m=el('img');b.type='button';m.alt='';m.loading='lazy';m.src=muqova(d);m.onerror=()=>m.remove();r.append(m,el('span','dj',d.daraja),el('span','uzunl',vaqt(d.uz)));i.append(el('b',0,d.nom),el('small',0,"Video, 10 ta so'z, test"));b.append(r,i);b.onclick=()=>tomOch(d);g.append(b);return g}
+function tomKarta(d){const g=el('div'),b=el('button','dars'),r=el('span','rasm'),i=el('span','mal'),m=el('img');b.type='button';m.alt='';m.loading='lazy';m.src=muqova(d);m.onerror=()=>m.remove();r.append(m,el('span','dj',d.daraja),el('span','uzunl',vaqt(d.uz)));i.append(el('b',0,d.nom),el('small',0,(d.asar?d.asar+'. ':'')+"Video, 10 ta so'z, test"));b.append(r,i);b.onclick=()=>tomOch(d);g.append(b);return g}
