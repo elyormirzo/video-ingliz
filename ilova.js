@@ -21,15 +21,19 @@ function transkript(s){const r=[];let yangi=false;for(let l of s.replace(/\r/g,'
   const m=l.match(/^((?:\d+:)?\d{1,2}:[0-5]\d)(.*)$/);if(m){const a=m[1].split(':').reduce((a,b)=>a*60+ +b,0),t=m[2].trim();r.push({a,t:belgisiz(t,a)});yangi=!t;continue}
   const o=r.at(-1);if(!o)continue;if(yangi){yangi=false;l=belgisiz(l,o.a)}else if(/[а-яё]/i.test(l)&&!/[a-z]/i.test(l)&&/[a-z]/i.test(o.t))continue;o.t+=' '+l}
  return tozaQ(r)}
-function tozaQ(r){const q=r.filter(x=>x.t=x.t.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim());q.forEach((x,i)=>{const k=q[i+1];const uz=x.a+2+x.t.split(' ').length*.6;x.b=k&&k.a>x.a?Math.min(k.a,uz):uz});return q}
+/* [Music] yozuvi gap qachon tugaganini bildiradi: avval tugash vaqti olinadi, keyin u tashlab yuboriladi */
+function tozaQ(r){r.forEach((x,i)=>{const k=r[i+1];x.t=x.t.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();const uz=x.a+2+x.t.split(' ').length*.6;x.b=k&&k.a>x.a?Math.min(k.a,uz):uz});return r.filter(x=>x.t)}
 const oqi=s=>s.includes('-->')?srt(s):transkript(s);
 function ytId(h){const m=h.trim().match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)||h.trim().match(/^([\w-]{11})$/);return m&&m[1]}
 /* Bo'lak-bo'lak subtitrni to'liq gaplarga yig'adi: tarjima surilib ketmaydi */
 function gaplar(en){const r=[],jm=en.reduce((n,e)=>n+e.t.split(' ').length,0),nuq=en.filter(e=>/[.?!]/.test(e.t)).length*25>=jm,sek=nuq?12:6,soz=nuq?22:12;/* avtomatik subtitrda nuqta bo'lmaydi: qisqa bo'laklar qoladi */for(const e of en){const o=r.at(-1);
- if(o&&!/[.?!]["')\]]*$/.test(o.t)&&e.a-o.b<1.2&&e.b-o.a<=sek&&(o.t+' '+e.t).split(' ').length<=soz){o.t+=' '+e.t;o.b=Math.max(o.b,e.b)}else r.push({...e})}return r}
+ if(o&&!/[.?!]["')\]]*$/.test(o.t)&&e.a-o.b<1.2&&e.b-o.a<=sek&&(o.t+' '+e.t).split(' ').length<=soz){o.m.push([o.t.length+1,e.a]);o.t+=' '+e.t;o.b=Math.max(o.b,e.b)}else r.push({...e,m:[[0,e.a]]})}return r}
 function birlashtir(en,uz){en=gaplar(en);
- const r=en.map(e=>({a:e.a,b:e.b,en:e.t,uz:''}));
+ const r=en.map(e=>({a:e.a,b:e.b,en:e.t,uz:'',m:e.m}));
  uz.forEach(u=>{let k=-1,eng=0;r.forEach((e,i)=>{const o=Math.min(e.b,u.b)-Math.max(e.a,u.a);if(o>eng){eng=o;k=i}});if(k>=0)r[k].uz+=(r[k].uz?' ':'')+u.t});return r}
+
+/* t paytda gapning nechanchi harfi aytilyapti. m: bo'laklarning [harf, vaqt] belgilari. Bo'lakdan keyingi pauza so'zlarga yoyilmaydi (taxminan sekundiga 12 harf) */
+function harfda(q,t,m=q.m){if(!m)return(t-q.a)/(q.b-q.a)*q.en.length;let i=m.findLastIndex(x=>x[1]<=t);if(i<0)i=0;const[h,a]=m[i],[h2,b]=m[i+1]||[q.en.length+1,q.b];return h+Math.min(1,Math.max(0,(t-a)/Math.max(.2,Math.min(b-a,(h2-h)/12))))*(h2-h-.01)}
 
 /* --- Pleyerlar: bir xil interfeys --- */
 function ovozPleyer(d){let t=0,on=false,rate=1,gap=-1,gapir=false,kut=0,old=performance.now();const S=window.speechSynthesis;
@@ -181,5 +185,5 @@ setInterval(()=>{if(!P||P.sh)return;const edi=P.on();P.tik();const t=P.ol(),hq=h
  if(hq&&edi&&t>=hq.b-.01){if(Date.now()-kutH>700){kutH=Date.now();tugash=null;P.seek(hq.a);P.play()}return}
  if(tugash!=null&&!hq&&t>=tugash-.03){P.pause();tugash=null}
  if(rejim!=='sub')return;
- const i=D.q.findLastIndex(q=>q.a<=t+.01),qs=$('qatorlar').children;if(i!==oxirgi){qs[oxirgi]?.classList.remove('on');qs[oxirgi]?.querySelectorAll('.w.on').forEach(w=>w.classList.remove('on'));oxirgi=i;if(i>=0){ix=i;izoh(D.q[i]);qs[i].classList.add('on');if(!$('izla')?.value)$('joy').scrollTo({top:qs[i].offsetTop-$('joy').clientHeight/3,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
- if(i>=0){const q=D.q[i],f=(t-q.a)/(q.b-q.a)*q.en.length;for(const e of[qs[i],$('izoh')]){let s=0;e.querySelectorAll('.w').forEach(w=>{const e=s+w.textContent.length+1;w.classList.toggle('on',f>=s&&f<e);s=e})}}},80);
+ const tk=t+(!hq&&P.on()?.12:0),i=D.q.findLastIndex(q=>q.a<=tk+.01),qs=$('qatorlar').children;if(i!==oxirgi){qs[oxirgi]?.classList.remove('on');qs[oxirgi]?.querySelectorAll('.w.on').forEach(w=>w.classList.remove('on'));oxirgi=i;if(i>=0){ix=i;izoh(D.q[i]);qs[i].classList.add('on');if(!$('izla')?.value)$('joy').scrollTo({top:qs[i].offsetTop-$('joy').clientHeight/3,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+ if(i>=0){const q=D.q[i],f=harfda(q,tk,q.m||(D.av?[[0,q.a]]:null));for(const e of[qs[i],$('izoh')]){let s=0;e.querySelectorAll('.w').forEach(w=>{const e=s+w.textContent.length+1;w.classList.toggle('on',f>=s&&f<e);s=e})}}},80);
