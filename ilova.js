@@ -82,7 +82,7 @@ function natija(q,s,A=q.en){const n=$('natija'),{r,foiz}=solishtir(A,s);n.replac
 function ayt(x){const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='en-US';u.rate=.85;S.speak(u)}
 /* [talaffuz] yozuvi va karnay tugmasi; yozuvi yo'q so'zda faqat karnay */
 function oqil(w){const p=el('span','ipa'),b=el('button','kar');b.type='button';b.append(ik('kar',18));b.title='Talaffuzini eshitish';b.setAttribute('aria-label',w+' talaffuzini eshitish');b.onclick=()=>ayt(w);if(IPA[w])p.append(el('span',0,'['+IPA[w]+']'));p.append(b);return p}
-function soz(w,q){const k=tok(w)[0];if(!k)return;P.pause();tugash=null;const d=$('varaq'),bor=lug.find(x=>x.w===k);d.replaceChildren();
+function soz(w,q){const k=tok(w)[0];if(!k)return;P?.pause();tugash=null;const d=$('varaq'),bor=lug.find(x=>x.w===k);d.replaceChildren();
  const h=el('h2',0,k),i=el('input');h.style.marginTop=0;i.id='varaqt';i.value=bor?bor.t:LUGAT[k]||'';const l=el('label',0,"O'zbekcha tarjimasi");l.htmlFor='varaqt';if(!i.value)i.placeholder="Tarjimasi hali yo'q, o'zingiz yozing";
  const n=el('p','yoq'),t=el('div','q');n.setAttribute('role','alert');t.append(tugma(bor?'Yangilash':"Lug'atga saqlash",()=>{const v=i.value.trim();if(!v){n.textContent='Avval tarjimasini yozing.';return}
   if(bor)bor.t=v;else lug.push({w:k,t:v,g:q.en,u:q.uz,n:0,k:Date.now()});if(saqla())d.close();else n.textContent="Brauzer xotirasida joy qolmadi."},true),tugma('Yopish',()=>d.close()));
@@ -171,7 +171,7 @@ $('yol').oninput=e=>{tugash=null;halqaQoy(false);P.seek(+e.target.value)};$('tez
 /* UZ tugmasi: ko'rinadi, xira (bosilsa ochiladi), yashirin */
 function uzQoy(){uzk=uzh>0;const b=$('uzk');b.textContent='UZ';b.setAttribute('aria-pressed',uzh===1);b.style.opacity=uzh?1:.5;b.style.filter=uzh===2?'blur(1.2px)':'';b.setAttribute('aria-label',"O'zbekcha tarjima: "+['yashirin',"ko'rinadi",'xira'][uzh]);b.title=b.getAttribute('aria-label');$('dars').classList.toggle('xiral',uzh===2)}
 $('uzk').onclick=()=>{uzh=(uzh+1)%3;uzQoy();oxirgi=-1;chiz()};uzQoy();
-function rangQoy(){const t=document.documentElement.dataset.k==='tun';document.querySelectorAll('.rang').forEach(b=>{b.replaceChildren(ik(t?'quyosh':'oy'));b.setAttribute('aria-label',t?"Yorug' ko'rinish":"Tungi ko'rinish")});document.querySelector('meta[name=theme-color]').content=t?'#0f111b':'#f3f4f9'}
+function rangQoy(){const t=document.documentElement.dataset.k==='tun';document.querySelectorAll('.rang').forEach(b=>{b.replaceChildren(ik(t?'quyosh':'oy'));b.setAttribute('aria-label',t?"Yorug' ko'rinish":"Tungi ko'rinish")});document.querySelector('meta[name=theme-color]').content=t?'#000000':'#f5f5f7'}
 document.querySelectorAll('.rang').forEach(b=>b.onclick=()=>{const k=document.documentElement.dataset.k==='tun'?'kun':'tun';document.documentElement.dataset.k=k;try{localStorage.vi_rang=k}catch{}rangQoy()});rangQoy();
 document.addEventListener('keydown',e=>{if(!P||P.sh||$('varaq').open||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();surish(e.key==='ArrowLeft'?-1:1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){e.preventDefault();rejim==='tt'?(P.on()?P.pause():gap2(TT[tt.o].q)):ijro()}});

@@ -1,0 +1,5 @@
+/* Ranglar va shrift. Apple qurilmalarida tizim shrifti (San Francisco), boshqalarida Inter (ochiq litsenziya) */
+@font-face{font-family:"Inter TL";src:url(shrift/inter.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+:root{--shrift:-apple-system,BlinkMacSystemFont,"Inter TL",system-ui,"Segoe UI",Roboto,sans-serif;--fon:#f5f5f7;--qogoz:#fff;--matn:#1d1d1f;--xira:#6a6a6f;--chiziq:#dededf;--asos:#0066cc;--tola:#0071e3;--asosfon:#e8f2fd;--soz:#bf4800;--sozfon:#fff1e5;--ha:#1a7a35;--yoq:#d70015;--kul:#e8e8ed;--tanl:#fff;--soya:0 2px 14px #0000000a;color-scheme:light}
+:root[data-k=tun]{--fon:#000;--qogoz:#1c1c1e;--matn:#f5f5f7;--xira:#a1a1a6;--chiziq:#38383a;--asos:#2997ff;--asosfon:#0a2a4a;--soz:#ff9f0a;--sozfon:#33230a;--ha:#30d158;--yoq:#ff6961;--kul:#2c2c2e;--tanl:#636366;--soya:none;color-scheme:dark}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto}

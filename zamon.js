@@ -1,0 +1,37 @@
+/* --- Silliq o'tishlar, qidiruv, Shorts'ning jonli ko'rinishi --- */
+IK.izla='M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5';IK.chapga='M19 12H5M11 6l-6 6 6 6';
+const kamHarakat=matchMedia('(prefers-reduced-motion:reduce)');
+/* Bo'lim almashganda sahifa silliq o'tadi; darsda esa kartadagi rasm videoga aylanadi.
+   Ovoz yoki mikrofonni ishga tushiradigan tugmalarga tegilmaydi: ular bosilgan zahoti ishlashi kerak. */
+let otyapti=false;
+document.addEventListener('click',e=>{const b=e.target.closest?.('#yorliq button,#yon nav button[data-s],.ybr,.hv,.dars,.dvr,.nvb,#orqa,#lugorqa,#lugoch,#uy .shf button');
+ if(!b||otyapti||!e.isTrusted||!document.startViewTransition||kamHarakat.matches)return;
+ e.preventDefault();e.stopImmediatePropagation();const r=b.querySelector('.rasm');if(r)r.style.viewTransitionName='kadr';
+ const t=document.startViewTransition(()=>{if(r)r.style.viewTransitionName='';if(r)$('ekran').style.viewTransitionName='kadr';otyapti=true;try{b.click()}finally{otyapti=false}});
+ t.ready.catch(()=>{});t.finished.finally(()=>{$('ekran').style.viewTransitionName=''})},true);
+/* Sichqoncha ustida turganda Shorts ovozsiz o'ynaydi */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!kamHarakat.matches&&!navigator.connection?.saveData){let kt=null,vq=0,vd=null;
+ const toxta=()=>{clearTimeout(vq);if(vd){vd.pause();vd.removeAttribute('src');vd.load();vd.remove();vd=null}kt=null};
+ document.addEventListener('pointerover',e=>{const c=e.target.closest?.('.shk');if(c===kt)return;toxta();if(!c)return;kt=c;
+  vq=setTimeout(()=>{if(!c.isConnected)return;vd=el('video');vd.muted=vd.loop=vd.playsInline=true;vd.setAttribute('aria-hidden','true');vd.src=`shorts/${c.dataset.id}.mp4?2`;const v=vd;v.onplaying=()=>v.classList.add('bor');c.querySelector('img').after(v);v.play().catch(()=>{})},220)});
+ document.addEventListener('click',toxta,true)}
+/* Qidiruv: darslar, Shorts, so'zlar va video ichidagi gaplar */
+const past=s=>s.toLowerCase().replace(/[ʻʼ‘’`]/g,"'");
+function belgila(t,s){const b=el('span'),i=past(t).indexOf(s);if(!s||i<0){b.textContent=t;return b}b.append(t.slice(0,i),el('mark',0,t.slice(i,i+s.length)),t.slice(i+s.length));return b}
+function izlaOch(){if($('izlash').open)return;const d=$('izlash'),t=el('div','izt'),f=el('input'),x=el('button','ik'),n=el('div','izn');f.type='text';f.placeholder="Dars, so'z yoki gap";f.setAttribute('aria-label','Qidirish');f.autocomplete='off';f.enterKeyHint='search';x.type='button';x.setAttribute('aria-label','Yopish');x.append(ik('yop'));x.onclick=()=>d.close();t.append(ik('izla'),f,x);n.setAttribute('aria-live','polite');d.replaceChildren(t,n);
+ const chiz=()=>{const s=past(f.value.trim()),bor=(...a)=>a.some(z=>past(z||'').includes(s)),G=[],D=DARS();
+  const yop=g=>()=>{d.close();g()};
+  G.push(['Darslar',D.filter(k=>bor(k.nom)).slice(0,s?5:3).map(k=>['film',k.nom,`${k.daraja}, ${k.q.length} ta gap`,yop(()=>och(k))])]);
+  G.push(['Shorts',SHORTS.map((k,i)=>[k,i]).filter(([k])=>bor(k.nom)).slice(0,s?5:3).map(([k,i])=>['shorts',k.nom,`${k.d}, ${vaqt(k.D)}`,yop(()=>shOch(i))])]);
+  if(s){const W=SDARS.flatMap(k=>k.s).filter(k=>bor(k.w,k.t));W.sort((a,b)=>(past(b.w)===s||past(b.t)===s)-(past(a.w)===s||past(a.t)===s)||past(b.w).startsWith(s)-past(a.w).startsWith(s));
+   G.push(["So'zlar",W.slice(0,5).map(k=>['kitob',k.w,k.t,yop(()=>soz(k.w,{en:k.g,uz:k.u}))])]);
+   if(s.length>1){const L=[];for(const k of D)k.q.forEach((q,i)=>{if(L.length<6&&bor(q.en,q.uz))L.push(['sha',q.en,q.uz||k.nom,yop(()=>{och(k);otga(i)})])});G.push(['Videodagi gaplar',L])}}
+  n.replaceChildren();for(const[g,L]of G){if(!L.length)continue;const q=el('section');q.append(el('h3',0,g));for(const[i,a,z,fn]of L){const b=el('button','izb'),m=el('span');b.type='button';const bb=el('b'),zz=el('small');bb.append(belgila(a,s));zz.append(belgila(z,s));m.append(bb,zz);b.append(ik(i,19),m);b.onclick=fn;q.append(b)}n.append(q)}
+  if(!n.children.length)n.append(el('p','x',`«${f.value.trim()}» topilmadi. Boshqa so'z bilan qidirib ko'ring.`))};
+ f.oninput=chiz;d.onkeydown=e=>{const L=[...n.querySelectorAll('.izb')],i=L.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const j=i+(e.key==='ArrowDown'?1:-1);j<0?f.focus():L[Math.min(j,L.length-1)]?.focus()}else if(e.key==='Enter'&&e.target===f){e.preventDefault();L[0]?.click()}};
+ chiz();d.showModal();f.focus()}
+$('izlash').addEventListener('click',e=>{if(e.target===$('izlash'))$('izlash').close()});
+{const b=$('izoch'),k=el('kbd',0,/Mac/.test(navigator.platform)?'⌘ K':'Ctrl K');b.append(ik('izla',19),el('span',0,"Dars, so'z yoki gap qidiring"),k);b.onclick=izlaOch;
+ /* Keng ekranda qidiruv tepadagi qatorda turadi */
+ const mq=matchMedia('(min-width:1000px)'),q=()=>mq.matches?$('izjoy').after(b):$('b-video').prepend(b);mq.addEventListener('change',q);q()}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'&&!$('uy').hidden&&!document.querySelector('dialog[open]')&&$('shorts').hidden){e.preventDefault();izlaOch()}});

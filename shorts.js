@@ -2,7 +2,7 @@
 IK.shorts='M7 3h10v18H7zM11 9.500l3 2.500-3 2.500z';IK.qayt='M4 5v5h5M5 15a8 8 0 1 0 1-8L4 10';IK.kozy='M3 3l18 18M10 6a10 10 0 0 1 11 6 13 13 0 0 1-3 4M6 8a13 13 0 0 0-3 4 10 10 0 0 0 12 5.500';IK.tepa='M6 15l6-6 6 6';IK.past='M6 9l6 6 6-6';
 const shKor=s=>!!(tt.sh||{})[s.id];
 let shD='';
-function shKarta(s,i){const c=el('button','shk'),m=el('img'),v=el('span'),kor=shKor(s);m.src=`shorts/${s.id}.jpg?2`;m.alt='';m.loading='lazy';v.append(el('b',0,s.nom),el('small',0,kor?"Ko'rilgan":`${s.q.length} ta gap`));c.append(m,el('em',0,s.d),el('u',0,vaqt(s.D).replace(/^0/,'')),v);if(kor)v.lastChild.prepend(ik('belgi',15));c.type='button';c.onclick=()=>shOch(i);return c}
+function shKarta(s,i){const c=el('button','shk'),m=el('img'),v=el('span'),kor=shKor(s);m.src=`shorts/${s.id}.jpg?2`;m.alt='';m.loading='lazy';v.append(el('b',0,s.nom),el('small',0,kor?"Ko'rilgan":`${s.q.length} ta gap`));c.append(m,el('em',0,s.d),el('u',0,vaqt(s.D).replace(/^0/,'')),v);if(kor)v.lastChild.prepend(ik('belgi',15));c.dataset.id=s.id;c.type='button';c.onclick=()=>shOch(i);return c}
 function shortsRoyxat(){const g=el('div','shr'),n=SHORTS.filter(shKor).length,b=el('div','bolb'),fl=el('div','shf');b.append(el('h2',0,'Shorts'),el('span','x',`${n} / ${SHORTS.length} ko'rildi`));
  for(const d of['',...new Set(SHORTS.map(s=>s.d))].sort()){const k=el('button','t',d||'Hammasi');k.type='button';k.setAttribute('aria-pressed',d===shD);k.onclick=()=>{shD=d;shortsRoyxat()};fl.append(k)}
  SHORTS.forEach((s,i)=>{if(!shD||s.d===shD)g.append(shKarta(s,i))});
