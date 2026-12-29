@@ -12,7 +12,7 @@ horn|hɔːrn|shox|The goat has one horn.|Echkining bitta shoxi bor.|🐐
 roar|rɔːr|o'kirmoq|Lions roar at night.|Sherlar kechasi o'kiradi.|🦁
 dinosaur|ˈdaɪnəsɔːr|dinozavr|I saw a dinosaur in the museum.|Muzeyda dinozavrni ko'rdim.|🦕
 land|lænd|o'lka, yer|This land is very old.|Bu o'lka juda qadimiy.|🏞️`,t:[['What animal are they trying to catch?',['A cat','A lizard','A bird'],1],['What does Trash Truck turn into?',['A mammoth','A lion','A plane'],0],['What does Donny have on his head?',['A hat','A bird','A horn'],2],['Where are they?',['At school','In Dino Land','At the beach'],1]]},
-{id:'tk2',yt:'niNddIaApfA',nom:"Bekinmachoq o'ynash",daraja:'A2',uz:197,s:`hide|haɪd|yashirinmoq|The children hide behind the door.|Bolalar eshik orqasiga yashirinadi.|🙈
+{id:'tk2',yt:'niNddIaApfA',cc:'en',nom:"Bekinmachoq o'ynash",daraja:'A2',uz:197,s:`hide|haɪd|yashirinmoq|The children hide behind the door.|Bolalar eshik orqasiga yashirinadi.|🙈
 count|kaʊnt|sanamoq|Count from one to ten.|Birdan o'ngacha sanang.|🔟
 turn|tɜːrn|navbat|It is your turn to cook.|Ovqat qilish navbati sizniki.|🔄
 spot|spɑːt|joy|This is a good spot for a picnic.|Bu piknik uchun yaxshi joy.|📍
@@ -32,7 +32,7 @@ find|faɪnd|topmoq|I can't find my keys.|Kalitlarimni topa olmayapman.|🔍
 best|best|eng yaxshi|This is the best cake.|Bu eng yaxshi tort.|🏆
 wonderful|ˈwʌndərfəl|ajoyib|We had a wonderful day.|Ajoyib kun o'tkazdik.|🌟
 sea|siː|dengiz|The sea is calm.|Dengiz tinch.|🌅`,t:[['Where are they?',['At the beach','At school','At home'],0],['What does Hank get back?',['His hat','His book','His shovel'],2],['Who finds it?',['Mom','Trash Truck','Donny'],1]]},
-{id:'tk4',yt:'oGtwrggZbq0',nom:'Xenkning birinchi mehmonda tunashi',daraja:'A2',uz:275,s:`sleepover|ˈsliːpoʊvər|do'stinikida tunash|The sleepover was fun.|Do'stimnikida tunash maroqli bo'ldi.|🛌
+{id:'tk4',yt:'oGtwrggZbq0',cc:'en',nom:'Xenkning birinchi mehmonda tunashi',daraja:'A2',uz:275,s:`sleepover|ˈsliːpoʊvər|do'stinikida tunash|The sleepover was fun.|Do'stimnikida tunash maroqli bo'ldi.|🛌
 tent|tent|chodir|We slept in a tent.|Chodirda uxladik.|⛺
 dark|dɑːrk|qorong'i|It is dark in this room.|Bu xona qorong'i.|🌑
 scared|skerd|qo'rqqan|The cat is scared of water.|Mushuk suvdan qo'rqadi.|😨
@@ -82,7 +82,7 @@ stop|stɑːp|to'xtamoq|Cars stop at the red light.|Mashinalar qizil chiroqda to'
 raise|reɪz|ko'tarmoq|Raise your hand, please.|Qo'lingizni ko'taring.|✋
 musical|ˈmjuːzɪkəl|musiqaga qobiliyatli|Their family is very musical.|Ularning oilasi musiqaga juda qobiliyatli.|🎵
 everything|ˈevriθɪŋ|hamma narsa|Everything is ready.|Hamma narsa tayyor.|🧺`,t:[['What do the friends want to be?',['A team','A family','A band'],2],['What does Trash Truck try first?',['The drums','The piano','A song'],0],['Can Trash Truck play the guitar?',['Yes, very well','No, he cannot','He does not try'],1],['What is Trash Truck at the end?',['An instrument','A teacher','A singer'],0]]},
-{id:'tk9',yt:'GF0dRtLa-1Q',nom:'Uolter va Donni axlatga qarshi',daraja:'A2',uz:217,s:`sick|sɪk|kasal|I am sick today.|Bugun kasalman.|🤒
+{id:'tk9',yt:'GF0dRtLa-1Q',cc:'en',nom:'Uolter va Donni axlatga qarshi',daraja:'A2',uz:217,s:`sick|sɪk|kasal|I am sick today.|Bugun kasalman.|🤒
 cough|kɔːf|yo'talmoq|I cough a lot in winter.|Qishda ko'p yo'talaman.|😷
 healthy|ˈhelθi|sog'lom|Fruit is healthy food.|Meva sog'lom ovqat.|🍎
 rest|rest|dam olish|You need some rest.|Sizga biroz dam kerak.|😴
@@ -102,13 +102,18 @@ heavy|ˈhevi|og'ir|This box is heavy.|Bu quti og'ir.|🏋️
 miracle|ˈmɪrəkəl|mo'jiza|It was a real miracle.|Bu haqiqiy mo'jiza edi.|✨
 beautiful|ˈbjuːtɪfəl|chiroyli|The mountains are beautiful.|Tog'lar chiroyli.|🏔️
 higher|ˈhaɪər|balandroq|The plane went higher.|Samolyot balandroq ko'tarildi.|🛫`,t:[['What does Santa need?',['A new coat','A new sleigh','A map'],1],['Who becomes the sleigh?',['Trash Truck','Walter','Hank'],0],['What helps them fly?',['Wings','A plane','Magic dust'],2]]}
-].map(d=>({...d,tur:'multfilm',film:'Trash Truck',kanal:'Netflix Jr.',e:'🚛',s:d.s.split('\n').map(x=>{const[w,i,t,g,u,e]=x.split('|');IPA[w]??=i;LUGAT[w]??=t;return{w,t,g,u,e}})}));
+].map(d=>({...d,cc:d.cc||'en-US',tur:'multfilm',film:'Trash Truck',kanal:'Netflix Jr.',e:'🚛',s:d.s.split('\n').map(x=>{const[w,i,t,g,u,e]=x.split('|');IPA[w]??=i;LUGAT[w]??=t;return{w,t,g,u,e}})}));
 /* Ko'rish sahifasi */
-function tomYop(){const M=$('tomosha');if(!M.hidden){M.hidden=true;M.replaceChildren()}}
+let tomP=null;
+function tomYop(){const M=$('tomosha');if(!M.hidden){tomP=null;M.hidden=true;M.replaceChildren()}}
 function tomOch(d){P&&P.yop();P=null;$('uy').hidden=true;$('sozdars').hidden=$('lugat').hidden=true;const M=$('tomosha');M.hidden=false;scrollTo(0,0);D={id:d.id,q:[]};TEST[d.id]=d.t;navbat++;
  const tep=el('div','tmt'),o=el('button','ik'),f=el('iframe'),v=el('div','tmv'),chap=el('div','tmc'),man=el('p','x tmm','Video: '),a=el('a',0,"Netflix Jr., YouTube'dagi rasmiy kanal");o.type='button';o.append(ik('chap'));o.setAttribute('aria-label','Orqaga');o.onclick=uy;tep.append(o,el('h1',0,d.nom),el('span','dj',d.daraja));
- f.src=`https://www.youtube.com/embed/${d.yt}?cc_load_policy=1&cc_lang_pref=en&rel=0&playsinline=1`;f.title=d.nom;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';v.append(f);a.href='https://www.youtube.com/watch?v='+d.yt;a.target='_blank';a.rel='noopener';man.append(a,". Subtitr chiqmasa, videodagi CC tugmasini bosing. TingLab Netflix bilan bog'liq emas.");
- const ts=el('section','panel'),tj=el('div');ts.append(el('h2',0,'Tushundingizmi?'),tj);chap.append(v,man,ts);test(tj);
+ f.src=`https://www.youtube.com/embed/${d.yt}?cc_load_policy=1&cc_lang_pref=${d.cc}&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;f.title=d.nom;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';v.append(f);a.href='https://www.youtube.com/watch?v='+d.yt;a.target='_blank';a.rel='noopener';man.append(a,". O'zbekcha subtitrni YouTube avtomatik tarjima qiladi, xatosi bo'lishi mumkin. TingLab Netflix bilan bog'liq emas.");
+ /* Subtitrni YouTube pleyerining o'zi ko'rsatadi va tarjima qiladi: matn bizdan o'tmaydi. Pleyer buyruqni faqat video yurganda qabul qiladi */
+ let til='en',p=null,yoniq=false;const sozla=()=>{if(p&&tomP===p&&til!=='yoq')try{p.setOption('captions','track',{languageCode:d.cc,...(til==='uz'?{translationLanguage:{languageCode:'uz',languageName:'Uzbek'}}:{})})}catch{}},qoy=()=>{if(!p||tomP!==p)return;try{if(til==='yoq'){yoniq=false;return p.unloadModule('captions')}if(yoniq)return sozla();yoniq=true;p.loadModule('captions')}catch{}setTimeout(sozla,700)};
+ const st=el('div','tmb'),B=[['en','Inglizcha'],['uz',"O'zbekcha"],['yoq',"O'chiq"]].map(([k,n])=>{const b=tugma(n,()=>{til=k;B.forEach(x=>x.setAttribute('aria-pressed',x===b));qoy()});b.setAttribute('aria-pressed',k===til);return b});st.setAttribute('role','group');st.setAttribute('aria-label','Subtitr tili');st.append(el('span','x','Subtitr:'),...B);
+ ytYukla().then(()=>{if(!f.isConnected)return;let yur=false;tomP=p=new YT.Player(f,{events:{onStateChange:e=>{if(e.data===1&&!yur){yur=true;qoy()}}}})}).catch(()=>{});
+ const ts=el('section','panel'),tj=el('div');ts.append(el('h2',0,'Tushundingizmi?'),tj);chap.append(v,st,man,ts);test(tj);
  const sz=el('section','panel tms'),L=el('ul');for(const x of d.s){const l=el('li'),t=el('div'),b=el('i',0,x.e);b.setAttribute('aria-hidden','true');t.append(el('b',0,x.w),el('span','x',x.t));l.append(b,t,oqil(x.w));L.append(l)}
  sz.append(el('h2',0,"Avval shu 10 ta so'zni biling"),tugma(szTam(d)?"So'zlarni takrorlash":"So'zlarni o'rganish",()=>sozDars(d),true),L);const g=el('div','tmg');g.append(chap,sz);M.replaceChildren(tep,g);o.focus({preventScroll:true})}
 function tomKarta(d){const g=el('div'),b=el('button','dars'),r=el('span','rasm'),i=el('span','mal'),m=el('img');b.type='button';m.alt='';m.loading='lazy';m.src=muqova(d);m.onerror=()=>m.remove();r.append(m,el('span','dj',d.daraja),el('span','uzunl',vaqt(d.uz)));i.append(el('b',0,d.nom),el('small',0,"Video, 10 ta so'z, test"));b.append(r,i);b.onclick=()=>tomOch(d);g.append(b);return g}
