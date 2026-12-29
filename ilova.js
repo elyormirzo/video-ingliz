@@ -23,7 +23,8 @@ function transkript(s){const r=[];let yangi=false;for(let l of s.replace(/\r/g,'
   const o=r.at(-1);if(!o)continue;if(yangi){yangi=false;l=belgisiz(l,o.a)}else if(/[а-яё]/i.test(l)&&!/[a-z]/i.test(l)&&/[a-z]/i.test(o.t))continue;o.t+=' '+l}
  return tozaQ(r)}
 /* [Music] yozuvi gap qachon tugaganini bildiradi: avval tugash vaqti olinadi, keyin u tashlab yuboriladi */
-function tozaQ(r){r.forEach((x,i)=>{const k=r[i+1];x.t=x.t.replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();const uz=x.a+2+x.t.split(' ').length*.6;x.b=k&&k.a>x.a?Math.min(k.a,uz):uz});return r.filter(x=>x.t)}
+const izohsiz=t=>t.replace(/(^|\s)-\s*\[[^\]]*\](?:\s*\[[^\]]*\])*(?=\s+-|\s*$)/g,'$1').replace(/((?:^|\s)-)\s*\[[^\]]*\]\s*/g,'$1').replace(/\[[^\]]*\]/g,' ').replace(/\s+/g,' ').trim().replace(/^-(?=\S)(?!.*\s-\S)/,'');/* gapiruvchi chiziqchasi faqat ikki kishi gapirganda qoladi */
+function tozaQ(r){r.forEach((x,i)=>{const k=r[i+1];x.t=izohsiz(x.t);const uz=x.a+2+x.t.split(' ').length*.6;x.b=k&&k.a>x.a?Math.min(k.a,uz):uz});return r.filter(x=>x.t)}
 const oqi=s=>s.includes('-->')?srt(s):transkript(s);
 function ytId(h){const m=h.trim().match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/)||h.trim().match(/^([\w-]{11})$/);return m&&m[1]}
 /* Bo'lak-bo'lak subtitrni to'liq gaplarga yig'adi: tarjima surilib ketmaydi */
