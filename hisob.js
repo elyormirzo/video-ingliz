@@ -64,7 +64,7 @@ function hsOch(){const d=$('kir'),yop=tugma('Yopish',()=>d.close());d.className=
  const f=el('form','kod'),i=el('input'),k=[...Array(6)].map(()=>el('span'));Object.assign(i,{inputMode:'numeric',autocomplete:'one-time-code',maxLength:6,pattern:'[0-9]*'});i.setAttribute('aria-label','6 xonali kod');
  const chiz2=()=>k.forEach((s,n)=>{s.textContent=i.value[n]||'';s.className=n===Math.min(i.value.length,5)?'hoz':''});chiz2();f.append(...k,i);
  const yubor=async()=>{if(i.value.length<6||i.disabled)return;i.disabled=true;x.className='x';x.textContent='Tekshirilyapti...';
-  try{const r=await sora('kirish',{kod:i.value});hisob={token:r.token,ism:r.ism,nom:r.nom,hv:r.havola,ds:r.dost,v:r.versiya,iflos:1};hsSaqla();qosh2(r.malumot);yoz2();hsTugma();tt.prof?hsOch():profOch(true);sinx().catch(()=>{})}
+  try{const r=await sora('kirish',{kod:i.value});hisob={token:r.token,ism:r.ism,nom:r.nom,hv:r.havola,ds:r.dost,v:r.versiya,iflos:1};hsSaqla();qosh2(r.malumot);yoz2();hsTugma();tt.prof?d.close():profOch(true);sinx().catch(()=>{})}
   catch(e){i.disabled=false;x.className='yoq';x.textContent=e.x==='kod'?"Kod noto'g'ri yoki eskirgan. Botdan yangisini oling.":e.x==='kop'?"Juda ko'p urinish bo'ldi. 10 daqiqadan keyin qayta urinib ko'ring.":"Server bilan aloqa yo'q. Birozdan keyin qayta urinib ko'ring.";i.value='';chiz2();i.focus()}};
  i.oninput=()=>{const v=i.value.replace(/\D/g,'').slice(0,6);if(v!==i.value)i.value=v;x.textContent='';chiz2();yubor()};f.onsubmit=e=>{e.preventDefault();yubor()};
  /* maxLength nusxalangan "123 456" ni kesib qo'ymasin */

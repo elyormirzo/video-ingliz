@@ -1,9 +1,11 @@
 /* --- Shorts: qisqa sahnalar. Har gap alohida, so'zlar aytilgan paytda bo'yaladi --- */
 IK.shorts='M7 3h10v18H7zM11 9.500l3 2.500-3 2.500z';IK.qayt='M4 5v5h5M5 15a8 8 0 1 0 1-8L4 10';IK.kozy='M3 3l18 18M10 6a10 10 0 0 1 11 6 13 13 0 0 1-3 4M6 8a13 13 0 0 0-3 4 10 10 0 0 0 12 5.500';IK.tepa='M6 15l6-6 6 6';IK.past='M6 9l6 6 6-6';
 const shKor=s=>!!(tt.sh||{})[s.id];
-function shortsRoyxat(){const g=el('div','shr'),n=SHORTS.filter(shKor).length,b=el('div','bolb');b.append(el('h2',0,'Shorts'),el('span','x',`${n} / ${SHORTS.length} ko'rildi`));
- SHORTS.forEach((s,i)=>{const c=el('button','shk'),m=el('img'),v=el('span');m.src=`shorts/${s.id}.jpg`;m.alt='';m.loading='lazy';m.style.objectPosition=s.p+'% 0';v.append(el('b',0,s.nom),el('small',0,`${s.d} · ${Math.round(s.D)} soniya`));c.append(m,v);if(shKor(s)){const t=el('i');t.append(ik('belgi',16));t.title="Ko'rilgan";c.append(t);c.setAttribute('aria-label',`${s.nom}, ko'rilgan`)}c.onclick=()=>shOch(i);g.append(c)});
- $('b-shorts').replaceChildren(b,el('p','x',"Yarim daqiqalik sahnalar. Har bir gapni tushuning, takrorlang va aytib ko'ring."),g)}
+let shD='';
+function shortsRoyxat(){const g=el('div','shr'),n=SHORTS.filter(shKor).length,b=el('div','bolb'),fl=el('div','shf');b.append(el('h2',0,'Shorts'),el('span','x',`${n} / ${SHORTS.length} ko'rildi`));
+ for(const d of['',...new Set(SHORTS.map(s=>s.d))].sort()){const k=el('button','t',d||'Hammasi');k.type='button';k.setAttribute('aria-pressed',d===shD);k.onclick=()=>{shD=d;shortsRoyxat()};fl.append(k)}
+ SHORTS.forEach((s,i)=>{if(shD&&s.d!==shD)return;const c=el('button','shk'),m=el('img'),v=el('span'),kor=shKor(s);m.src=`shorts/${s.id}.jpg?2`;m.alt='';m.loading='lazy';v.append(el('b',0,s.nom),el('small',0,kor?"Ko'rilgan":`${s.q.length} ta gap`));c.append(m,el('em',0,s.d),el('u',0,vaqt(s.D).replace(/^0/,'')),v);if(kor)v.lastChild.prepend(ik('belgi',15));c.onclick=()=>shOch(i);g.append(c)});
+ $('b-shorts').replaceChildren(b,el('p','x',"Yarim daqiqalik sahnalar. Har bir gapni tushuning, takrorlang va aytib ko'ring."),fl,g)}
 let shI=0,shQ=0,shT={uz:true,yash:false,takror:false,tez:1},shV=null;
 function shPleyer(){const v=shV;return{sh:true,ol:()=>v.currentTime,on:()=>!v.paused&&!v.ended,uzun:()=>v.duration||0,play(){v.play().catch(()=>{})},pause(){v.pause()},seek(x){v.currentTime=x},tez(r){v.playbackRate=r},yashir(){},tik(){},yop(){v.pause();v.removeAttribute('src');v.load();cancelAnimationFrame(shR);$('shorts').hidden=true;document.body.style.overflow=''}}}
 let shR=0,shYoz=()=>{},shKet=()=>{};
@@ -13,7 +15,7 @@ function shOt(n){const i=shI+n;if(i<0)return;if(i>=SHORTS.length)return uy();shI
 function shChiz(boshla){navbat++;const s=SHORTS[shI],M=$('shorts'),v=shV;shQ=0;let tugadi=false,oxW=null;
  const tm=(i,n,f,c)=>{const b=el('button',c||'shb');b.type='button';b.append(ik(i,22));if(n)b.append(el('span',0,n));b.onclick=f;return b};
  const kar=el('div','shkar'),tep=el('div','sht'),yo=tm('yop','',()=>uy(),'shy'),uzb=el('button','shy','UZ'),ek=el('div','she'),seg=el('div','shs'),mt=el('div','shm'),en=el('p','shen'),uz=el('p','shuz'),nt=el('div','shn'),son=el('span','x2');yo.setAttribute('aria-label',"Shorts'dan chiqish");nt.setAttribute('aria-live','polite');
- tep.append(yo,el('b',0,s.nom),el('span','x2',`${shI+1} / ${SHORTS.length}`),uzb);v.poster=`shorts/${s.id}.jpg`;if(boshla){v.src=`shorts/${s.id}.mp4`;v.playbackRate=v.defaultPlaybackRate=shT.tez}ek.append(v);
+ tep.append(yo,el('b',0,s.nom),el('span','x2',`${shI+1} / ${SHORTS.length}`),uzb);v.poster=`shorts/${s.id}.jpg?2`;if(boshla){v.src=`shorts/${s.id}.mp4?2`;v.playbackRate=v.defaultPlaybackRate=shT.tez}ek.append(v);
  const S=s.q.map((q,i)=>{const b=el('button'),u=el('i');b.append(u);b.setAttribute('aria-label',`${i+1}-gap`);b.onclick=()=>borish(i);seg.append(b);return u});
  const b1=tm('qayt','Qayta',()=>borish(shQ)),b2=tm('tox',"To'xtatish",()=>P.on()?P.pause():oyna(),'shb kat'),b3=tm('key','Keyingi gap',()=>shQ<s.q.length-1?borish(shQ+1):tamom());
  const asb=el('div','sha'),bos=(b,x)=>b.setAttribute('aria-pressed',x);
@@ -22,7 +24,7 @@ function shChiz(boshla){navbat++;const s=SHORTS[shI],M=$('shorts'),v=shV;shQ=0;l
  bos(y,shT.yash);bos(t,shT.takror);M.classList.toggle('yash',shT.yash);const uq=()=>{bos(uzb,shT.uz);uz.hidden=!shT.uz};uzb.type='button';uzb.setAttribute('aria-label',"O'zbekcha tarjima");uzb.onclick=()=>{shT.uz=!shT.uz;uq()};uq();
  asb.append(y,t,z);if(SR)asb.append(gp);const bosh=el('div','shq');bosh.append(b1,b2,b3);const ol=el('div','sho'),o1=tm('tepa','Oldingi video',()=>shOt(-1)),o2=tm('past','Keyingi video',()=>shOt(1));o1.disabled=!shI;o2.disabled=shI===SHORTS.length-1;ol.append(o1,o2);
  mt.append(son,en,uz,nt);const man=el('a','shv','Video: VOA Learning English');man.href='https://learningenglish.voanews.com/p/5644.html';man.target='_blank';man.rel='noopener';
- kar.append(tep,ek,seg,mt,bosh,asb,man);M.replaceChildren(kar,ol);ek.onclick=()=>b2.click();
+ const past=el('div','shp');past.append(mt,bosh,man);kar.append(ek,seg,tep,asb,past);M.replaceChildren(kar,ol);ek.onclick=()=>b2.click();
  function gapQoy(i){shQ=i;oxW=null;const q=s.q[i];son.textContent=`${i+1} / ${s.q.length}`;en.replaceChildren();en.classList.remove('och');sozlar(q,en);uz.textContent=q.uz;nt.replaceChildren();S.forEach((u,k)=>{u.style.width=k<i?'100%':'0'})}
  en.addEventListener('click',e=>{if(shT.yash&&!en.classList.contains('och')){e.stopPropagation();en.classList.add('och')}},true);
  function borish(i){jimRec();if(tugadi)return shChiz2(i);gapQoy(i);P.seek(Math.max(0,s.q[i].w[0]-.08));P.play()}
