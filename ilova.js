@@ -117,16 +117,14 @@ function ketma(){let n=0,i=tt.kun.includes(sana())?0:1;while(tt.kun.includes(san
 function chizgi(f=bugun()/MAQSAD){const c=el('div','chiz'),i=el('i');i.style.width=Math.min(100,f*100)+'%';c.append(i);return c}
 function pill(){const k=ketma();document.querySelectorAll('.pill.kun').forEach(p=>{p.hidden=!k;p.replaceChildren(ik('olov',16),k+' kun')});document.querySelector('.pill.bug').textContent=`Bugun ${bugun()} / ${MAQSAD}`}
 function bahola(n,q,v,ok){const A=yoy(q.en),[s,f]=v.map(s=>[yoy(s),solishtir(A,yoy(s)).foiz]).sort((a,b)=>b[1]-a[1])[0];natija({en:q.en,uz:rejim==='tt'?'':q.uz},s,A);if(f>=OTISH)ok();else n.append(el('p',0,"Yana bir marta tinglab, sekinroq ayting."))}
-function ttKarta(){pill();const n=bugun(),k=ketma(),x=TT[tt.o]||TT[0],nq=el('div','nuq'),bl=el('span','nbel'),m=el('span','nmt'),en=el('span','en');
- $('ttoch').replaceChildren(ik('sha',20),el('span',0,'Tinglab takrorla'));for(let i=0;i<MAQSAD;i++)nq.append(el('i',i<n?'b':''));
- $('kunlik').replaceChildren(nq,el('span',0,(n>=MAQSAD?`Bugungi maqsad bajarildi: ${n} ta gap`:`Bugun ${n} / ${MAQSAD} ta gap`)+(k?`. Ketma-ket ${k} kun`:'')));$('navbatdagi').setAttribute('aria-label',`Navbatdagi gap: ${x.q.en} ${x.q.uz}`);
- x.q.en.split(' ').forEach((w,i)=>{if(i)en.append(' ');const e=el('i',0,w);e.style.setProperty('--n',i);en.append(e)});bl.append(ik('ijro',20));m.append(en,el('span','uz',x.q.uz));$('navbatdagi').replaceChildren(bl,m)}
+function ttKarta(){pill();const n=bugun(),k=ketma(),nq=el('div','nuq');for(let i=0;i<MAQSAD;i++)nq.append(el('i',i<n?'b':''));
+ $('kunlik').replaceChildren(nq,el('span',0,(n>=MAQSAD?`Maqsad bajarildi: ${n} ta gap`:`Bugun ${n} / ${MAQSAD} ta gap`)+(k?`, ketma-ket ${k} kun`:'')))}
 /* "I'm" va "I am" gapirganda bitta narsa: taqqoslashdan oldin yoyiladi */
 const yoy=s=>s.replace(/[’`]/g,"'").replace(/\blet's\b/gi,'let us').replace(/'m\b/gi,' am').replace(/'re\b/gi,' are').replace(/\b(it|he|she|who|how|what|where|that|there)'s\b/gi,'$1 is');
 function ttBelgi(k){if(tt.s!==sana()){tt.s=sana();tt.k=[]}if(!tt.k.includes(k))tt.k.push(k);if(!tt.kun.includes(tt.s))tt.kun=[...tt.kun,tt.s].slice(-400);tt.b[k]=1;ttSaqla()}
 function ttOch(){$('uy').hidden=true;$('dars').hidden=false;$('dars').className='tt';$('nom').textContent='Tinglab takrorla';rejim='tt';P&&P.yop();P=null;D=null;if(!TT[tt.o])tt.o=0;ttChiz()}
 function ttOt(n){jimRec();let o=tt.o+n;if(o<0)return;if(o>=TT.length)o=Math.max(0,TT.findIndex(x=>!tt.b[x.k]));tt.o=o;ttSaqla();ttChiz()}
-function ttChiz(){navbat++;const eskS=$('joy').querySelector('.dsub'),keng=eskS?!eskS.hidden:matchMedia('(min-width:900px)').matches;const x=TT[tt.o],q=x.q,j=$('joy');if(D!==x.d){P&&P.yop();D=x.d;P=ytPleyer(D)}
+function ttChiz(){navbat++;const eskS=$('joy').querySelector('.dsub'),keng=eskS?!eskS.hidden:matchMedia('(min-width:900px)').matches;const x=TT[tt.o],q=x.q,j=$('joy');if(tt.d!==x.d.id){tt.d=x.d.id;ttSaqla()}if(D!==x.d){P&&P.yop();D=x.d;P=ytPleyer(D)}
  const n=el('div'),h=el('p','x'),c=el('div'),gp=sozlar(q,el('p','katta')),nav=el('div','q ttnav'),qayta=()=>{h.textContent=`Bugun ${bugun()} / ${MAQSAD} ta gap`;c.replaceChildren(chizgi())};n.id='natija';n.setAttribute('aria-live','polite');h.style.margin='0 0 6px';qayta();
  const ijro=v=>()=>{jimRec();P.tez(v);gap2(q)},oldi=bugun(),bel=(b,i)=>{b.prepend(ik(i,16));return b};
  const bajar=()=>{ttBelgi(x.k);pill();qayta();k.classList.add('a');if(oldi<MAQSAD&&bugun()>=MAQSAD)n.append(el('p','ha',`Bugungi maqsad bajarildi! Ketma-ket ${ketma()} kun.`))};
@@ -145,7 +143,8 @@ function ttSub(x,ochiq){const d=el('section','dsub'),s=el('h2',0,'Dars subtitri'
  const t=tugma("To'liq darsni ochish",()=>{const D0=x.d;P&&P.yop();P=null;och(D0);otga(i0)});t.classList.add('dst');t.prepend(ik('sub',17));d.append(s,L,t);return d}
 {let y=null,x0=0;const j=$('joy');j.addEventListener('touchstart',e=>{y=rejim==='tt'&&e.touches.length===1?e.touches[0].clientY:null;x0=e.touches[0].clientX;j.dataset.t=j.scrollTop<=1?1:'';j.dataset.p=j.scrollTop+j.clientHeight>=j.scrollHeight-2?1:''},{passive:true});
  j.addEventListener('touchend',e=>{if(y==null)return;const f=y-e.changedTouches[0].clientY,g=Math.abs(x0-e.changedTouches[0].clientX);y=null;if(Math.abs(f)<70||g>Math.abs(f))return;if(f>0&&j.dataset.p)ttOt(1);else if(f<0&&j.dataset.t)ttOt(-1)},{passive:true})}
-$('ttoch').onclick=$('navbatdagi').onclick=ttOch;
+/* Shu darsning aytilmagan birinchi gapidan boshlaydi */
+function ttDars(d){const b=TT.findIndex(x=>x.d===d);if(b<0)return mashqOch(d,'sha');if(TT[tt.o]?.d!==d){const y=d.q.findIndex((_,i)=>!tt.b[d.id+':'+i]);tt.o=b+Math.max(0,y);ttSaqla()}ttOch()}
 function mashq(j){if(rejim==='test')return test(j);const q=D.q[ix],m=el('div','mashq'),kl=D.id+':'+ix,n=el('div');n.id='natija';n.setAttribute('aria-live','polite');
  m.append(el('p','x',`${ix+1} / ${D.q.length}`));const tb=el('div','q');tb.append(tugma('Tinglash',()=>gap(ix),true));
  if(rejim==='sha'){m.append(el('p','katta',q.en));if(uzk&&q.uz)m.append(el('p','x',q.uz));

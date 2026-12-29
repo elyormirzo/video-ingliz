@@ -21,7 +21,7 @@ function boshChiz(){
  /* Davom ettirish: hali dars ochilmagan bo'lsa, birinchi dars taklif qilinadi */
  const ox=oxDars(),d=ox||hozDars(),dv=$('davom');dv.replaceChildren();
  {const n=aytildi(d),k=el('div','panel dvk'),m=el('div','dvm'),q=el('div','q'),kt=el('button','dvr'),us=el('div','dvu'),jr=el('div','dvj'),js=el('p');kt.type='button';kt.setAttribute('aria-label',d.nom+(ox?': davom ettirish':': boshlash'));const ra=rasmcha(d),ij=el('span','ijrob');ij.append(ik('ijro',26));ra.append(ij);kt.append(ra);kt.onclick=()=>och(d);
-  const bt=(i,t,f,a)=>{const b=tugma(t,f,a);b.prepend(ik(i,17));return b};q.append(bt('ijro',ox?'Davom etish':'Boshlash',()=>och(d),true),bt('sha','Shadowing',()=>mashqOch(d,'sha')),bt('dik','Diktant',()=>mashqOch(d,'dik')));
+  const bt=(i,t,f,a)=>{const b=tugma(t,f,a);b.prepend(ik(i,17));return b};const tk=bt('sha','Tinglab takrorla',()=>ttDars(d));tk.id='ttoch';q.append(bt('ijro',ox?'Davom etish':'Boshlash',()=>och(d),true),tk);
   us.append(el('span','bdj',d.daraja),el('span','bdj ikki',d.q.some(q=>q.uz)?'EN, UZ':'EN'),el('span','qol',n<d.q.length?`${d.q.length-n} ta gap qoldi`:'Tugatildi'));js.append(el('span',0,'Aytilgan gaplar: '),el('b',0,`${n} / ${d.q.length}`),el('i',0,Math.round(n/d.q.length*100)+'%'));jr.append(js,chizgi(n/d.q.length));
   const hh=el('h3'),hb=el('button','dvn',d.nom);hb.type='button';hb.onclick=()=>och(d);hh.append(hb);m.append(us,hh,el('p','mnb',ozim.includes(d)?d.kanal||'YouTube':d.yt?'VOA Learning English':'TingLab'),jr,q);k.append(kt,m);
   const g=el('div','dvg'),nv=NAMUNA.filter(x=>x.yt&&x!==d&&aytildi(x)<x.q.length).slice(0,3);g.append(k);
