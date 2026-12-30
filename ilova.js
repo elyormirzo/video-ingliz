@@ -181,7 +181,7 @@ orqaBelgi($('orqa'));$('old').append(ik('oldin'));$('key').append(ik('key'));$('
 IK.kat='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5';IK.ayl='M8 2h8v13H8zM4 12v6a3 3 0 0 0 3 3h12M16 18l3 3-3 3';
 let kinoOzi=false;const YON=matchMedia('(min-width:560px) and (max-height:500px) and (orientation:landscape) and (pointer:coarse)'),kinoda=()=>$('dars').classList.contains('kino'),qulf=()=>typeof screen.orientation?.lock==='function'&&!!document.documentElement.requestFullscreen;
 async function toliq(yon){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch{return}if(yon&&kinoda())try{await screen.orientation.lock(yon)}catch{}}
-function kinoOch(ozi){if(kinoda()||rejim==='tt'||$('dars').hidden||!D)return;if(rejim!=='sub'){rejim='sub';oxirgi=-1;chiz()}kinoOzi=!!ozi;$('dars').classList.add('kino');$('dars').classList.toggle('qulfsiz',!qulf());$('orqa').setAttribute('aria-label','Katta ekrandan chiqish');if(!ozi)toliq('landscape')}
+function kinoOch(ozi){if(kinoda()||rejim==='tt'||rejim==='lis'||$('dars').hidden||!D)return;if(rejim!=='sub'){rejim='sub';oxirgi=-1;chiz()}kinoOzi=!!ozi;$('dars').classList.add('kino');$('dars').classList.toggle('qulfsiz',!qulf());$('orqa').setAttribute('aria-label','Katta ekrandan chiqish');if(!ozi)toliq('landscape')}
 function kinoYop(){if(!kinoda())return;$('dars').classList.remove('kino');$('orqa').setAttribute('aria-label','Darslarga qaytish');oxirgi=-1;try{screen.orientation?.unlock?.()}catch{}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 $('kat').append(ik('kat',20),el('span',0,'Katta'));$('ayl').append(ik('ayl'));$('kat').onclick=()=>kinoOch();
 $('ayl').onclick=()=>toliq(document.fullscreenElement&&innerWidth>innerHeight?'portrait':'landscape');
@@ -189,7 +189,7 @@ YON.addEventListener('change',()=>{if(/^(INPUT|TEXTAREA)$/.test(document.activeE
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)kinoYop()});
 $('chap').addEventListener('click',()=>{if(kinoda()&&!document.fullscreenElement&&qulf())toliq()});
 $('orqa').onclick=()=>kinoda()?kinoYop():uy();const ijro=()=>{if(P.on()){P.pause();tugash=null}else if(rejim!=='sub')gap(ix);else{if(P.ol()>=P.uzun()-.2||P.ol()<(D.boshi||0)-1)P.seek(D.boshi||0);P.play()}};$('oyna').onclick=ijro;
-const surish=n=>{if(rejim==='tt')return ttOt(n);if(rejim==='test'||rejim==='ielts'||!D.q[ix+n])return;rejim==='sub'?otga(ix+n):ot(n)};$('old').onclick=()=>surish(-1);$('key').onclick=()=>surish(1);
+const surish=n=>{if(rejim==='tt')return ttOt(n);if(rejim==='test'||rejim==='ielts'||rejim==='lis'||!D.q[ix+n])return;rejim==='sub'?otga(ix+n):ot(n)};$('old').onclick=()=>surish(-1);$('key').onclick=()=>surish(1);
 $('halqa').onclick=()=>{halqaQoy(!halqa);if(halqa&&!P.on())rejim==='sub'?otga(ix):gap(ix)};
 $('yol').oninput=e=>{tugash=null;halqaQoy(false);P.seek(+e.target.value)};
 /* Video tagidagi qizil chiziq: bosilsa yoki surilsa o'sha joyga o'tadi (klaviatura uchun pastdagi #yol bor) */
@@ -204,7 +204,7 @@ function rangQoy(){const t=document.documentElement.dataset.k==='tun';document.q
 function holatRang(){const q=!$('dars').hidden&&!$('dars').classList.contains('tt')&&matchMedia('(max-width:899px)').matches;document.querySelector('meta[name=theme-color]').content=q||document.documentElement.dataset.k==='tun'?'#000000':'#f5f5f7'}
 new MutationObserver(holatRang).observe($('dars'),{attributes:true,attributeFilter:['hidden','class']});
 document.querySelectorAll('.rang').forEach(b=>b.onclick=()=>{const k=document.documentElement.dataset.k==='tun'?'kun':'tun';document.documentElement.dataset.k=k;try{localStorage.vi_rang=k}catch{}rangQoy()});rangQoy();
-document.addEventListener('keydown',e=>{if(!P||P.sh||$('varaq').open||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+document.addEventListener('keydown',e=>{if(!P||P.sh||rejim==='lis'||$('varaq').open||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();surish(e.key==='ArrowLeft'?-1:1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){e.preventDefault();rejim==='tt'?(P.on()?P.pause():gap2(TT[tt.o].q)):ijro()}});
 let holat=null;
 setInterval(()=>{if(!P||P.sh)return;const edi=P.on();P.tik();const t=P.ol(),hq=halqa&&rejim!=='tt'&&rejim!=='test'&&rejim!=='ielts'?D.q[ix]:null;

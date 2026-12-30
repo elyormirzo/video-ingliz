@@ -2,8 +2,8 @@
 IK.belgi='M5 12l5 5 9-10';IK.film='M3 5h18v14H3zM10 9l5 3-5 3z';IK.yol='M5 4h9a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h10';IK.ust='M5 20v-7M12 20V5M19 20v-11';IK.qalam='M4 20l1-5L16 4l4 4L9 19z';IK.yop='M6 6l12 12M18 6L6 18';
 for(const b of SOZ)for(const d of b.d)for(const x of d.s)LUGAT[x.w]??=x.t;
 const SDARS=SOZ.flatMap(b=>b.d),szTam=d=>!!(tt.sz||{})[d.id];let yorliq='video';
-function yorliqlar(){$('yorliq').replaceChildren(...[['video','uyi','Bosh'],['shorts','shorts','Shorts'],['soz','yol',"So'zlar"],['men','ust','Natijalarim']].map(([k,i,n])=>{const b=el('button');b.append(ik(i,18),n);if(k===yorliq)b.setAttribute('aria-current','page');b.onclick=()=>{yorliq=k;uy();scrollTo(0,0)};$('b-'+k).hidden=k!==yorliq;return b}));
- if(yorliq==='shorts')shortsRoyxat();if(yorliq==='soz')sozYol();if(yorliq==='men')natijalar()}
+function yorliqlar(){$('yorliq').replaceChildren(...[['video','uyi','Bosh'],['shorts','shorts','Shorts'],['ielts','ielts','IELTS'],['soz','yol',"So'zlar"],['men','ust','Natijalarim']].map(([k,i,n])=>{const b=el('button');b.append(ik(i,18),n);if(k===yorliq)b.setAttribute('aria-current','page');b.onclick=()=>{yorliq=k;uy();scrollTo(0,0)};$('b-'+k).hidden=k!==yorliq;return b}));
+ if(yorliq==='shorts')shortsRoyxat();if(yorliq==='soz')sozYol();if(yorliq==='men')natijalar();if(yorliq==='ielts')ielRoyxat()}
 {const eski=uy;uy=()=>{eski();yorliqlar()}}
 const panel=(nom,...x)=>{const p=el('section','panel');if(nom)p.append(el('h2',0,nom));p.append(...x);return p};
 /* n hafta: dushanbadan boshlanadi, mashq qilingan kunlar to'q rangda */
