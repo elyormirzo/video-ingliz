@@ -9,7 +9,7 @@ async function sora(amal,b={}){const r=await fetch(SERVER,{method:'POST',body:JS
 function qosh2(m){if(!m)return;for(const s of m.lug){const b=lug.find(x=>x.w===s.w);if(!b)lug.push(s);else if(s.k>b.k)Object.assign(b,s)}
  const s=m.tt;tt.b={...s.b,...tt.b};tt.sz={...s.sz,...tt.sz};if(s.sh)tt.sh={...s.sh,...tt.sh};if(s.vq){const v={...tt.vq};for(const k in s.vq){v[k]={...v[k]};for(const q in s.vq[k])v[k][q]=Math.max(v[k][q]||0,s.vq[k][q])}tt.vq=v}if((s.prof?.v||0)>(tt.prof?.v||0))tt.prof=s.prof;if(s.dr){const r={...tt.dr};for(const y in s.dr)if(!r[y]||s.dr[y].v>r[y].v)r[y]=s.dr[y];tt.dr=r}tt.kun=[...new Set([...(s.kun||[]),...tt.kun])].sort().slice(-400);
  if(s.s>tt.s){tt.s=s.s;tt.k=s.k;tt.o=s.o}else if(s.s===tt.s){tt.k=[...new Set([...s.k,...tt.k])];tt.o=Math.max(tt.o,s.o)}}
-const yoz2=()=>{try{localStorage.vi_lugat=JSON.stringify(lug);localStorage.vi_takror=JSON.stringify(tt)}catch{}if(!$('uy').hidden)uy();else pill();drSol()};
+const yoz2=()=>{try{localStorage.vi_lugat=JSON.stringify(lug);localStorage.vi_takror=JSON.stringify(tt)}catch{}if(!$('uy').hidden)uy();else pill();drSol();/* ochiq sahifada turib kirgan bo'lsa: to'liq darsga o'tadi */if(hisob&&!$('tomosha').hidden){document.querySelector('.tmk')?.remove();const d=TOMOSHA.find(d=>d.id===D?.id);if(d)tomToliq(d)}};
 /* saqla() va ttSaqla() har o'zgarishda chaqiradi */
 function ozgardi(){if(!hisob)return;oz++;hisob.iflos=1;hsSaqla();clearTimeout(hsKut);hsKut=setTimeout(()=>sinx().catch(()=>{}),2500)}
 function sinx(){return hsIsh||(hsIsh=sinx2().finally(()=>{hsIsh=null}))}
