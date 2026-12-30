@@ -272,3 +272,7 @@ dialog:focus-visible{outline:0}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){#dars.parda #ekran::after{background:rgba(29,29,31,.38);-webkit-backdrop-filter:blur(max(12px,5.5cqh));backdrop-filter:blur(max(12px,5.5cqh));text-shadow:0 1px 4px rgba(0,0,0,.6)}}
 .usro{margin-bottom:30px}.usro+.wrh{margin-top:0}
 .ovs{border-radius:4px}.ovs.hoz{background:var(--asos);color:#fff;box-shadow:0 0 0 2px var(--asos)}
+.spp>.usd{max-width:none;width:100%}
+.ipk{margin:0 0 22px;justify-content:flex-start}.ipk>span:nth-child(2){flex:1;min-width:0}#b-ielts .ipk{margin:16px 0}.ipk .iem svg{color:inherit}
+.lugt0{display:flex;align-items:center;gap:12px;margin-bottom:18px}.lugt0 h1{margin:0}.lugb h2{margin-top:0}
+.iee{display:inline-flex;align-items:center;gap:7px;margin-top:4px}

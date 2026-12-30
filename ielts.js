@@ -32,7 +32,9 @@ taylor1#San'at va ijod#3#Why do people enjoy listening to music?#Odamlar nega mu
 const IQISM={1:"Part 1: qisqa javob, 2-3 gap",2:"Part 2: 1 daqiqa tayyorlaning, 1-2 daqiqa gapiring",3:"Part 3: fikringizni sababi va misoli bilan ayting"};
 IK.ielts='M3 9l9-4 9 4-9 4zM7 11v5c3 2.500 7 2.500 10 0v-5M21 9v6';
 /* Iboralar + Speaking savoli. Namuna javob odam o'zi urinib ko'rgach ochiladi */
+const jimVideo=()=>{try{P?.pause()}catch{}try{tomP?.pauseVideo()}catch{}};
 function ieltsKarta(d){const x=IELTS[d.id],k=el('div','iel'),ul=el('ul'),n=el('div','ieln');
- for(const[f,t]of x.f){const l=el('li'),b=el('button','kar'),m=el('div');b.type='button';b.append(ik('kar',18));b.setAttribute('aria-label',f+' talaffuzini eshitish');b.onclick=()=>{try{P?.pause()}catch{}try{tomP?.pauseVideo()}catch{}ayt(f.replace(/\.\.\./g,''))};m.append(el('b',0,f),el('span','x',t));l.append(m,b);ul.append(l)}
- const oc=tugma("Namuna javobni ko'rish",()=>{oc.remove();n.append(el('b',0,'Namuna javob'),el('p',0,x.n))});n.setAttribute('aria-live','polite');n.append(oc);
- k.append(el('p','x',`IELTS mavzusi: ${x.m}`),el('h3',0,'Shu iboralarni oling'),ul,el('h3',0,'Speaking savoli'),el('p','x',IQISM[x.q]),el('p','katta',x.s),el('p','x',x.u),n);return k}
+ for(const[f,t]of x.f){const l=el('li'),b=el('button','kar'),m=el('div');b.type='button';b.append(ik('kar',18));b.setAttribute('aria-label',f+' talaffuzini eshitish');b.onclick=()=>{jimVideo();ayt(f.replace(/\.\.\./g,''))};m.append(el('b',0,f),el('span','x',t));l.append(m,b);ul.append(l)}
+ const oc=tugma("Namuna javobni ko'rish",()=>{oc.remove();const m=el('p',0,x.n),e=tugma('Eshitish',()=>{jimVideo();ayt(x.n,e,m)});e.prepend(ik('kar',16));e.classList.add('iee');n.append(el('b',0,'Namuna javob'),m,e)});n.setAttribute('aria-live','polite');n.append(oc);
+ const sq=el('div','sps'),sb=el('b',0,x.s),sk=el('button','kar');sk.type='button';sk.append(ik('kar',18));sk.setAttribute('aria-label','Savolni eshitish');sk.onclick=()=>{jimVideo();ayt(x.s,null,sb)};sq.append(sb,sk);
+ k.append(el('p','x',`IELTS mavzusi: ${x.m}`),el('h3',0,'Shu iboralarni oling'),ul,el('h3',0,'Speaking savoli'),el('p','x',IQISM[x.q]),sq,el('p','x',x.u),n);return k}

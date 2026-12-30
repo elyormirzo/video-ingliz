@@ -67,7 +67,7 @@ const REJIM={sub:'Subtitr',sha:'Shadowing',dik:'Diktant',bosh:"Bo'sh joy",test:'
 /* Darslar faqat hisob bilan ochiladi. Kirmagan bo'lsa kirish oynasi chiqadi, kirgach o'zi bosgan dars ochiladi (f) */
 let kutish=null;
 function darvoza(f){if(typeof hisob==='undefined'||hisob)return false;hsOch(null,f);return true}
-function och(d){if(darvoza(()=>och(d)))return;$('dars').className=uzh===2?'xiral':'';halqaQoy(false);pill();D=d;ix=0;oxirgi=-1;tugash=null;$('uy').hidden=true;$('dars').hidden=false;$('nom').textContent=d.yt&&TOMOSHA.find(x=>x.yt===d.yt)?.nom||d.nom.split(' | ')[0];rejim='sub';$('tez').textContent='1x';P=d.yt?ytPleyer(d):d.fayl?faylPleyer(d):ovozPleyer(d);chiz();if(YON.matches)kinoOch(true)}
+function och(d){if(darvoza(()=>och(d)))return;$('dars').className=uzh===2?'xiral':'';halqaQoy(false);pill();D=d;ix=0;oxirgi=-1;tugash=null;$('uy').hidden=$('lugat').hidden=$('sozdars').hidden=true;$('dars').hidden=false;$('nom').textContent=d.yt&&TOMOSHA.find(x=>x.yt===d.yt)?.nom||d.nom.split(' | ')[0];rejim='sub';$('tez').textContent='1x';P=d.yt?ytPleyer(d):d.fayl?faylPleyer(d):ovozPleyer(d);chiz();if(YON.matches)kinoOch(true)}
 let tugash=null;const gap=i=>gap2(D.q[i]);function gap2(q){P.pause();P.seek(q.a);tugash=q.b;P.play()}
 function almash(r){jimRec();P.pause();tugash=null;rejim=r;oxirgi=-1;halqaQoy(false);P.yashir();chiz()}
 /* Bu videolarda inglizcha yozuv tasvirning o'zida bor: javob ko'rinib qolmasligi uchun pastki qismi yopiladi */
@@ -117,7 +117,7 @@ function soz(w,q){const k=tok(w)[0];if(!k)return;P?.pause();tugash=null;const d=
  d.append(h,oqil(k),l,i,el('p','x',q.en),n,t);d.showModal();t.firstChild.focus()}
 $('varaq').onclick=e=>{if(e.target===$('varaq'))$('varaq').close()};
 function lugatOch(){if(darvoza(()=>lugatOch()))return;tomYop();$('uy').hidden=$('sozdars').hidden=true;$('lugat').hidden=false;const j=$('lugich');j.replaceChildren();
- if(!lug.length)return j.append(el('p','x',"Hali so'z yo'q. Darsda istalgan so'zni bosing va lug'atga saqlang."));
+ if(!lug.length){const p=el('div','panel lugb'),q=el('div','q');q.append(tugma("10 ta so'z o'rganish",()=>sozDars(SDARS.find(x=>!szTam(x))||SDARS[0]),true),tugma('Video darsni ochish',()=>och(hozDars())));p.append(el('h2',0,"Hali so'z yo'q"),el('p','x',"Videoda istalgan so'zni bosing va saqlang. So'z darslarida o'rganganlaringiz ham shu yerga tushadi. Keyin ularni unutmasingizdan oldin takrorlatamiz."),q);return j.append(p)}
  const m=lug.filter(x=>x.k<=Date.now());if(m.length)j.append(tugma(`Takrorlash (${m.length})`,()=>karta(m),true));else j.append(el('p','x',"Bugungi so'zlar takrorlandi."));
  for(const x of lug){const r=el('div','lq'),s=el('div');const u=el('div','lqs');u.append(el('b',0,x.w),oqil(x.w));s.append(u,el('div','x',x.t));const o=tugma("O'chirish",()=>{lug=lug.filter(y=>y!==x);saqla();lugatOch()});o.setAttribute('aria-label',x.w+" so'zini o'chirish");r.append(s,o);j.append(r)}}
 function karta(m){const j=$('lugich'),x=m[0];j.replaceChildren();if(!x)return lugatOch();
@@ -195,7 +195,7 @@ function mashq(j){if(rejim==='test')return test(j);if(rejim==='ielts')return j.a
 function ot(n){jimRec();ix+=n;chiz();gap(ix)}
 /* Orqaga: strelka va logo */
 function orqaBelgi(b){const i=el('img');i.src='belgi.svg?3';i.alt='';i.width=i.height=30;b.classList.add('orql');b.append(ik('chap'),i)}
-orqaBelgi($('orqa'));$('old').append(ik('oldin'));$('key').append(ik('key'));$('halqa').append(ik('halqa'));
+orqaBelgi($('orqa'));orqaBelgi($('lugorqa'));$('old').append(ik('oldin'));$('key').append(ik('key'));$('halqa').append(ik('halqa'));
 /* Katta ekran: qora fon, katta video va ostida bitta yirik gap. Telefon yonboshlasa o'zi yoqiladi */
 IK.kat='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5';IK.ayl='M8 2h8v13H8zM4 12v6a3 3 0 0 0 3 3h12M16 18l3 3-3 3';
 let kinoOzi=false;const YON=matchMedia('(min-width:560px) and (max-height:500px) and (orientation:landscape) and (pointer:coarse)'),kinoda=()=>$('dars').classList.contains('kino'),qulf=()=>typeof screen.orientation?.lock==='function'&&!!document.documentElement.requestFullscreen;

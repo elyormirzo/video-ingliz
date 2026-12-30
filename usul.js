@@ -69,7 +69,14 @@ function ipQator(k){if(k==='xato')return['Xatolar ustida ishlash',"Oldin xato qi
  for(const b in IPB){const x=IPB[b][2]().find(x=>x[0]===k);if(x)return[x[1],`${IPB[b][0]}, mashq`,x[2],x[3],IPB[b][1]]}return null}
 IK.m_usul='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z';IK.takror2='M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5';
 const ipQayta=()=>{if(yorliq==='ielts'&&!$('uy').hidden)ielRoyxat()};
+function ipQator2(k,n,f){const b=el('button','keyb ipk'),m=el('span','iem'),s=el('span');b.type='button';m.append(ik('m_hafta',20));s.append(el('small',0,k),el('b',0,n));b.append(m,s,ik('ong',20));b.onclick=f;return b}
+/* Bosh sahifadagi qator: rejaning navbatdagi ishi */
+function ipBosh(){if(!ip.m)return ipQator2("IELTS'ga tayyorlanyapsizmi?","Kunlik rejangizni tuzing",()=>{ip.oz=1;ielOch()});
+ if(ip.kun?.d!==ipKun()||!ip.kun.r.every(ipQator))ipTuz();const q=ip.kun.r.filter(k=>!ip.kun.b.includes(k));if(!q.length)return ipQator2('IELTS, bugungi reja','Hammasi bajarildi',()=>ielOch());
+ return ipQator2(`IELTS, bugun ${q.length} ta ish qoldi`,ipQator(q[0])[0],()=>ielOch())}
 function ipKarta(){const p=el('section','panel rj');
+ /* Reja hali yo'q: bitta qator, forma bosilganda ochiladi va bo'limlarni pastga surmaydi */
+ if(!ip.m&&!ip.oz)return ipQator2("Kunlik reja","Rejangizni tuzing",()=>{ip.oz=1;ipQayta()});
  if(!ip.m||ip.oz){const f=(nom,k,V)=>{const w=el('div','rjs'),g=el('div','rjv');g.setAttribute('role','group');g.setAttribute('aria-label',nom);for(const[q,t]of V){const b=el('button',0,t);b.type='button';b.setAttribute('aria-pressed',tan[k]===q);b.onclick=()=>{tan[k]=q;for(const y of g.children)y.setAttribute('aria-pressed',y===b)};g.append(b)}w.append(el('b',0,nom),g);return w},tan={m:ip.m||'a',v:ip.v||'x'};
   p.append(el('h2',0,"Rejangizni tuzamiz"),el('p','x',"Har kuni nima qilishni sayt aytadi: usulini o'rganasiz, mashq qilasiz, xatolarni takrorlaysiz."),f("Qaysi turini topshirasiz?",'m',[['a','Academic'],['g','General Training']]),f("Imtihon qachon?",'v',[['1',"1 oy ichida"],['3',"1-3 oyda"],['x',"Hali aniq emas"]]),tugma('Rejani tuzish',()=>{ip.m=tan.m;ip.v=tan.v;delete ip.oz;ipTuz();ipQayta()},true));return p}
  if(ip.kun?.d!==ipKun()||!ip.kun.r.every(ipQator))ipTuz();const R=ip.kun.r.map(k=>[k,ipQator(k),ip.kun.b.includes(k)]),q=R.filter(r=>!r[2]),h=el('div','rjh'),u=el('ol','rjr'),oz=tugma("O'zgartirish",()=>{ip.oz=1;ipQayta()}),nom=el('h2',0,q.length?'Bugungi reja':'Bugungi reja bajarildi');
