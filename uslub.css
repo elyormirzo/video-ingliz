@@ -193,3 +193,7 @@ dialog:focus-visible{outline:0}
 @media(min-height:561px) and (max-width:699px){.tmq .tmv,.tmq:fullscreen .tmv{width:100%}}
 @media(max-width:560px){.tmcc b{display:none}.tmtu{gap:8px}}
 @media(max-width:380px){.tmkat b{display:none}}
+/* Multfilm va kino to'plamlari: bitta karta, orqasida qolgan qismlari ko'rinib turadi */
+#royxat{scroll-margin-top:76px}.gkl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.gk{display:grid;align-content:start;gap:9px;min-width:0;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}.gkt{position:relative;display:block;margin-top:9px}.gkt .rasm{display:block;border-radius:16px}.gkt.kop::before,.gkt.kop::after{content:'';position:absolute;height:24px;border-radius:14px 14px 0 0;background:var(--xira);opacity:.42;inset:-4px 6px auto}.gkt.kop::after{inset:-8px 14px auto;opacity:.2}.gkt.kop::before,.gkt.kop::after{z-index:0}.gkt .rasm{z-index:1}.gkm{padding:0 2px}.gkm b{display:block;font-weight:600;font-size:16px;line-height:1.3;overflow-wrap:anywhere}.gkt .rasm img{transition:scale .35s}.gor{display:inline-flex;align-items:center;gap:5px;min-height:44px;margin:0 0 14px;padding:0 16px 0 10px;font-size:15px}
+@media(hover:hover){.gk:hover .rasm img{scale:1.04}.gk:hover b{color:var(--asos)}}@media(prefers-reduced-motion:reduce){.gkt .rasm img{transition:none}}
+@media(min-width:640px){.gkl{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:24px 18px}}

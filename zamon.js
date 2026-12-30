@@ -22,6 +22,7 @@ function izlaOch(){if($('izlash').open)return;const d=$('izlash'),t=el('div','iz
  const chiz=()=>{const s=past(f.value.trim()),bor=(...a)=>a.some(z=>past(z||'').includes(s)),G=[],D=DARS();
   const yop=g=>()=>{d.close();g()};
   G.push(['Darslar',D.filter(k=>bor(k.nom)).slice(0,s?5:3).map(k=>['film',k.nom,`${k.daraja}, ${k.q.length} ta gap`,yop(()=>och(k))])]);
+  if(s)G.push(["To'plamlar",['multfilm','kino'].flatMap(t=>[...new Set([...TOMOSHA,...NAMUNA].filter(k=>k.tur===t).map(guruh))].map(n=>[t,n,[...TOMOSHA,...NAMUNA].filter(k=>k.tur===t&&guruh(k)===n)])).filter(k=>k[2].length>1&&bor(k[1])).slice(0,4).map(([t,n,W])=>[t==='kino'?'kino':'mult',n,`${W.length} ta video`,yop(()=>guruhOch(t,n))])]);
   if(s)G.push(['Multfilm va kino',TOMOSHA.filter(k=>bor(k.nom,k.asar||'',k.film,k.kanal)).slice(0,5).map(k=>[k.tur==='kino'?'kino':'mult',k.nom,`${k.asar||k.film}, ${k.daraja}`,yop(()=>tomOch(k))])]);
   G.push(['Shorts',SHORTS.map((k,i)=>[k,i]).filter(([k])=>bor(k.nom)).slice(0,s?5:3).map(([k,i])=>['shorts',k.nom,`${k.d}, ${vaqt(k.D)}`,yop(()=>shOch(i))])]);
   if(s){const W=SDARS.flatMap(k=>k.s).filter(k=>bor(k.w,k.t));W.sort((a,b)=>(past(b.w)===s||past(b.t)===s)-(past(a.w)===s||past(a.t)===s)||past(b.w).startsWith(s)-past(a.w).startsWith(s));
@@ -38,13 +39,13 @@ $('izlash').addEventListener('click',e=>{if(e.target===$('izlash'))$('izlash').c
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'&&!$('uy').hidden&&!document.querySelector('dialog[open]')&&$('shorts').hidden){e.preventDefault();izlaOch()}});
 /* Brauzerning "orqaga" tugmasi: ochiq dars, Shorts yoki bo'limni yopadi, saytdan chiqarib yubormaydi */
 {let hz=0,kut=false,ty=0,tb=yorliq,och1=$('uy').hidden;history.scrollRestoration='manual';history.replaceState({c:0},'');
- const chuq=()=>(yorliq!=='video')+$('uy').hidden;
+ const chuq=()=>(yorliq!=='video')+$('uy').hidden+gFilm();
  const tekis=()=>{if(kut)return;const c=chuq();while(hz<c)history.pushState({c:++hz},'');if(hz>c){kut=true;history.go(c-hz);hz=c}};
  addEventListener('scroll',()=>{if(!$('uy').hidden)ty=scrollY},{passive:true});
  new MutationObserver(()=>{const h=$('uy').hidden;if(och1&&!h&&tb===yorliq)scrollTo(0,ty);och1=h;tb=yorliq;tekis()}).observe($('uy'),{attributes:true,attributeFilter:['hidden'],subtree:true,childList:true});
  addEventListener('popstate',e=>{const c=e.state?.c||0;if(kut){kut=false;hz=c;tekis();return}hz=c;if(document.querySelector('dialog[open]')){document.querySelector('dialog[open]').close();tekis();return}
   if(kinoda()){kinoYop();tekis();return}
-  window.speechSynthesis?.cancel();if($('uy').hidden)uy();else if(yorliq!=='video')otish('video');tekis()});tekis()}
+  window.speechSynthesis?.cancel();if($('uy').hidden)uy();else if(yorliq!=='video')otish('video');else if(gFilm())guruhYop();tekis()});tekis()}
 /* Shorts: videodan tashqaridagi qora joyni bossa ham yopiladi */
 $('shorts').addEventListener('click',e=>{if(e.target===$('shorts'))uy()});
 
