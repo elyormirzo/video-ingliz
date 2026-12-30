@@ -137,3 +137,6 @@ dialog:focus-visible{outline:0}
 /* Aytilayotgan so'z: chiziqsiz, faqat rangi bilan ajraladi */
 #dars.kino{--soz:#ffd60a}@media(max-width:899px),(pointer:coarse){#izoh .w.on{text-decoration:none}#izoh .w{transition:color .12s}}
 @media(max-width:899px) and (orientation:portrait) and (max-height:600px){#dars:not(.tt):not(.kino) #rejim svg{display:none}#dars:not(.tt):not(.kino) #rejim button{min-height:36px;align-content:center}}
+
+/* Telefonda pleyer kattaroq chizilib, kichraytirib ko'rsatiladi: YouTube yozuv va belgilari ixcham, videoning o'lchami o'zgarmaydi */
+@media(max-width:899px),(pointer:coarse){#ekran iframe{width:180%;height:180%;transform:scale(.55556);transform-origin:0 0}}
