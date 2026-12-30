@@ -46,7 +46,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.
  new MutationObserver(()=>{const h=$('uy').hidden;if(och1&&!h&&tb===yorliq)scrollTo(0,ty);och1=h;tb=yorliq;tekis()}).observe($('uy'),{attributes:true,attributeFilter:['hidden'],subtree:true,childList:true});
  addEventListener('popstate',e=>{const c=e.state?.c||0;if(kut){kut=false;hz=c;tekis();return}hz=c;if(document.querySelector('dialog[open]')){document.querySelector('dialog[open]').close();tekis();return}
   if(kinoda()){kinoYop();tekis();return}
-  window.speechSynthesis?.cancel();if($('uy').hidden)uy();else if(yorliq!=='video')otish('video');else if(gFilm())guruhYop();tekis()});tekis()}
+  jimOvoz();if($('uy').hidden)uy();else if(yorliq!=='video')otish('video');else if(gFilm())guruhYop();tekis()});tekis()}
 /* Shorts: videodan tashqaridagi qora joyni bossa ham yopiladi */
 $('shorts').addEventListener('click',e=>{if(e.target===$('shorts'))uy()});
 

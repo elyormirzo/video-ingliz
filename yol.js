@@ -4,7 +4,7 @@ for(const b of SOZ)for(const d of b.d)for(const x of d.s)LUGAT[x.w]??=x.t;
 const SDARS=SOZ.flatMap(b=>b.d),szTam=d=>!!(tt.sz||{})[d.id];let yorliq='video';
 function yorliqlar(){$('yorliq').replaceChildren(...[['video','uyi','Bosh'],['shorts','shorts','Shorts'],['ielts','ielts','IELTS'],['soz','yol',"So'zlar"],['men','ust','Natijalarim']].map(([k,i,n])=>{const b=el('button');b.append(ik(i,18),n);if(k===yorliq)b.setAttribute('aria-current','page');b.onclick=()=>{yorliq=k;uy();scrollTo(0,0)};$('b-'+k).hidden=k!==yorliq;return b}));
  if(yorliq==='shorts')shortsRoyxat();if(yorliq==='soz')sozYol();if(yorliq==='men')natijalar();if(yorliq==='ielts')ielRoyxat()}
-{const eski=uy;uy=()=>{eski();yorliqlar()}}
+{const eski=uy;uy=()=>{jimOvoz();eski();yorliqlar()}}
 const panel=(nom,...x)=>{const p=el('section','panel');if(nom)p.append(el('h2',0,nom));p.append(...x);return p};
 /* n hafta: dushanbadan boshlanadi, mashq qilingan kunlar to'q rangda */
 function taqvim(n){const g=el('div','kunq'),h=(new Date().getDay()+6)%7;for(const k of['Du','Se','Ch','Pa','Ju','Sh','Ya'])g.append(el('span',0,k));
@@ -18,9 +18,9 @@ function sozYol(){const q=$('b-soz'),r=el('div','yolr'),y=el('div'),a=el('aside'
  const w=el('div');w.style.marginTop='18px';w.append(taqvim(1));a.append(w);r.append(y,a);q.replaceChildren(r)}
 /* Dars: 5 ta so'z bilan tanishish, ulardan savol, yana 5 ta, oxirida hammasidan savol. Xato qilingani qaytib keladi */
 const aral=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[a[i],a[k]]=[a[k],a[i]]}return a};
-function sozDars(d){if(darvoza(()=>sozDars(d)))return;tomYop();$('uy').hidden=true;const M=$('sozdars');M.hidden=false;scrollTo(0,0);const ovoz=!!window.speechSynthesis,[a,b]=[d.s.slice(0,5),d.s.slice(5)],S=(x,t)=>({x,t});
+function sozDars(d){if(darvoza(()=>sozDars(d)))return;tomYop();$('uy').hidden=true;const M=$('sozdars');M.hidden=false;scrollTo(0,0);const ovoz=!!window.speechSynthesis||ovBor(d.s[0].w),[a,b]=[d.s.slice(0,5),d.s.slice(5)],S=(x,t)=>({x,t});
  const Q=[...a.map(x=>S(x,'k')),...aral(a).map((x,i)=>S(x,i%2&&ovoz?'eshit':'en')),...b.map(x=>S(x,'k')),...aral(b).map((x,i)=>S(x,i%2&&ovoz?'eshit':'en')),...aral(d.s).map((x,i)=>S(x,i%2?'uz':'gap'))];
- let i=0,xato=0,jami=Q.length;const tep=el('div','sdt'),yo=el('button','ik'),ch=chizgi(0),mk=el('div','sdk'),ps=el('div','sdp');yo.append(ik('yop'));yo.setAttribute('aria-label',"Darsdan chiqish");yo.onclick=()=>{window.speechSynthesis&&speechSynthesis.cancel();uy()};tep.append(yo,ch);M.replaceChildren(tep,mk,ps);
+ let i=0,xato=0,jami=Q.length;const tep=el('div','sdt'),yo=el('button','ik'),ch=chizgi(0),mk=el('div','sdk'),ps=el('div','sdp');yo.append(ik('yop'));yo.setAttribute('aria-label',"Darsdan chiqish");yo.onclick=()=>{uy()};tep.append(yo,ch);M.replaceChildren(tep,mk,ps);
  const misol=(x,yash)=>{const p=el('p','mis'),k=x.g.toLowerCase().search(new RegExp('\\b'+x.w+'\\b'));p.append(x.g.slice(0,k),el('b',0,yash?'_____':x.g.slice(k,k+x.w.length)),x.g.slice(k+x.w.length),el('span',0,x.u));return p};
  const key=()=>{i++;qad()};
  function qad(){ch.firstChild.style.width=100*i/Q.length+'%';if(i===Q.length)return tamom();const{x,t}=Q[i],bel=el('div','bel',x.e);bel.setAttribute('aria-hidden','true');ps.replaceChildren();

@@ -43,7 +43,7 @@ function ovozPleyer(d){let t=0,on=false,rate=1,gap=-1,gapir=false,kut=0,old=perf
  const jim=()=>{gap=-1;gapir=false;S&&S.cancel()};
  const yashir=()=>{b.textContent=rejim==='test'||rejim==='ielts'?d.nom:'Tinglang';u.textContent=''};
  const ayt=i=>{gap=i;kut=0;b.textContent=d.q[i].en;u.textContent=uzk?d.q[i].uz:'';if(rejim==='dik'||rejim==='bosh')yashir();
-  if(!S)return;const x=new SpeechSynthesisUtterance(d.q[i].en);x.lang='en-US';x.rate=.95*rate;const v=S.getVoices().find(v=>v.lang.startsWith('en'));if(v)x.voice=v;gapir=true;x.onend=x.onerror=()=>{if(gap===i)gapir=false};S.speak(x)};
+  if(!S)return;const x=new SpeechSynthesisUtterance(d.q[i].en);x.lang='en-US';x.rate=.95*rate;const v=engOvoz();if(v)x.voice=v;gapir=true;x.onend=x.onerror=()=>{if(gap===i)gapir=false};S.speak(x)};
  return{ol:()=>t,on:()=>on,uzun:()=>d.q.at(-1).b,play(){on=true;old=performance.now()},pause(){on=false;jim()},yashir,seek(x){const q=d.q.findLast(q=>q.a<=x+.05);t=q?q.a:0;jim()},tez(r){rate=r},
   tik(){const n=performance.now(),dt=(n-old)/1000;old=n;if(!on)return;const i=d.q.findLastIndex(q=>q.a<=t);if(i>=0&&i!==gap&&!gapir)ayt(i);
    let y=t+dt*rate;if(i>=0&&y>=d.q[i].b&&gapir&&(kut+=dt)<6)y=d.q[i].b-.02;t=y;if(t>=this.uzun()){t=this.uzun();this.pause()}},yop:jim}}
@@ -90,7 +90,18 @@ function solishtir(asl,siz){const a=tok(asl),b=tok(siz),L=Array.from({length:a.l
 function natija(q,s,A=q.en){const n=$('natija'),{r,foiz}=solishtir(A,s);n.replaceChildren(el('b',foiz===100?'ha':'',foiz===100?"To'g'ri!":foiz+"% to'g'ri"));const p=el('p','katta');
  r.forEach(([t,w])=>p.append(el('span',t==='ha'?'ha':t==='ortiq'?'yoq w2':'yoq',w),' '));n.append(p);if(foiz<100)n.append(el('p','x',"Qizil so'zlar tushib qolgan, ustiga chizilganlari ortiqcha."));if(q.uz)n.append(el('p','x',q.uz))}
 /* --- So'z oynasi va lug'at --- */
-function ayt(x){const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='en-US';u.rate=.85;S.speak(u)}
+/* Oldindan yozilgan tabiiy ovoz (ovoz/ papkasi, ro'yxati ovozlar.js da). Yozuvi yo'q so'zni brauzer o'qiydi, bor ovozlarning eng yaxshisi bilan */
+let ovA,ovB;
+const ovKod=t=>{let n=2166136261;for(const c of t)n=Math.imul(n^c.codePointAt(0),16777619)>>>0;return n.toString(36)};
+const ovBor=t=>typeof OVOZ!=='undefined'&&OVOZ.has(ovKod(t.trim()));
+function engOvoz(){const b=v=>(/natural|neural|premium|enhanced/i.test(v.name)?8:0)+(/google|siri|samantha|\b(ava|aria|jenny|allison)\b/i.test(v.name)?4:0)+(/^en.US/i.test(v.lang)?2:0)-(/espeak|compact|eloquence/i.test(v.name+v.voiceURI)?6:0);return(window.speechSynthesis?.getVoices()||[]).filter(v=>/^en/i.test(v.lang)).sort((x,y)=>b(y)-b(x))[0]}
+function brauzerOvoz(x){const S=window.speechSynthesis;if(!S)return;const u=new SpeechSynthesisUtterance(x),v=engOvoz();u.lang='en-US';u.rate=.9;if(v)u.voice=v;S.speak(u)}
+function jimOvoz(){window.speechSynthesis?.cancel();if(ovA){ovA.onended=ovA.onerror=null;ovA.pause()}ovB?.();ovB=null}
+/* tug berilsa, u ijro paytida To'xtatish tugmasiga aylanadi */
+function ayt(x,tug){const t=x.trim(),bu=tug&&tug.dataset.ijro;jimOvoz();if(bu)return;if(!ovBor(t))return brauzerOvoz(t);
+ ovA??=new Audio;const tam=()=>{ovB?.();ovB=null};
+ if(tug){const e=[...tug.childNodes];tug.dataset.ijro=1;tug.replaceChildren(ik('tox',16),"To'xtatish");ovB=()=>{delete tug.dataset.ijro;tug.replaceChildren(...e)}}
+ let xato=false;const yiqil=()=>{if(xato)return;xato=true;tam();brauzerOvoz(t)};ovA.onended=tam;ovA.onerror=yiqil;ovA.src='ovoz/'+ovKod(t)+'.mp3';ovA.play().catch(e=>{if(e.name!=='AbortError')yiqil()})}
 /* [talaffuz] yozuvi va karnay tugmasi; yozuvi yo'q so'zda faqat karnay */
 function oqil(w){const p=el('span','ipa'),b=el('button','kar');b.type='button';b.append(ik('kar',18));b.title='Talaffuzini eshitish';b.setAttribute('aria-label',w+' talaffuzini eshitish');b.onclick=()=>ayt(w);if(IPA[w])p.append(el('span',0,'['+IPA[w]+']'));p.append(b);return p}
 function soz(w,q){const k=tok(w)[0];if(!k)return;P?.pause();tugash=null;const d=$('varaq'),bor=lug.find(x=>x.w===k);d.replaceChildren();

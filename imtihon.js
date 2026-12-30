@@ -265,12 +265,12 @@ function lisOch(x){if(darvoza(()=>lisOch(x)))return;const d=ilDars(x.id);tomYop(
 let spkT=0;
 function spkOch(x){if(darvoza(()=>spkOch(x)))return;tomYop();clearInterval(spkT);P&&P.yop();P=null;$('uy').hidden=$('lugat').hidden=$('sozdars').hidden=$('dars').hidden=true;const M=$('tomosha');M.hidden=false;D={id:'spk',q:[]};navbat++;scrollTo(0,0);
  const tep=el('div','tmt'),o=el('button','ik');o.type='button';orqaBelgi(o);o.setAttribute('aria-label','Orqaga');o.onclick=uy;tep.append(o,el('h1',0,x.n));
- const nam=(s,t)=>{const w=el('div','ieln'),b=tugma("Namuna javobni ko'rish",()=>{const e=tugma('Eshitish',()=>ayt(t));e.prepend(ik('kar',16));w.replaceChildren(ajrat(t,x.f),e)});w.append(b);return w};
+ const nam=(s,t)=>{const w=el('div','ieln'),b=tugma("Namuna javobni ko'rish",()=>{const e=tugma('Eshitish',()=>ayt(t,e));e.prepend(ik('kar',16));w.replaceChildren(ajrat(t,x.f),e)});w.append(b);return w};
  const sv=L=>{const u=el('ol','spq');for(const[s,t]of L){const l=el('li'),q=el('div','sps'),k=el('button','kar');k.type='button';k.append(ik('kar',18));k.setAttribute('aria-label','Savolni eshitish');k.onclick=()=>ayt(s);q.append(el('b',0,s),k);l.append(q,nam(s,t));u.append(l)}return u};
  const qism=(n,iz,...y)=>{const e={'Part 1':'p1','Part 2':'p2','Part 3':'p3'}[n],p=panel(n,el('p','x',iz),...(e?[usEslat(e)]:[]),...y);p.classList.add('spp');return p};
  const kt=el('div','spk'),u=el('ul');x.b2.b.forEach(y=>u.append(el('li',0,y)));kt.append(el('b',0,x.b2.s),el('p',0,'You should say:'),u);
  const tv=el('div','spt'),so=el('b',0,'01:00'),hl=el('p','x',"1 daqiqa tayyorlanasiz, keyin 2 daqiqa to'xtamasdan gapirasiz."),bt=el('div','q');hl.setAttribute('role','status');so.setAttribute('role','timer');
- const yur=(s,f)=>{clearInterval(spkT);const t0=Date.now();so.textContent=vaqt(s);spkT=setInterval(()=>{if(!tv.isConnected)return clearInterval(spkT);const q=Math.max(0,Math.ceil(s-(Date.now()-t0)/1000));so.textContent=vaqt(q);if(!q){clearInterval(spkT);f()}},250)};
+ const yur=(s,f)=>{jimOvoz();clearInterval(spkT);const t0=Date.now();so.textContent=vaqt(s);spkT=setInterval(()=>{if(!tv.isConnected)return clearInterval(spkT);const q=Math.max(0,Math.ceil(s-(Date.now()-t0)/1000));so.textContent=vaqt(q);if(!q){clearInterval(spkT);f()}},250)};
  const bosh=(t='Boshlash')=>bt.replaceChildren(tugma(t,tay,true)),tay=()=>{hl.textContent='Tayyorlaning. Qisqa reja tuzing.';tv.dataset.h='tay';yur(60,gapir);bt.replaceChildren(tugma('Gapirishni boshlash',gapir,true))},
   gapir=()=>{hl.textContent="Gapiring. To'rtta bandning hammasiga to'xtaling.";tv.dataset.h='gap';yur(120,()=>tam(true));bt.replaceChildren(tugma('Tugatdim',()=>tam(false),true))},
   tam=v=>{clearInterval(spkT);tv.dataset.h='';hl.textContent=v?"Vaqt tugadi. Endi namuna javob bilan solishtiring.":"Yaxshi. Endi namuna javob bilan solishtiring.";ilYoz('s:'+x.id,1);bosh('Yana bir marta')};bosh();tv.append(so,hl,bt);
