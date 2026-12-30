@@ -268,6 +268,7 @@ dialog:focus-visible{outline:0}
 .usn:not(:empty){margin-top:16px}.usn p{margin:0 0 4px;font-size:17px;line-height:1.45}.usn p:first-child{font-weight:600}.usn .t{margin-top:12px}.uss>.q{margin:16px 0 12px}@media(max-width:400px){.rjb{padding:9px 14px}.rj{padding:20px 16px}}
 @media(max-width:480px){.rjt.rjn{flex-wrap:wrap;padding:12px}.rjt.rjn>span:nth-child(2){flex:1 1 60%}.rjb{flex:1 0 100%;text-align:center;padding:11px}}
 .wrs ul{margin:6px 0 0;padding-left:22px;display:grid;gap:4px}.wrs ul+p{margin-top:12px}
-#dars.parda #ekran::after{content:'Yozuv yopilgan, tinglab toping';position:absolute;left:0;right:0;bottom:0;height:30%;display:grid;place-items:center;background:#1d1d1f;color:#a1a1a6;font-size:14px;pointer-events:none;z-index:2}
+#ekran{container-type:size}#dars.parda #ekran::after{content:'Yozuv yopilgan, tinglab toping';position:absolute;left:0;right:0;bottom:0;height:25%;display:grid;place-items:center;background:#1d1d1f;color:#fff;font-size:13px;pointer-events:none;z-index:2}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){#dars.parda #ekran::after{background:rgba(29,29,31,.38);-webkit-backdrop-filter:blur(max(12px,5.5cqh));backdrop-filter:blur(max(12px,5.5cqh));text-shadow:0 1px 4px rgba(0,0,0,.6)}}
 .usro{margin-bottom:30px}.usro+.wrh{margin-top:0}
 .ovs{border-radius:4px}.ovs.hoz{background:var(--asos);color:#fff;box-shadow:0 0 0 2px var(--asos)}
