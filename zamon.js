@@ -22,8 +22,8 @@ function izlaOch(){if($('izlash').open)return;const d=$('izlash'),t=el('div','iz
  const chiz=()=>{const s=past(f.value.trim()),bor=(...a)=>a.some(z=>past(z||'').includes(s)),G=[],D=DARS();
   const yop=g=>()=>{d.close();g()};
   G.push(['Darslar',D.filter(k=>bor(k.nom)).slice(0,s?5:3).map(k=>['film',k.nom,`${k.daraja}, ${k.q.length} ta gap`,yop(()=>och(k))])]);
-  if(s)G.push(["To'plamlar",['multfilm','kino'].flatMap(t=>[...new Set([...TOMOSHA,...NAMUNA].filter(k=>k.tur===t).map(guruh))].map(n=>[t,n,[...TOMOSHA,...NAMUNA].filter(k=>k.tur===t&&guruh(k)===n)])).filter(k=>k[2].length>1&&bor(k[1])).slice(0,4).map(([t,n,W])=>[t==='kino'?'kino':'mult',n,`${W.length} ta video`,yop(()=>guruhOch(t,n))])]);
-  if(s)G.push(['Multfilm va kino',TOMOSHA.filter(k=>bor(k.nom,k.asar||'',k.film,k.kanal)).slice(0,5).map(k=>[k.tur==='kino'?'kino':'mult',k.nom,`${k.asar||k.film}, ${k.daraja}`,yop(()=>tomOch(k))])]);
+  if(s)G.push(["To'plamlar",Object.keys(TB).flatMap(t=>[...new Set([...TOMOSHA,...NAMUNA].filter(k=>k.tur===t).map(guruh))].map(n=>[t,n,[...TOMOSHA,...NAMUNA].filter(k=>k.tur===t&&guruh(k)===n)])).filter(k=>k[2].length>1&&bor(k[1])).slice(0,4).map(([t,n,W])=>[TB[t][0],n,`${W.length} ta video`,yop(()=>guruhOch(t,n))])]);
+  if(s)G.push(['Multfilm, kino va intervyu',TOMOSHA.filter(k=>bor(k.nom,k.asar||'',k.film,k.kanal)).slice(0,5).map(k=>[TB[k.tur][0],k.nom,`${k.asar||k.film}, ${k.daraja}`,yop(()=>tomOch(k))])]);
   G.push(['Shorts',SHORTS.map((k,i)=>[k,i]).filter(([k])=>bor(k.nom)).slice(0,s?5:3).map(([k,i])=>['shorts',k.nom,`${k.d}, ${vaqt(k.D)}`,yop(()=>shOch(i))])]);
   if(s){const W=SDARS.flatMap(k=>k.s).filter(k=>bor(k.w,k.t));W.sort((a,b)=>(past(b.w)===s||past(b.t)===s)-(past(a.w)===s||past(a.t)===s)||past(b.w).startsWith(s)-past(a.w).startsWith(s));
    G.push(["So'zlar",W.slice(0,5).map(k=>['kitob',k.w,k.t,yop(()=>soz(k.w,{en:k.g,uz:k.u}))])]);
