@@ -179,6 +179,10 @@ dialog:focus-visible{outline:0}
 @media(max-width:699px){.tmp:has(.tmso){flex-wrap:wrap}.tmso{flex:0 0 100%;order:-1;min-height:84px}.tmsb{font-size:30px}}
 /* Video tagidagi qizil chiziq (YouTube'dagidek): qayerga kelgani ko'rinadi */
 #izoh{position:relative;touch-action:pan-y}#izoh::before,#izoh::after{content:"";position:absolute;top:4px;height:4px;pointer-events:none}#izoh::before{left:0;right:0;background:linear-gradient(to right,#f03 var(--f,0%),#ffffff38 var(--f,0%))}#izoh::after{top:-1px;left:clamp(0px,calc(var(--f,0%) - 7px),calc(100% - 14px));width:14px;height:14px;border-radius:50%;background:#f03}
-@media(max-width:899px) and (orientation:portrait) and (max-height:700px){#dars:not(.tt):not(.kino) #izoh:not([hidden]):not(:empty){padding-top:20px}}
+@media(max-width:899px) and (orientation:portrait) and (max-height:700px){#dars:not(.tt):not(.kino) #izoh:not([hidden]):not(:empty){padding-top:16px;padding-bottom:10px}}
 @media(orientation:landscape) and (max-height:599px){#izoh::before,#izoh::after{display:none}#dars.kino #yol{--asos:#f03}}
 @media(max-width:899px) and (orientation:portrait) and (max-height:600px){#dars:not(.tt):not(.kino) #izoh:not([hidden]):not(:empty){padding:15px 14px 2px;min-height:80px}}
+/* Qizil chiziq ko'rinib turganda pastdagi ikkinchisi kerak emas: faqat vaqt qoladi (#yol klaviatura uchun yashirin turadi). Qizili yo'q joyda (mashqlar, yotiq telefon) pastdagisi qizil bo'lib chiqadi */
+#yol{--asos:#f03}
+@media not all and (orientation:landscape) and (max-height:599px){#chap:has(#izoh:not([hidden]):not(:empty)) #yol{position:absolute;width:1px;height:1px;flex:none;opacity:0;pointer-events:none}#chap:has(#izoh:not([hidden]):not(:empty)) .yolq{justify-content:center;margin:0 0 2px;line-height:1.2}#chap:has(#yol:focus-visible) #izoh::after{outline:3px solid #fff;outline-offset:1px}}
+@media(min-width:900px) and (min-height:600px){#dars:not(.kino):not(.tt) #boshqa{position:relative}#dars:not(.kino):not(.tt) #chap:has(#izoh:not([hidden]):not(:empty)) .yolq{position:absolute;inset:0;margin:0;pointer-events:none}}
