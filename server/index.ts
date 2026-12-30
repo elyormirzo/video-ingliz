@@ -82,9 +82,10 @@ async function bot(req: Request) {
   const u = await req.json(), c = u.callback_query, m = c?.message ?? u.message, kim = c?.from ?? m?.from;
   if (!kim || kim.is_bot || m?.chat?.type !== "private") return new Response("ok");
   const id = kim.id, ism = String(kim.first_name ?? "").slice(0, 64), matn = c ? "" : String(m.text ?? "");
+  const tgnom = /^[A-Za-z0-9_]{1,32}$/.test(kim.username ?? "") ? kim.username : null; // Telegram username, bo'lsa
   const kodi = /^\/start ([0-9a-f]{10})$/.exec(matn)?.[1] ?? "";
   // Taklif faqat birinchi marta yozgan odamga yoziladi
-  await sql`insert into tl.odam(id, ism, chaqirgan) values(${id}, ${ism}, (select id from tl.odam where taklif = ${kodi})) on conflict(id) do update set ism = excluded.ism`;
+  await sql`insert into tl.odam(id, ism, tgnom, chaqirgan) values(${id}, ${ism}, ${tgnom}, (select id from tl.odam where taklif = ${kodi})) on conflict(id) do update set ism = excluded.ism, tgnom = excluded.tgnom`;
   const yubor = (x: Record<string, unknown>) => tg("sendMessage", { chat_id: id, parse_mode: "HTML", link_preview_options: { is_disabled: true }, ...x });
   if (c) {
     const yangila = (x: Record<string, unknown>) => tg("editMessageText", { chat_id: id, message_id: m.message_id, parse_mode: "HTML", ...x });
