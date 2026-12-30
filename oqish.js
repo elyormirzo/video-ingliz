@@ -197,7 +197,7 @@ function rdOch(x){if(darvoza(()=>rdOch(x)))return;tomYop();clearInterval(rdT);P&
  hl.setAttribute('role','status');so.setAttribute('role','timer');const v=el('div','wrv1');v.append(so,vt);f.append(v,hl);
  const sn=el('b'),san=()=>{sn.textContent=`${Q.filter(q=>q.ol()).length} / ${soni} javob`};
  for(const g of x.g){const w=el('section','rdg'),a=Q.length+1,z=a+g.s.length-1,ol=el('ol');ol.start=a;ol.className='rdq';
-  w.append(el('h3',0,`Questions ${a}-${z}`),el('p','rdt',RDT[g.k][0]+(g.w?` Write ${g.w} from the text for each answer.`:'')),el('p','x',RDT[g.k][1]));
+  w.append(el('h3',0,`Questions ${a}-${z}`),el('p','rdt',RDT[g.k][0]+(g.w?` Write ${g.w} from the text for each answer.`:'')),el('p','x',RDT[g.k][1]),usEslat(g.k));
   if(g.k==='head'){const u=el('ul','rdh');g.o.forEach((t,i)=>{const l=el('li');l.append(el('b',0,RIM[i]),el('span',0,t));u.append(l)});w.append(u)}
   for(const q of g.s){const i=Q.length,l=el('li'),mc=g.k==='mc',[savol,jv,dal,izoh]=mc?[q[0],q[2],q[3],q[4]]:q,e={g,l,dal,izoh},yoz1=val=>{J[i]=val;ogoh=false;san()};
    if(g.k==='gap'){const p=el('p','rdp'),[b,c]=savol.split('___'),k=el('input');k.type='text';k.autocomplete='off';k.autocapitalize='off';k.spellcheck=false;k.setAttribute('autocorrect','off');k.setAttribute('aria-label',`${i+1}-savol: ${b.trim()} ... ${c.trim()}`);if(c.trim()==='.')k.className='oxir';k.value=J[i]||'';k.oninput=()=>yoz1(k.value);k.onkeydown=ev=>{if(ev.key==='Enter')ev.preventDefault()};p.append(b,k,c);l.append(p);e.ol=()=>k.value.trim();e.ok=()=>lisMos({j:jv},k.value);e.qotir=ok=>{k.readOnly=true;k.classList.add(ok?'togri':'xato')};e.togri=jv[0]}
@@ -214,7 +214,7 @@ function rdOch(x){if(darvoza(()=>rdOch(x)))return;tomYop();clearInterval(rdT);P&
  f.onsubmit=e=>{e.preventDefault();if(tamom)return;const b=Q.filter(q=>!q.ol()).length;if(b&&!ogoh){ogoh=true;n.replaceChildren(el('p',0,`${b} ta savol javobsiz qoldi. Shunday tekshirish uchun yana bosing.`));return}
   tamom=true;clearInterval(rdT);const ket=RDAQ*60-qolgan(),bor=qol<RDAQ*60||yurgan;let ball=0;
   for(const q of Q){const ok=q.ok(),s=el('div','rdj');ball+=ok;q.qotir(ok);s.append(el('p',ok?'ha':'yoq',ok?"To'g'ri":`To'g'ri javob: ${q.togri}`),el('p',0,q.izoh));const r=tugma("Matndan ko'rsatish",()=>dalil(q.dal));r.prepend(ik('m_matn',16));s.append(r);q.l.append(s)}
-  ilYoz('r:'+x.id,ball);delete rdJ[x.id];v.remove();hl.remove();pq.remove();const m=el('div','q');m.append(tugma('Qaytadan',()=>rdOch(x)));
+  ilYoz('r:'+x.id,ball);ipNatija(Q.map((q,i)=>[`rd:${x.id}:${i}`,q.g.k,q.ok()]));delete rdJ[x.id];v.remove();hl.remove();pq.remove();const m=el('div','q');m.append(tugma('Qaytadan',()=>rdOch(x)));
   n.replaceChildren(el('p','katta',`Natija: ${ball} / ${soni}`),el('p','x',(bor?`Sarflangan vaqt: ${vaqt(ket)}. `:'')+"Har savol ostida izoh bor, dalilini matndan ko'rishingiz mumkin."),m);sp.insertBefore(n,f);
   const ib=panel('Matndagi foydali iboralar',iboralar(x.f));ib.classList.add('spp','rdf');g2.after(ib);kor('savol',true);scrollTo(0,0);sp.scrollTop=0;n.focus({preventScroll:true})};
  sp.append(f);g2.append(mp,sp);M.replaceChildren(tep,kal,g2,keyingi(RD.filter(y=>y.t===x.t),x,rdOch));o.focus({preventScroll:true})}
