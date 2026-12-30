@@ -66,4 +66,4 @@ function yonChiz(){const kir=typeof hisob!=='undefined'&&hisob,ism=tt.prof?.n||k
  const es=Y.querySelector('nav')?.scrollTop||0;Y.replaceChildren(br,nv,p);nv.scrollTop=es;
  const s=new Date().getHours();$('salom').textContent=(s<5?'Xayrli tun':s<11?'Xayrli tong':s<18?'Xayrli kun':'Xayrli kech')+(ism==='Mehmon'?'!':', '+ism+'!')}
 {const eski=uy;uy=()=>{eski();if(yorliq==='video')boshChiz();if(typeof yuz==='function')yonChiz()}}
-{const eski=lugatOch;lugatOch=()=>{eski();yonChiz()};$('lugoch').onclick=lugatOch;$('lugorqa').onclick=$('orqa').onclick=()=>uy()}
+{const eski=lugatOch;lugatOch=()=>{eski();yonChiz()};$('lugoch').onclick=lugatOch;$('lugorqa').onclick=$('orqa').onclick=()=>kinoda()?kinoYop():uy()}
