@@ -190,7 +190,10 @@ $('yol').oninput=e=>{tugash=null;halqaQoy(false);P.seek(+e.target.value)};$('tez
 /* UZ tugmasi: ko'rinadi, xira (bosilsa ochiladi), yashirin */
 function uzQoy(){uzk=uzh>0;const b=$('uzk');b.textContent='UZ';b.setAttribute('aria-pressed',uzh===1);b.style.opacity=uzh?1:.5;b.style.filter=uzh===2?'blur(1.2px)':'';b.setAttribute('aria-label',"O'zbekcha tarjima: "+['yashirin',"ko'rinadi",'xira'][uzh]);b.title=b.getAttribute('aria-label');$('dars').classList.toggle('xiral',uzh===2)}
 $('uzk').onclick=()=>{uzh=(uzh+1)%3;uzQoy();oxirgi=-1;chiz()};uzQoy();
-function rangQoy(){const t=document.documentElement.dataset.k==='tun';document.querySelectorAll('.rang').forEach(b=>{b.replaceChildren(ik(t?'quyosh':'oy'));b.setAttribute('aria-label',t?"Yorug' ko'rinish":"Tungi ko'rinish")});document.querySelector('meta[name=theme-color]').content=t?'#000000':'#f5f5f7'}
+function rangQoy(){const t=document.documentElement.dataset.k==='tun';document.querySelectorAll('.rang').forEach(b=>{b.replaceChildren(ik(t?'quyosh':'oy'));b.setAttribute('aria-label',t?"Yorug' ko'rinish":"Tungi ko'rinish")});holatRang()}
+/* Telefon tepasidagi chiziq: darsda video bilan bir xil qora */
+function holatRang(){const q=!$('dars').hidden&&!$('dars').classList.contains('tt')&&matchMedia('(max-width:899px)').matches;document.querySelector('meta[name=theme-color]').content=q||document.documentElement.dataset.k==='tun'?'#000000':'#f5f5f7'}
+new MutationObserver(holatRang).observe($('dars'),{attributes:true,attributeFilter:['hidden','class']});
 document.querySelectorAll('.rang').forEach(b=>b.onclick=()=>{const k=document.documentElement.dataset.k==='tun'?'kun':'tun';document.documentElement.dataset.k=k;try{localStorage.vi_rang=k}catch{}rangQoy()});rangQoy();
 document.addEventListener('keydown',e=>{if(!P||P.sh||$('varaq').open||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();surish(e.key==='ArrowLeft'?-1:1)}else if(e.key===' '&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){e.preventDefault();rejim==='tt'?(P.on()?P.pause():gap2(TT[tt.o].q)):ijro()}});
