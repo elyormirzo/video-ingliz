@@ -281,8 +281,68 @@ pot|pɑːt|qozon|The pot is on the stove.|Qozon plita ustida.|🍲
 carrot|ˈkærət|sabzi|Rabbits love a fresh carrot.|Quyonlar yangi sabzini yaxshi ko'radi.|🥕
 peek|piːk|mo'ralamoq|Don't peek at your present.|Sovg'angizga mo'ralamang.|🫣
 weird|wɪrd|g'alati|This cheese has a weird taste.|Bu pishloqning ta'mi g'alati.|🤨
-ready|ˈredi|tayyor|Dinner is ready.|Kechki ovqat tayyor.|✅`,t:[["What does Masha say she is?", ["A doctor", "An astronaut", "A teacher"], 1], ["What does she cook?", ["Jam", "Soup", "Bread"], 0], ["Which vegetable does she add?", ["Potatoes", "Onions", "Carrots"], 2]]}
-].map(d=>({film:'Trash Truck',kanal:'Netflix Jr.',e:'🚛',...d,cc:d.cc||'en-US',tur:'multfilm',s:d.s.split('\n').map(x=>{const[w,i,t,g,u,e]=x.split('|');IPA[w]??=i;LUGAT[w]??=t;return{w,t,g,u,e}})}));
+ready|ˈredi|tayyor|Dinner is ready.|Kechki ovqat tayyor.|✅`,t:[["What does Masha say she is?", ["A doctor", "An astronaut", "A teacher"], 1], ["What does she cook?", ["Jam", "Soup", "Bread"], 0], ["Which vegetable does she add?", ["Potatoes", "Onions", "Carrots"], 2]]},
+{id:'hp1',yt:'5W-a0tl9Fu0',nom:"Sehrgarlar ko'chasi",daraja:'B1',uz:223,cc:'en-GB',tur:'kino',film:'Garri Potter',asar:"Falsafa toshi (1-film)",kanal:'Harry Potter',e:'🦉',s:`owl|aʊl|boyqush|An owl can see well at night.|Boyqush kechasi yaxshi ko'radi.|🦉
+student|ˈstuːdənt|o'quvchi, talaba|Every student has a book.|Har bir o'quvchining kitobi bor.|🧑‍🎓
+professor|prəˈfesər|professor|The professor teaches history.|Professor tarixdan dars beradi.|👨‍🏫
+famous|ˈfeɪməs|mashhur|He is a famous singer.|U mashhur qo'shiqchi.|🌟
+bank|bæŋk|bank|The bank opens at nine.|Bank soat to'qqizda ochiladi.|🏦
+money|ˈmʌni|pul|I don't have much money.|Mening ko'p pulim yo'q.|💰
+pay|peɪ|to'lamoq|Can I pay by card?|Karta bilan to'lasam bo'ladimi?|💳
+broom|bruːm|supurgi|The broom is behind the door.|Supurgi eshik orqasida.|🧹
+ink|ɪŋk|siyoh|There is blue ink on my shirt.|Ko'ylagimda ko'k siyoh bor.|🖋️
+bring|brɪŋ|olib kelmoq|Please bring your notebook.|Iltimos, daftaringizni olib keling.|🎒`,t:[["Which animal may students bring to school?", ["A dog", "An owl", "A horse"], 1], ["Why do people know Harry?", ["He is famous", "He is rich", "He is a teacher"], 0], ["Where is Harry's money?", ["At school", "In Hagrid's house", "In the wizard bank"], 2]]},
+{id:'hp2',yt:'XKpsvkzyIgo',nom:"Tayoqcha egasini tanlaydi",daraja:'A2',uz:226,cc:'en-GB',tur:'kino',film:'Garri Potter',asar:"Falsafa toshi (1-film)",kanal:'Harry Potter',e:'🪄',s:`wand|wɑːnd|sehrli tayoqcha|The magician has a black wand.|Sehrgarning qora tayoqchasi bor.|🪄
+wizard|ˈwɪzərd|sehrgar|The old wizard has a long beard.|Keksa sehrgarning soqoli uzun.|🧙
+remember|rɪˈmembər|eslamoq|I remember my first teacher.|Birinchi ustozimni eslayman.|💭
+yesterday|ˈjestərdeɪ|kecha|Yesterday was a cold day.|Kecha sovuq kun edi.|📅
+name|neɪm|ism|What is your name?|Ismingiz nima?|🏷️
+scar|skɑːr|chandiq|He has a small scar on his hand.|Uning qo'lida kichik chandiq bor.|⚡
+sell|sel|sotmoq|They sell fresh bread here.|Bu yerda yangi non sotishadi.|🏪
+expect|ɪkˈspekt|kutmoq|We expect rain tomorrow.|Ertaga yomg'ir kutyapmiz.|⏳
+terrible|ˈterəbəl|dahshatli, juda yomon|The weather was terrible.|Havo juda yomon edi.|😱
+mother|ˈmʌðər|ona|My mother is a doctor.|Onam shifokor.|👩`,t:[["What is Harry buying?", ["A book", "A wand", "A hat"], 1], ["What does the seller remember?", ["Every wand he has sold", "Every student", "Harry's birthday"], 0], ["What does Hagrid say at the end?", ["Good night", "Goodbye", "Happy birthday"], 2]]},
+{id:'hp3',yt:'lqSSqVLjvUg',nom:"Poyezddagi tanishuv",daraja:'B1',uz:223,cc:'en-GB',tur:'kino',film:'Garri Potter',asar:"Falsafa toshi (1-film)",kanal:'Harry Potter',e:'🚂',s:`train|treɪn|poyezd|The train leaves at eight.|Poyezd soat sakkizda jo'naydi.|🚂
+chocolate|ˈtʃɔːklət|shokolad|This chocolate is very sweet.|Bu shokolad juda shirin.|🍫
+peppermint|ˈpepərmɪnt|yalpiz|I drink peppermint tea at night.|Kechqurun yalpizli choy ichaman.|🌿
+spinach|ˈspɪnɪtʃ|ismaloq|My mother makes spinach pies.|Onam ismaloqli somsa pishiradi.|🥬
+nose|noʊz|burun|Your nose is red from the cold.|Burningiz sovuqdan qizargan.|👃
+rat|ræt|kalamush|A rat ran across the street.|Kalamush ko'chani kesib o'tdi.|🐀
+toad|toʊd|qurbaqa (quruqlikda yashaydigan)|A toad sat under the stone.|Tosh tagida qurbaqa o'tirardi.|🐸
+real|ˈriːəl|haqiqiy|Is this a real flower?|Bu haqiqiy gulmi?|💯
+arrive|əˈraɪv|yetib kelmoq|We arrive in Bukhara at noon.|Buxoroga tushda yetib kelamiz.|📍
+dirt|dɜːrt|kir, tuproq|There is dirt on your shoes.|Tuflingizda kir bor.|🟤`,t:[["Why does Ron sit with Harry?", ["Everywhere else is full", "He is lost", "He is hungry"], 0], ["What jumps away from Harry?", ["A rat", "A chocolate frog", "A toad"], 1], ["What does Hermione repair?", ["Ron's wand", "The window", "Harry's glasses"], 2]]},
+{id:'hp4',yt:'z4K2F_OALPQ',nom:"Saralovchi shlyapa",daraja:'B1',uz:211,cc:'en',tur:'kino',film:'Garri Potter',asar:"Falsafa toshi (1-film)",kanal:'Harry Potter',e:'🎩',s:`hat|hæt|shlyapa|Take off your hat in class.|Darsda shlyapangizni yeching.|🎩
+head|hed|bosh|My head hurts today.|Bugun boshim og'riyapti.|🗣️
+sort|sɔːrt|saralamoq|Please sort these papers.|Iltimos, bu qog'ozlarni saralang.|🗂️
+relax|rɪˈlæks|bo'shashmoq, dam olmoq|I relax after work.|Ishdan keyin dam olaman.|😌
+difficult|ˈdɪfɪkəlt|qiyin|This question is difficult.|Bu savol qiyin.|🧩
+courage|ˈkɜːrɪdʒ|jasorat|It takes courage to say sorry.|Uzr so'rashga jasorat kerak.|🦁
+talent|ˈtælənt|iste'dod|She has a talent for music.|Uning musiqaga iste'dodi bor.|🎼
+prove|pruːv|isbotlamoq|Can you prove it?|Buni isbotlay olasizmi?|📐
+doubt|daʊt|shubha|I have no doubt about it.|Bunga shubham yo'q.|❔
+place|pleɪs|joy; qo'ymoq|This is a quiet place.|Bu tinch joy.|📌`,t:[["What does the hat do?", ["It puts students into houses", "It teaches magic", "It sings"], 0], ["Which house does Harry NOT want?", ["Gryffindor", "Slytherin", "Hufflepuff"], 1], ["Which house does Harry join?", ["Slytherin", "Hufflepuff", "Gryffindor"], 2]]},
+{id:'hp5',yt:'OHN3MOGq3M0',nom:"Xogvartsdagi birinchi oqshom",daraja:'B1',uz:248,cc:'en-GB',tur:'kino',film:'Garri Potter',asar:"Falsafa toshi (1-film)",kanal:'Harry Potter',e:'🏰',s:`feast|fiːst|ziyofat|The village had a big feast.|Qishloqda katta ziyofat bo'ldi.|🍗
+attention|əˈtenʃən|diqqat|Pay attention to the road.|Yo'lga diqqat qiling.|📢
+witch|wɪtʃ|jodugar ayol|The witch lives in a dark forest.|Jodugar qorong'i o'rmonda yashaydi.|🧙‍♀️
+ghost|ɡoʊst|arvoh|She is not afraid of any ghost.|U hech qanday arvohdan qo'rqmaydi.|👻
+password|ˈpæswɜːrd|parol|Don't tell anyone your password.|Parolingizni hech kimga aytmang.|🔐
+staircase|ˈsterkeɪs|zinapoya|The staircase is very old.|Zinapoya juda eski.|🪜
+picture|ˈpɪktʃər|rasm|There is a picture on the wall.|Devorda rasm bor.|🖼️
+upstairs|ˌʌpˈsterz|yuqori qavatda|My room is upstairs.|Xonam yuqori qavatda.|⬆️
+belongings|bɪˈlɔːŋɪŋz|shaxsiy buyumlar|Take all your belongings with you.|Hamma buyumlaringizni o'zingiz bilan oling.|🧳
+summer|ˈsʌmər|yoz|Summer is hot in Tashkent.|Toshkentda yoz issiq.|☀️`,t:[["What does Professor Snape teach?", ["Potions", "Flying", "History"], 0], ["What do the staircases like to do?", ["Sing", "Change", "Sleep"], 1], ["What do you need to enter the common room?", ["A key", "A ticket", "A password"], 2]]},
+{id:'hp6',yt:'JRKyEfBcXFQ',nom:"Uizlilar uyida mehmon",daraja:'B1',uz:293,cc:'en-GB',tur:'kino',film:'Garri Potter',asar:"Maxfiy xona (2-film)",kanal:'Harry Potter',e:'🏡',s:`wrong|rɔːŋ|noto'g'ri|This answer is wrong.|Bu javob noto'g'ri.|❌
+blame|bleɪm|ayblamoq|Don't blame your brother.|Ukangizni ayblamang.|👉
+window|ˈwɪndoʊ|deraza|Open the window, please.|Iltimos, derazani oching.|🪟
+jumper|ˈdʒʌmpər|sviter|Wear a warm jumper today.|Bugun issiq sviter kiying.|🧥
+annoying|əˈnɔɪɪŋ|jahlni chiqaradigan|That noise is very annoying.|Bu shovqin juda jahlni chiqaradi.|😤
+duck|dʌk|o'rdak|A duck is swimming in the lake.|O'rdak ko'lda suzyapti.|🦆
+expensive|ɪkˈspensɪv|qimmat|This phone is too expensive.|Bu telefon juda qimmat.|💸
+powder|ˈpaʊdər|kukun|Mix the powder with water.|Kukunni suv bilan aralashtiring.|🧂
+afraid|əˈfreɪd|qo'rqqan|My sister is afraid of dogs.|Singlim itlardan qo'rqadi.|😨
+clearly|ˈklɪrli|aniq, tushunarli|Please speak clearly.|Iltimos, aniq gapiring.|🗣️`,t:[["Why is Ron's mother angry?", ["The beds were empty and the car was gone", "Breakfast is cold", "The cat ran away"], 0], ["What does Ron's father ask Harry about?", ["A flying car", "A rubber duck", "A magic wand"], 1], ["What must Harry do with the Floo Powder?", ["Eat it", "Wash his hands", "Speak very clearly"], 2]]}
+].map(d=>({film:'Trash Truck',kanal:'Netflix Jr.',e:'🚛',tur:'multfilm',...d,cc:d.cc||'en-US',s:d.s.split('\n').map(x=>{const[w,i,t,g,u,e]=x.split('|');IPA[w]??=i;LUGAT[w]??=t;return{w,t,g,u,e}})}));
 /* Ko'rish sahifasi */
 let tomP=null;
 function tomYop(){const M=$('tomosha');if(!M.hidden){tomP=null;M.hidden=true;M.replaceChildren()}}
