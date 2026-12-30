@@ -342,7 +342,7 @@ expensive|ɪkˈspensɪv|qimmat|This phone is too expensive.|Bu telefon juda qimm
 powder|ˈpaʊdər|kukun|Mix the powder with water.|Kukunni suv bilan aralashtiring.|🧂
 afraid|əˈfreɪd|qo'rqqan|My sister is afraid of dogs.|Singlim itlardan qo'rqadi.|😨
 clearly|ˈklɪrli|aniq, tushunarli|Please speak clearly.|Iltimos, aniq gapiring.|🗣️`,t:[["Why is Ron's mother angry?", ["The beds were empty and the car was gone", "Breakfast is cold", "The cat ran away"], 0], ["What does Ron's father ask Harry about?", ["A flying car", "A rubber duck", "A magic wand"], 1], ["What must Harry do with the Floo Powder?", ["Eat it", "Wash his hands", "Speak very clearly"], 2]]},
-{id:'taylor1',yt:'5B8-TJ8vsKY',nom:"Qo'shiqlarim qanday tug'iladi",daraja:'B2',uz:1825,cc:'en',tur:'intervyu',film:'Teylor Svift',kanal:'The New York Times',e:'🎤',s:`mystery|ˈmɪstəri|sir, jumboq|The end of the story is a mystery.|Hikoyaning oxiri sirli.|🕵️
+{id:'taylor1',yt:'5B8-TJ8vsKY',nom:"Qo'shiqlarim qanday tug'iladi",daraja:'B2',uz:1825,cc:'en-US',tur:'intervyu',film:'Teylor Svift',kanal:'The New York Times',e:'🎤',s:`mystery|ˈmɪstəri|sir, jumboq|The end of the story is a mystery.|Hikoyaning oxiri sirli.|🕵️
 intense|ɪnˈtens|kuchli, shiddatli|The heat was intense in July.|Iyulda issiq juda kuchli edi.|🔥
 perspective|pərˈspektɪv|qarash, nuqtayi nazar|Travel gives you a new perspective.|Sayohat sizga yangi qarash beradi.|👀
 tradition|trəˈdɪʃən|an'ana|Navruz is an old tradition.|Navro'z qadimiy an'ana.|🎎
