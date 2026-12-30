@@ -154,7 +154,7 @@ dialog:focus-visible{outline:0}
 /* Ochiq sahifa: video kattaroq, YouTube belgilari ixcham */
 #tomosha{max-width:1440px}#tomosha .tmv{position:relative;overflow:hidden}#tomosha .tmv iframe{width:150%;height:150%;transform:scale(.66667);transform-origin:0 0}}
 
-.tmk{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:18px;background:var(--asosfon)}.tmk>div{flex:1;min-width:0}.tmk b,.tmk span{display:block;line-height:1.35}.tmk span{font-size:14.5px;margin-top:2px}.tmk .t{flex:none}
+.tmk{margin:0;font-size:14.5px;color:var(--xira)}.tmh{border:0;background:none;padding:10px 4px;margin:-10px 0;font:inherit;font-weight:600;color:var(--asos);cursor:pointer}.tme h2{margin:0}.tme>.x{margin:4px 0 14px;font-size:14.5px}
 @media(max-width:959px){.tmk{order:1}}
 
 /* Ochiq sahifada ham video va tugmalar bitta qora ekranda */
@@ -162,3 +162,5 @@ dialog:focus-visible{outline:0}
 @media(max-width:959px){.tmq{order:1}}@media(max-width:560px){.tmp{flex-direction:column;align-items:stretch}.tmkat{justify-content:center}}
 .tmq:fullscreen{border-radius:0;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center}.tmq:fullscreen .tmv{width:min(100vw,calc((100dvh - 76px)*16/9));align-self:center}.tmq:fullscreen .tmp{width:100%;flex-direction:row;align-items:center}
 .tmq .tmv,.tmq .tmb{order:0}.tmq .tmp{order:1}@media(max-width:560px){.tmkat{order:1}.tmq:fullscreen .tmp{flex-wrap:wrap}}
+@media(max-width:959px){.tmc .tme.panel{order:2}}
+@media(min-width:700px){.tme .ktl{grid-template-columns:repeat(3,minmax(0,1fr))}}
