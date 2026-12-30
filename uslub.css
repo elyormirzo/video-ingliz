@@ -186,3 +186,11 @@ dialog:focus-visible{outline:0}
 #yol{--asos:#f03}
 @media not all and (orientation:landscape) and (max-height:599px){#chap:has(#izoh:not([hidden]):not(:empty)) #yol{position:absolute;width:1px;height:1px;flex:none;opacity:0;pointer-events:none}#chap:has(#izoh:not([hidden]):not(:empty)) .yolq{justify-content:center;margin:0 0 2px;line-height:1.2}#chap:has(#yol:focus-visible) #izoh::after{outline:3px solid #fff;outline-offset:1px}}
 @media(min-width:900px) and (min-height:600px){#dars:not(.kino):not(.tt) #boshqa{position:relative}#dars:not(.kino):not(.tt) #chap:has(#izoh:not([hidden]):not(:empty)) .yolq{position:absolute;inset:0;margin:0;pointer-events:none}}
+/* Ochiq videoda ham o'zimizning boshqaruv */
+.tmy{order:0;display:block;width:100%;height:20px;margin:0;padding:0;border:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:pan-y}.tmy::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,#f03 var(--f,0%),#ffffff38 var(--f,0%))}.tmy::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#f03}.tmy::-moz-range-track{height:4px;background:linear-gradient(to right,#f03 var(--f,0%),#ffffff38 var(--f,0%))}.tmy::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#f03}.tmy:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.tmp{padding-top:6px}.tmch{display:flex;align-items:center;gap:12px;flex:1;min-width:0}.tmch>div{min-width:0;display:grid}.tmij{flex:none;background:#f5f5f7;color:#1d1d1f}.tmvq{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}.tmq .tmch .tmm{padding:4px 0;font-size:13px;line-height:1.2}
+.tmq:fullscreen{grid-template-rows:minmax(0,1fr) auto auto}.tmq:fullscreen .tmv{width:min(100vw,calc((100dvh - 116px)*16/9))}
+@media(min-height:561px){.tmq .tmv{width:min(100%,max(420px,calc((100dvh - 204px)*16/12.3)))}.tmq:fullscreen .tmv{width:min(100vw,calc((100dvh - 116px)*16/12.3))}}
+@media(min-height:561px) and (max-width:699px){.tmq .tmv,.tmq:fullscreen .tmv{width:100%}}
+@media(max-width:560px){.tmcc b{display:none}.tmtu{gap:8px}}
+@media(max-width:380px){.tmkat b{display:none}}
