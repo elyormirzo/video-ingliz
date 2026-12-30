@@ -3,7 +3,7 @@ IK.uyi='M4 11l8-7 8 7v9h-5v-6H9v6H4z';IK.qulq='M4 17v-4a8 8 0 0 1 16 0v4M4 14h3v
 const DARS=()=>[...ozim,...NAMUNA],aytildi=d=>d.q.filter((_,k)=>tt.b[d.id+':'+k]).length,oxDars=()=>DARS().find(d=>d.id===tt.d);
 /* Mashq uchun dars: oxirgi ochilgani, bo'lmasa birinchi tugamagani */
 const hozDars=()=>oxDars()||NAMUNA.find(d=>d.yt&&aytildi(d)<d.q.length)||NAMUNA[0];
-const mashqOch=(d,r)=>{och(d);if(r)almash(r)};
+const mashqOch=(d,r)=>{if(darvoza(()=>mashqOch(d,r)))return;och(d);if(r)almash(r)};
 let bT='video',bM='',bK=[];
 /* Daraja: avval profildagisi, keyin o'zi tanlagani. Profilda daraja o'zgarsa, yana o'shanga qaytadi */
 let bTan=null;try{bTan=JSON.parse(localStorage.vi_daraja||'null')}catch{}

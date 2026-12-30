@@ -154,8 +154,7 @@ dialog:focus-visible{outline:0}
 /* Ochiq sahifa: video kattaroq, YouTube belgilari ixcham */
 #tomosha{max-width:1440px}#tomosha .tmv{position:relative;overflow:hidden}#tomosha .tmv iframe{width:150%;height:150%;transform:scale(.66667);transform-origin:0 0}}
 
-.tmk{margin:0;font-size:14.5px;color:var(--xira)}.tmh{border:0;background:none;padding:10px 4px;margin:-10px 0;font:inherit;font-weight:600;color:var(--asos);cursor:pointer}.tme h2{margin:0}.tme>.x{margin:4px 0 14px;font-size:14.5px}
-@media(max-width:959px){.tmk{order:1}}
+.tme h2{margin:0}.tme>.x{margin:4px 0 14px;font-size:14.5px}
 
 /* Ochiq sahifada ham video va tugmalar bitta qora ekranda */
 .tmq{--matn:#f5f5f7;--xira:#b4b4bb;--kul:#2c2c2e;--chiziq:#3a3a3c;--asos:#2997ff;background:#000;color:#f5f5f7;border-radius:24px;overflow:hidden;min-width:0}.tmq .tmv{border-radius:0}.tmp{display:flex;align-items:center;gap:10px;padding:12px 16px 14px}.tmp .tmb{flex:1;min-width:0}.tmkat{display:inline-flex;align-items:center;gap:6px;flex:none}

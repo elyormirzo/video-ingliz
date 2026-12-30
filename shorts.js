@@ -10,7 +10,7 @@ function shortsRoyxat(){const g=el('div','shr'),n=SHORTS.filter(shKor).length,b=
 let shI=0,shQ=0,shT={uz:true,yash:false,takror:false,tez:1},shV=null;
 function shPleyer(){const v=shV;return{sh:true,ol:()=>v.currentTime,on:()=>!v.paused&&!v.ended,uzun:()=>v.duration||0,play(){v.play().catch(()=>{})},pause(){v.pause()},seek(x){v.currentTime=x},tez(r){v.playbackRate=r},yashir(){},tik(){},yop(){v.pause();v.removeAttribute('src');v.load();cancelAnimationFrame(shR);$('shorts').hidden=true;document.body.style.overflow=''}}}
 let shR=0,shYoz=()=>{},shKet=()=>{};
-function shOch(i){if(!shV){shV=el('video');shV.playsInline=true;shV.setAttribute('playsinline','');shV.preload='auto'}
+function shOch(i){if(darvoza(()=>shOch(i)))return;if(!shV){shV=el('video');shV.playsInline=true;shV.setAttribute('playsinline','');shV.preload='auto'}
  shI=i;$('uy').hidden=true;$('shorts').hidden=false;document.body.style.overflow='hidden';D=null;P=shPleyer();shChiz(true)}
 function shOt(n){const i=shI+n;if(i<0)return;if(i>=SHORTS.length)return uy();shI=i;jimRec();shChiz(true)}
 function shChiz(boshla){navbat++;const s=SHORTS[shI],M=$('shorts'),v=shV;shQ=0;let tugadi=false,oxW=null;

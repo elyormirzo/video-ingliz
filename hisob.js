@@ -9,7 +9,7 @@ async function sora(amal,b={}){const r=await fetch(SERVER,{method:'POST',body:JS
 function qosh2(m){if(!m)return;for(const s of m.lug){const b=lug.find(x=>x.w===s.w);if(!b)lug.push(s);else if(s.k>b.k)Object.assign(b,s)}
  const s=m.tt;tt.b={...s.b,...tt.b};tt.sz={...s.sz,...tt.sz};if(s.sh)tt.sh={...s.sh,...tt.sh};if(s.vq){const v={...tt.vq};for(const k in s.vq){v[k]={...v[k]};for(const q in s.vq[k])v[k][q]=Math.max(v[k][q]||0,s.vq[k][q])}tt.vq=v}if((s.prof?.v||0)>(tt.prof?.v||0))tt.prof=s.prof;if(s.dr){const r={...tt.dr};for(const y in s.dr)if(!r[y]||s.dr[y].v>r[y].v)r[y]=s.dr[y];tt.dr=r}tt.kun=[...new Set([...(s.kun||[]),...tt.kun])].sort().slice(-400);
  if(s.s>tt.s){tt.s=s.s;tt.k=s.k;tt.o=s.o}else if(s.s===tt.s){tt.k=[...new Set([...s.k,...tt.k])];tt.o=Math.max(tt.o,s.o)}}
-const yoz2=()=>{try{localStorage.vi_lugat=JSON.stringify(lug);localStorage.vi_takror=JSON.stringify(tt)}catch{}if(!$('uy').hidden)uy();else pill();drSol();/* ochiq sahifada turib kirgan bo'lsa: to'liq darsga o'tadi */if(hisob&&!$('tomosha').hidden){document.querySelector('.tmk')?.remove();const d=TOMOSHA.find(d=>d.id===D?.id);if(d)tomToliq(d)}};
+const yoz2=()=>{try{localStorage.vi_lugat=JSON.stringify(lug);localStorage.vi_takror=JSON.stringify(tt)}catch{}if(!$('uy').hidden)uy();else pill();drSol();/* ochiq sahifada turib kirgan bo'lsa: to'liq darsga o'tadi */if(hisob&&!$('tomosha').hidden){const d=TOMOSHA.find(d=>d.id===D?.id);if(d)tomToliq(d)}};
 /* saqla() va ttSaqla() har o'zgarishda chaqiradi */
 function ozgardi(){if(!hisob)return;oz++;hisob.iflos=1;hsSaqla();clearTimeout(hsKut);hsKut=setTimeout(()=>sinx().catch(()=>{}),2500)}
 function sinx(){return hsIsh||(hsIsh=sinx2().finally(()=>{hsIsh=null}))}
@@ -62,9 +62,9 @@ async function adminT(p){if(!hisob)return;if(hisob.adm===undefined){const t=hiso
 $('kir').addEventListener('click',e=>{if(e.target===$('kir')&&$('kir').className==='menyu')$('kir').close()});
 /* Menyu bosilgan tugmaning yonidan ochiladi */
 function langar(d,e){const y=e?.currentTarget?.classList?.contains('yod'),r=(y?e.currentTarget:$('hisob')).getBoundingClientRect(),w=document.documentElement.clientWidth;d.style.setProperty('--mj',y?`auto auto ${Math.round(innerHeight-r.top+8)}px ${Math.round(r.left+10)}px`:`${Math.round(r.bottom+10)}px ${Math.max(12,Math.round(w-r.right))}px auto auto`);d.style.setProperty('--mb',Math.round(y?innerHeight-r.top+20:r.bottom+22)+'px');d.style.setProperty('--mo',y?'0% 100%':'92% 0%')}
-function hsOch(e){const d=$('kir'),yop=tugma('Yopish',()=>d.close());d.className='';d.replaceChildren();if(hisob){menyu(d);langar(d,e)}if(!d.open)d.showModal();if(hisob)return;
+function hsOch(e,keyin){kutish=keyin||null;const d=$('kir'),yop=tugma('Yopish',()=>d.close());d.className='';d.replaceChildren();if(hisob){menyu(d);langar(d,e)}if(!d.open)d.showModal();if(hisob)return;
  const lg=el('img');lg.src='belgi.svg?3';lg.alt='';lg.width=lg.height=56;const x=el('p','yoq');x.setAttribute('role','alert');
- const h=el('h2',0,'Kodni kiriting'),p=el('p','x'),a=el('a',0,'@'+BOT);a.href='https://t.me/'+BOT+'?start=kod';a.target='_blank';a.rel='noopener';p.append(a,' botiga ',el('b',0,'/start'),' yozing, 6 xonali kodni oling va shu yerga kiriting.');
+ const h=el('h2',0,keyin?'Boshlash uchun kiring':'Kodni kiriting'),p=el('p','x'),a=el('a',0,'@'+BOT);a.href='https://t.me/'+BOT+'?start=kod';a.target='_blank';a.rel='noopener';p.append(a,' botiga ',el('b',0,'/start'),' yozing, 6 xonali kodni oling va shu yerga kiriting.');
  const f=el('form','kod'),i=el('input'),k=[...Array(6)].map(()=>el('span'));Object.assign(i,{inputMode:'numeric',autocomplete:'one-time-code',maxLength:6,pattern:'[0-9]*'});i.setAttribute('aria-label','6 xonali kod');
  const chiz2=()=>k.forEach((s,n)=>{s.textContent=i.value[n]||'';s.className=n===Math.min(i.value.length,5)?'hoz':''});chiz2();f.append(...k,i);
  const yubor=async()=>{if(i.value.length<6||i.disabled)return;i.disabled=true;x.className='x';x.textContent='Tekshirilyapti...';
@@ -74,8 +74,10 @@ function hsOch(e){const d=$('kir'),yop=tugma('Yopish',()=>d.close());d.className
  /* maxLength nusxalangan "123 456" ni kesib qo'ymasin */
  i.onpaste=e=>{e.preventDefault();i.value=(e.clipboardData.getData('text').match(/\d/g)||[]).join('').slice(0,6);i.oninput()};
  const bot=el('a','t a botga','Botni ochish');bot.href=a.href;bot.target='_blank';bot.rel='noopener';
- d.append(lg,h,p,f,x,el('p','x ajrat',"Kodingiz yo'qmi?"),bot,el('p','x kichik',"Kirish ixtiyoriy: darslar kirmasdan ham ochiq. Kirsangiz, lug'at va natijalaringiz boshqa qurilmada ham ko'rinadi."),yop);i.focus()}
-$('hisob').onclick=hsOch;hsTugma();uy();sinx().catch(()=>{});
+ d.append(lg,h,p,f,x,el('p','x ajrat',"Kodingiz yo'qmi?"),bot,el('p','x kichik',"Bepul, telefon raqami so'ralmaydi. Lug'at va natijalaringiz hamma qurilmangizda bir xil turadi."),yop);i.focus()}
+/* Kirish (va yangi odamda profil) oynasi yopilgach bosilgan dars ochiladi, kirmay yopsa unutiladi */
+$('kir').addEventListener('close',()=>{if($('kir').open)return;/* oldingi yopilishning kechikkan xabari */const f=kutish;kutish=null;if(f&&hisob)f()});
+$('hisob').onclick=e=>hsOch(e);hsTugma();uy();sinx().catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!hisob)return;if(document.hidden){if(hisob.iflos)sinx().catch(()=>{})}else if(Date.now()-hsVaqt>3e4)sinx().catch(()=>{})});
 /* --- O'zi qo'shgan YouTube darslari qurilmalar orasida. Hisobda faqat ro'yxat turadi (tt.dr: video raqami, nomi, bo'limi), matnni har bir qurilma o'zi oladi. Fayldan va qo'lda qo'yilgan matndan yasalganlari qurilmada qoladi --- */
 function drBelgi(d,och){if(!d.av||!d.yt)return;tt.dr={...tt.dr,[d.yt]:och?{v:Date.now(),x:1}:{v:Date.now(),i:d.id,n:d.nom,k:d.kanal,d:d.daraja,...(d.bolim?{b:d.bolim}:{})}};ttSaqla()}
