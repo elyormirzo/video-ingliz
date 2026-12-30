@@ -344,6 +344,43 @@ afraid|əˈfreɪd|qo'rqqan|My sister is afraid of dogs.|Singlim itlardan qo'rqad
 clearly|ˈklɪrli|aniq, tushunarli|Please speak clearly.|Iltimos, aniq gapiring.|🗣️`,t:[["Why is Ron's mother angry?", ["The beds were empty and the car was gone", "Breakfast is cold", "The cat ran away"], 0], ["What does Ron's father ask Harry about?", ["A flying car", "A rubber duck", "A magic wand"], 1], ["What must Harry do with the Floo Powder?", ["Eat it", "Wash his hands", "Speak very clearly"], 2]]}
 ].map(d=>({film:'Trash Truck',kanal:'Netflix Jr.',e:'🚛',tur:'multfilm',...d,cc:d.cc||'en-US',s:d.s.split('\n').map(x=>{const[w,i,t,g,u,e]=x.split('|');IPA[w]??=i;LUGAT[w]??=t;return{w,t,g,u,e}})}));
 /* Ko'rish sahifasi */
+/* Ochiq videolarda 10 ta so'z aytiladigan soniyalar (so'zlar TOMOSHA'dagi tartibda, '-' = aytilmaydi). Gaplarning o'zi yo'q */
+const AYT=Object.fromEntries(`1BmcE6OFRyE:196.7 220.3 242.6,62.0 96.2 169.9 318.0,84.3,98.4,135.2 139.7,190.5 213.0,215.6,230.7,234.4,321.1
+5W-a0tl9Fu0:13.2,4.2,77.1 80.4,106.3 107.7,206.6,203.0 204.4,200.7,186.4,156.0,11.0
+5zYYbPngxgc:-,174.0 181.6,189.7,-,-,-,180.9,176.1,183.1,-
+8_0ZcvcxSM8:44.3 53.1 94.7 113.2 134.6 185.5,69.6,54.0,99.6 136.2,99.1 137.1,122.5,119.9 128.9,182.4,183.8,-
+bdKuavwb6G0:14.1 17.2 44.8 50.4 67.3 103.3 128.6 143.5 153.2 162.1 166.5 172.0 180.0 190.6 199.9 211.4 222.0 249.1 256.5 258.2 262.2 268.0,1.5,3.0 188.7,74.8,77.7,109.6,175.9 263.7,174.4 202.1 257.7,233.3 238.9 243.5 246.7 273.0,227.5
+cG6ne6Xn6vM:126.3 152.4 155.9 176.0 386.3,55.8 85.6 374.2 378.5,75.6 102.3,-,311.3,253.7 264.8 300.9 400.5,254.8,384.5,353.5,410.4
+cRDaHnHLJbU:125.8,3.2,34.8,41.9,20.6,70.9,73.0,114.5,118.5 120.2,136.5 157.5 171.4 174.2 181.4
+cvaJrqzw8aU:1.9 7.6,12.4 71.5 121.3,143.4 159.1 267.8 268.9,235.8 243.5,274.3 278.0 283.1 286.0 288.0 290.9 295.3,352.5 358.8 364.6,424.9 430.9 438.2 442.4 450.4 500.0,552.6,377.4,618.8
+CVWNu3Drxpw:77.1 78.5 84.6 88.5,74.3 76.8 78.2 84.3,9.3,11.8,86.0,88.1,92.2,93.1,68.4,13.2
+DTkkpbtWQIo:22.7 30.2 50.8 60.1 86.6 110.4,33.5 60.9 61.7 81.0 92.3 106.4 128.3 173.9 188.2 191.5 198.4 201.2 212.3 225.7,9.7,7.3,32.0,39.7 41.6 66.1 67.6 72.0 78.3 87.5 136.6,46.1 146.2,54.5,168.5 187.4 195.3 205.1 216.0,198.7
+eEJoft6Xpfw:59.4 70.0 81.3 115.6 133.7 166.3 174.4 181.3 185.3 189.4 200.3,3.5,25.6,56.9 79.7,68.1,41.2 73.4,119.1,163.7,59.0 80.9 81.9 115.2 165.9,199.6
+Fdi7Z1mOOU4:1.9 12.1 24.1 32.9 73.1 75.6 83.2 103.3 143.0 146.2,1.4 3.6 32.3 43.5 75.1 159.1 177.7 178.6,35.5 47.8 51.5 129.3,40.5 42.5,99.9,99.1,98.1,138.3 147.3,154.5,163.7
+GF0dRtLa-1Q:10.5 62.8 72.8 107.7 209.3,4.8 9.5,15.6,3.6,105.8,51.8,38.4 61.8,75.3,81.1,36.7
+GYFiJoCc9rc:14.6 54.6 56.7 71.8 86.5 91.7 95.8 113.5 122.4 138.0 140.9 153.2 158.0 164.2 175.9 180.1 195.3 206.3 209.9 217.9 228.3 240.5 246.8 265.7 275.5 281.2 283.5 286.0 292.1,32.0,53.4 165.6,68.8,115.8 119.9 127.1 173.4,171.0,177.2,184.1,245.0 286.8 292.9 300.1,227.4
+HL_0OL7vZ44:53.0 59.5 81.7 113.1 253.2 269.2 300.0,61.1 119.2 175.0 280.0,62.9,281.1,229.0 286.3,297.9,317.5 319.6,249.5 267.5 296.5,352.4 371.6,382.3
+jF2CbO3em2o:13.3 111.7 114.0 217.2,2.7,17.4,23.6 179.3,33.8 116.2,23.0 101.1 120.4 123.8 154.7,85.6,148.0,126.9,101.5 124.3
+JRKyEfBcXFQ:165.3 167.1,83.1,87.5 90.9,104.0,117.7,177.5,209.7,223.9 225.8 259.3,249.3,266.3
+lqSSqVLjvUg:-,62.2,63.1,65.1,200.4,146.6,131.7,21.9 78.9 153.3,193.5,199.6
+moLFLEZSEfI:95.6 97.0 110.4 125.9 232.8 261.5 296.0,38.4 71.1 213.6,44.0 46.6 71.7 287.8,289.1,54.1 60.6,135.2 188.7 190.4 194.1 306.6,234.6,178.3,215.3 256.4,50.6
+MR45DdzL9_A:5.1 13.7 16.2 28.7 39.5 66.5,6.9,8.2 21.8 136.1,19.7 43.3 54.4,20.9 41.3,61.2,125.7,12.5,158.0,188.3
+myrwy3T_syI:113.5,135.1,87.9,149.6,25.2 31.3,23.3 66.3,81.1 241.9 267.1,169.2,184.0,236.5
+n0WHZ-YhAhQ:4.4 32.6,24.0 53.0 69.6 80.2,56.0 99.7,146.2,103.0 106.8 169.3 172.9,142.8,89.4,154.0,83.1,192.7
+niNddIaApfA:36.6 40.3 56.2 77.3 78.9 85.7 92.5 100.7 102.0 135.9 176.2 183.6,86.7 179.8 187.2 189.0,16.9 175.1,40.8 111.0,96.0,57.8,123.5,153.5,170.1,84.6
+oGtwrggZbq0:0.7 221.7,137.2 218.5,26.0 146.4 150.2,24.9 145.0,44.4 203.1 228.6,53.8,38.2,88.8,67.9 159.4,214.8
+OHN3MOGq3M0:7.2,2.1,30.2,-,172.9,125.2,144.5,200.6,205.1,80.8
+oJEAg0MjMCo:4.3 24.8 72.9,12.5,11.1,65.0,67.9,109.9,122.2,121.3,188.4,198.0 206.4 232.2 237.8
+pYCZ6XJ_7RA:73.3 74.2 76.1 90.9 165.2 174.0 370.1 394.1,94.3 97.0 104.6 106.7 109.6 115.1 129.6 141.9 148.0 152.4 156.0 158.7 166.8 172.3 175.4 177.1 179.5 199.9 201.8 207.1 211.7 218.3 220.0 222.3 225.6 237.4 251.8 294.7 319.8 323.1 346.0 363.6 373.1 381.5,59.6,95.0 364.3,93.6,81.1,198.3,288.7,341.3,390.8
+QolyhjmbKfc:6.8 22.2 37.1 45.3 52.8 61.0 65.0 103.4 105.2 113.3 120.9 123.3 134.2 153.9 160.6 171.7 177.5 206.3 215.2 223.2 244.3 245.2,28.6 73.1 158.0 220.7,29.7 74.0 122.0,23.1,66.1,85.0,38.3,39.2,224.5,158.5
+TTWVpndLU-8:32.0 39.5 49.4 84.6 167.2,23.2 73.7 82.5,33.0,9.9 11.8,25.4 100.0 173.8 177.9,65.2 97.7 154.1,78.1 103.2,86.5,177.0,20.9 23.0 73.4 82.3
+TU0-HHvUz7M:9.7,24.1 34.6 59.2,37.0,39.1 43.1 49.3 51.6,53.0,87.8,111.8,134.9,130.6,151.8
+VZ8DBbHJb6E:6.0 8.5,9.5,12.1,29.0,7.2,69.9,88.7,90.8 94.3 95.4 97.3 98.9 101.5 104.0,-,120.3
+XKpsvkzyIgo:43.7 149.8 157.1 167.3 177.0 182.9,184.2,148.7,38.5,181.2 199.7,170.0,150.9,192.3,204.8,40.0
+z4K2F_OALPQ:6.7,7.6 161.5,6.1 10.5,18.5,134.2,138.4,142.9,145.3,167.6,5.3
+ZqkbnGO5YSE:8.2 17.1 37.0 52.0 114.0 150.9 163.2 191.9 204.8 222.5 240.4 252.8,23.0 114.7,22.3 37.7 40.2 109.7 186.9 218.0 263.3,36.0 43.5 112.6 147.5 201.8 206.0 245.6,34.1 111.7 121.6 125.7 146.9 244.8,130.2 143.7 153.3,152.1 193.8 196.7 206.9,199.0,98.8 227.2,237.9`.split('\n').map(x=>[x.slice(0,11),x.slice(12).split(',')]));
+/* Bitta so'z kamida 1.8 soniya turadi, xuddi shu so'z 8 soniya ichida qayta chiqmaydi */
+function aytQator(d){const Q=[];for(const[t,x]of(AYT[d.yt]||[]).flatMap((v,i)=>v==='-'?[]:v.split(' ').map(t=>[+t,d.s[i]])).sort((a,b)=>a[0]-b[0])){const o=Q.at(-1),v=o?Math.max(t,o.t+1.8):t;if(v-t>2.5||o&&o.x===x&&t-o.t<8)continue;Q.push({t:v,x})}return Q}
 let tomP=null;
 function tomYop(){const M=$('tomosha');if(!M.hidden){tomP=null;M.hidden=true;M.replaceChildren()}}
 /* Odam shu videoni o'zi dars qilib qo'shgan bo'lsa, o'sha ochiladi: gaplar video ostida, tarjimasi bilan. Test ham qo'shiladi */
@@ -359,9 +396,9 @@ function tomOch(d){const oz=ozim.find(x=>x.yt===d.yt);if(oz){tomYop();TEST[oz.id
  IK.cc??='M3 5h18v14H3zM10.500 10.300a2.300 2.300 0 1 0 0 3.400M17.500 10.300a2.300 2.300 0 1 0 0 3.400';let til='en',p=null,yoniq=false;const sozla=()=>{if(p&&tomP===p&&til!=='yoq')try{p.setOption('captions','track',{languageCode:d.cc});p.setOption('captions','fontSize',innerWidth<700?3:2)}catch{}},qoy=()=>{if(!p||tomP!==p)return;try{if(til==='yoq'){yoniq=false;return p.unloadModule('captions')}if(yoniq)return sozla();yoniq=true;p.loadModule('captions')}catch{}setTimeout(sozla,700)};
  const st=el('button','t tmcc');st.type='button';st.append(ik('cc',20),el('b',0,'Subtitr'));st.setAttribute('aria-pressed',true);st.onclick=()=>{til=til==='yoq'?'en':'yoq';st.setAttribute('aria-pressed',til!=='yoq');qoy()};
  ytYukla().then(()=>{if(!f.isConnected)return;let yur=false;tomP=p=new YT.Player(f,{events:{onStateChange:e=>{if(e.data===1&&!yur){yur=true;qoy()}}}})}).catch(()=>{});
- const ts=el('section','panel'),tj=el('div');ts.append(el('h2',0,'Tushundingizmi?'),tj);const qora=el('div','tmq'),past=el('div','tmp');past.append(a,st);
- if(qora.requestFullscreen){const k=el('button','t a tmkat'),kn=el('b',0,'Katta');k.type='button';k.append(ik('kat',18),kn);k.onclick=async()=>{if(document.fullscreenElement)return document.exitFullscreen().catch(()=>{});try{await qora.requestFullscreen({navigationUI:'hide'})}catch{return}try{await screen.orientation.lock('landscape')}catch{}};qora.addEventListener('fullscreenchange',()=>{kn.textContent=document.fullscreenElement===qora?'Kichik':'Katta'});past.append(k)}
+ const ts=el('section','panel'),tj=el('div');ts.append(el('h2',0,'Tushundingizmi?'),tj);const L=el('ul'),qora=el('div','tmq'),past=el('div','tmp');const sq=el('div','tmso'),sozQoy=x=>{sq.replaceChildren();[...L.children].forEach((l,i)=>l.classList.toggle('on',d.s[i]===x));if(!x)return sq.append(el('span','x',"Aytilgan so'z shu yerda chiqadi"));const b=el('button','tmsb',x.w),q=el('div'),o=oqil(x.w);b.type='button';b.setAttribute('aria-label',x.w+", lug'atga qo'shish");const tox=()=>{try{p?.pauseVideo()}catch{}};b.onclick=()=>{tox();soz(x.w,{en:x.g,uz:x.u})};o.querySelector('.kar').addEventListener('click',tox);q.append(b,o);sq.append(q,el('span','tmst',x.t))},AQ=aytQator(d);let hoz;const yur1=()=>{if(!f.isConnected)return clearInterval(son);let t=0;try{t=p?.getCurrentTime?.()||0}catch{}const x=AQ.findLast(y=>y.t<=t+.2)?.x;if(x!==hoz){hoz=x;sozQoy(x)}},son=setInterval(yur1,250);const tu=el('div','tmtu');tu.append(st);past.append(a,...(AQ.length?[sq]:[]),tu);
+ if(qora.requestFullscreen){const k=el('button','t a tmkat'),kn=el('b',0,'Katta');k.type='button';k.append(ik('kat',18),kn);k.onclick=async()=>{if(document.fullscreenElement)return document.exitFullscreen().catch(()=>{});try{await qora.requestFullscreen({navigationUI:'hide'})}catch{return}try{await screen.orientation.lock('landscape')}catch{}};qora.addEventListener('fullscreenchange',()=>{kn.textContent=document.fullscreenElement===qora?'Kichik':'Katta'});tu.append(k)}
  qora.append(v,past);chap.append(qora,...(typeof hisob!=='undefined'&&!hisob?[tomKir()]:[]),tomErkin(d),ts);test(tj);
- const sz=el('section','panel tms'),L=el('ul');for(const x of d.s){const l=el('li'),t=el('div'),b=el('i',0,x.e);b.setAttribute('aria-hidden','true');t.append(el('b',0,x.w),el('span','x',x.t));l.append(b,t,oqil(x.w));L.append(l)}
- sz.append(el('h2',0,"Avval shu 10 ta so'zni biling"),tugma(szTam(d)?"So'zlarni takrorlash":"So'zlarni o'rganish",()=>sozDars(d),true),L);const g=el('div','tmg');g.append(chap,sz);M.replaceChildren(tep,g);o.focus({preventScroll:true})}
+ const sz=el('section','panel tms');for(const x of d.s){const l=el('li'),t=el('div'),b=el('i',0,x.e);b.setAttribute('aria-hidden','true');t.append(el('b',0,x.w),el('span','x',x.t));l.append(b,t,oqil(x.w));L.append(l)}
+ if(AQ.length)sozQoy();sz.append(el('h2',0,"Avval shu 10 ta so'zni biling"),tugma(szTam(d)?"So'zlarni takrorlash":"So'zlarni o'rganish",()=>sozDars(d),true),L);const g=el('div','tmg');g.append(chap,sz);M.replaceChildren(tep,g);o.focus({preventScroll:true})}
 function tomKarta(d){const g=el('div'),b=el('button','dars'),r=el('span','rasm'),i=el('span','mal'),m=el('img');b.type='button';m.alt='';m.loading='lazy';m.src=muqova(d);m.onerror=()=>m.remove();r.append(m,el('span','dj',d.daraja),el('span','uzunl',vaqt(d.uz)));i.append(el('b',0,d.nom),el('small',0,(d.asar?d.asar+'. ':'')+"Video, 10 ta so'z, test"));b.append(r,i);b.onclick=()=>tomOch(d);g.append(b);return g}

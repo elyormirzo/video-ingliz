@@ -160,7 +160,7 @@ dialog:focus-visible{outline:0}
 /* Ochiq sahifada ham video va tugmalar bitta qora ekranda */
 .tmq{--matn:#f5f5f7;--xira:#b4b4bb;--kul:#2c2c2e;--chiziq:#3a3a3c;--asos:#2997ff;background:#000;color:#f5f5f7;border-radius:24px;overflow:hidden;min-width:0}.tmq .tmv{border-radius:0}.tmp{display:flex;align-items:center;gap:10px;padding:12px 16px 14px}.tmp .tmb{flex:1;min-width:0}.tmkat{display:inline-flex;align-items:center;gap:6px;flex:none}
 @media(max-width:959px){.tmq{order:1}}@media(max-width:560px){.tmp{flex-direction:column;align-items:stretch}.tmkat{justify-content:center}}
-.tmq:fullscreen{border-radius:0;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center}.tmq:fullscreen .tmv{width:min(100vw,calc((100dvh - 76px)*16/9));align-self:center}.tmq:fullscreen .tmp{width:100%;flex-direction:row;align-items:center}
+.tmq:fullscreen{border-radius:0;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center}.tmq:fullscreen .tmv{width:min(100vw,calc((100dvh - 96px)*16/9));align-self:center}.tmq:fullscreen .tmp{width:100%;flex-direction:row;align-items:center}
 .tmq .tmv,.tmq .tmb{order:0}.tmq .tmp{order:1}@media(max-width:560px){.tmkat{order:1}.tmq:fullscreen .tmp{flex-wrap:wrap}}
 @media(max-width:959px){.tmc .tme.panel{order:2}}
 @media(min-width:700px){.tme .ktl{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -168,5 +168,12 @@ dialog:focus-visible{outline:0}
 .tmcc{display:inline-flex;align-items:center;gap:8px;flex:none;margin:0;min-height:44px;background:var(--kul);color:var(--xira)}.tmcc[aria-pressed=true]{background:#f5f5f7;color:#1d1d1f}.tmp .t{margin:0;min-height:44px}
 @media(max-width:560px){.tmp{flex-direction:row;align-items:center}.tmcc,.tmkat{padding:0 14px;order:0}}
 /* YouTube oynasi videodan bo'yiroq: subtitr rasm ustiga emas, uning tagidagi qora joyga tushadi (ikki qator sig'adi). Past ekranda (yotiq telefon) odatdagidek */
-@media(min-height:561px){.tmq .tmv{aspect-ratio:16/12.3;width:min(100%,max(420px,calc((100dvh - 170px)*16/12.3)));margin:0 auto}.tmq:fullscreen .tmv{width:min(100vw,calc((100dvh - 76px)*16/12.3))}}
+@media(min-height:561px){.tmq .tmv{aspect-ratio:16/12.3;width:min(100%,max(420px,calc((100dvh - 190px)*16/12.3)));margin:0 auto}.tmq:fullscreen .tmv{width:min(100vw,calc((100dvh - 96px)*16/12.3))}}
 @media(min-height:561px) and (max-width:699px){.tmq .tmv,.tmq:fullscreen .tmv{aspect-ratio:16/13;width:100%}}
+/* Videoda hozir aytilgan so'z: yirik, tarjimasi tagida */
+.tmp{flex-wrap:nowrap}.tmso{flex:2;min-width:0;min-height:68px;display:grid;align-content:center;justify-items:center;text-align:center}.tmso>div{display:flex;align-items:center;justify-content:center;gap:10px}.tmsb{border:0;background:none;padding:4px 2px;font:inherit;font-size:clamp(26px,2vw,32px);font-weight:700;line-height:1.15;letter-spacing:-.015em;color:#ffd60a;cursor:pointer}.tmst{color:#f5f5f7;font-size:19px;line-height:1.25}.tmso .ipa{color:var(--xira)}.tmso .kar{color:#f5f5f7}.tmso>.x{font-size:14.5px}
+@media(prefers-reduced-motion:no-preference){.tmsb,.tmst{animation:tmsk .28s ease-out}@keyframes tmsk{from{opacity:0;transform:translateY(6px)}}}
+.tms li{transition:background .2s}.tms li.on{background:var(--asosfon);border-radius:12px;box-shadow:-8px 0 var(--asosfon),8px 0 var(--asosfon)}
+@media(min-width:700px){.tmp:has(.tmso){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);align-items:center}.tmp:has(.tmso)>.tmtu{justify-self:end}}
+.tmtu{display:flex;align-items:center;gap:10px;flex:none}
+@media(max-width:699px){.tmp:has(.tmso){flex-wrap:wrap}.tmso{flex:0 0 100%;order:-1;min-height:84px}.tmsb{font-size:30px}}
