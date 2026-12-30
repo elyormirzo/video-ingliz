@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Admin panel | TingLab</title>
+<link rel="icon" href="belgi.svg?3"><link rel="stylesheet" href="ranglar.css?v=48">
+<script>try{document.documentElement.dataset.k=localStorage.vi_rang||(matchMedia('(prefers-color-scheme:dark)').matches?'tun':'kun')}catch{}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--fon);color:var(--matn);font:16px/1.45 var(--shrift)}main{max-width:1080px;margin:auto;padding:16px 16px 56px}
+:focus-visible{outline:3px solid var(--asos);outline-offset:2px}.x{color:var(--xira)}
+.tep{display:flex;align-items:center;gap:12px;margin-bottom:18px}.tep h1{flex:1;min-width:0;margin:0;font-size:26px;letter-spacing:-.02em}
+.t{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;border-radius:980px;background:var(--kul);color:var(--matn);font:600 15px var(--shrift);text-decoration:none;cursor:pointer}.t.a{background:#0071e3;color:#fff}.t[aria-pressed=true]{background:#0071e3;color:#fff}.t:disabled{opacity:.5}
+.son{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.son>div,.od,.xab{background:var(--qogoz);border:1px solid var(--chiziq);border-radius:20px;padding:16px 18px}.son b{display:block;font-size:30px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.son span{color:var(--xira);font-size:14.5px}
+.sar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:26px 0 12px}.sar h2{flex:1;min-width:140px;margin:0;font-size:20px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.od{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr));gap:12px;align-items:center}.od b{display:block;font-variant-numeric:tabular-nums}.od>div>span{display:block;color:var(--xira);font-size:13.5px}.kim b{font-size:17px;overflow-wrap:anywhere}.kim i{font-style:normal;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--asosfon);color:var(--asos);margin-left:6px;white-space:nowrap}
+.xab{text-align:center;padding:36px 20px}.xab p{margin:0 0 16px}
+@media(max-width:760px){.tep{gap:8px}.tep h1{font-size:19px;white-space:nowrap}.od{align-items:start}.son{grid-template-columns:1fr 1fr}.od{grid-template-columns:repeat(3,minmax(0,1fr))}.kim{grid-column:1/-1}.sar h2{flex-basis:100%}.t{padding:0 14px}}
+</style></head><body><main>
+<div class="tep"><a class="t" href="./" aria-label="TingLab'ga qaytish">‹ Orqaga</a><h1>Admin panel</h1><button class="t" id="yangi" type="button">Yangilash</button></div>
+<div id="joy" aria-live="polite"></div></main>
+<script>
+const J=document.getElementById('joy'),Y=document.getElementById('yangi'),el=(t,c,m)=>{const e=document.createElement(t);if(c)e.className=c;if(m!==undefined)e.textContent=m;return e};
+let R=null,tart='faol';
+const daq=n=>n<60?n+' daq':`${Math.floor(n/60)} soat${n%60?` ${n%60} daq`:''}`;
+const kuni=s=>{if(!s)return'';const d=new Date(s);return isNaN(d)?'':[d.getDate(),d.getMonth()+1,d.getFullYear()].map(n=>String(n).padStart(2,'0')).join('.')};
+const oldin=s=>{if(!s)return'chiqib ketgan';const m=Math.floor((Date.now()-new Date(s))/60000);return m<3?'hozir':m<60?m+' daqiqa oldin':m<1440?Math.floor(m/60)+' soat oldin':Math.floor(m/1440)+' kun oldin'};
+const xabar=(m,kir)=>{const d=el('div','xab');d.append(el('p',0,m));if(kir){const a=el('a','t a','Saytga o\'tish');a.href='./';d.append(a)}J.replaceChildren(d)};
+const TART={faol:['Eng faol',(a,b)=>b.hafta-a.hafta||b.jami-a.jami],video:["Ko'p video",(a,b)=>b.video-a.video||b.hafta-a.hafta],oxirgi:['Oxirgi kirgan',(a,b)=>new Date(b.oxirgi||0)-new Date(a.oxirgi||0)],yangi:['Yangi kelgan',(a,b)=>new Date(b.sana)-new Date(a.sana)]};
+function chiz(){const O=R.odamlar,s=el('div','son'),haf=Date.now()-7*864e5,q=(n,m)=>{const d=el('div');d.append(el('b',0,n),el('span',0,m));return d};
+ s.append(q(O.length,`odam, shu hafta +${O.filter(o=>new Date(o.sana)>haf).length}`),q(O.filter(o=>o.bugun>0).length,'bugun mashq qildi'),q(O.reduce((a,o)=>a+o.video,0),`video qo'shilgan, shu hafta +${O.reduce((a,o)=>a+o.videoHafta,0)}`),q(`${R.oy} / ${R.oyChek}`,`shu oy olingan yangi matn, ${R.tarjimasiz} tasi tarjimasiz`));
+ const h=el('div','sar');h.append(el('h2',0,'Odamlar'),...Object.entries(TART).map(([k,[n]])=>{const b=el('button','t',n);b.type='button';b.setAttribute('aria-pressed',k===tart);b.onclick=()=>{tart=k;chiz();J.querySelector('.sar [aria-pressed=true]').focus()};return b}));
+ const L=el('ul');for(const o of[...O].sort(TART[tart][1])){const l=el('li','od'),k=el('div','kim'),b=el('b',0,o.ism),u=(n,m)=>{const d=el('div');d.append(el('b',0,n),el('span',0,m));return d};if(o.men)b.append(el('i',0,'Siz'));k.append(b,el('span',0,[o.daraja,'qo\'shilgan '+kuni(o.sana),o.kirgan?'':'saytga hali kirmagan'].filter(Boolean).join(' · ')));
+  l.append(k,u(o.video,`video${o.videoHafta?`, haftada +${o.videoHafta}`:''}`),u(daq(o.hafta),'mashq, 7 kunda'),u(daq(o.jami),`jami, ${o.kunlar} kun`),u(o.soz,`so'z, ${o.gap} gap`),u(o.kirgan?oldin(o.oxirgi):'-','oxirgi kirgan'));L.append(l)}
+ J.replaceChildren(s,h,L)}
+async function ol(){let t='';try{t=JSON.parse(localStorage.vi_hisob||'null')?.token||''}catch{}
+ if(!t)return xabar("Avval saytda hisobingizga kiring, keyin shu sahifani oching.",1);Y.disabled=true;if(!R)xabar('Yuklanyapti...');
+ try{const r=await fetch('https://qdfpxafkpxixwlbilyil.supabase.co/functions/v1/tinglab-admin',{method:'POST',body:JSON.stringify({token:t})}),j=await r.json().catch(()=>({}));
+  if(r.ok){R=j;chiz()}else{R=null;xabar(j.x==='ruxsat'?'Bu sahifa faqat sayt egasi uchun.':j.x==='sessiya'?"Hisobdan chiqib ketilgan. Saytda qaytadan kiring.":"Server javob bermadi. Birozdan keyin yangilang.",j.x==='ruxsat'||j.x==='sessiya')}}
+ catch{R=null;xabar("Internet yo'q yoki server javob bermadi. Birozdan keyin yangilang.")}finally{Y.disabled=false}}
+Y.onclick=ol;ol();
+</script></body></html>
