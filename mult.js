@@ -122,26 +122,6 @@ basement|ˈbeɪsmənt|yerto'la|We keep potatoes in the basement.|Biz kartoshkani
 bottom|ˈbɑːtəm|tub, eng pasti|The coin is at the bottom of the glass.|Tanga stakan tubida.|⬇️
 inside|ɪnˈsaɪd|ichida|It is warm inside the house.|Uy ichida iliq.|📦
 explore|ɪkˈsplɔːr|o'rganib chiqmoq|Let's explore the old city.|Keling, eski shaharni o'rganib chiqamiz.|🧭`,t:[["What does Pocoyo find first?", ["A key", "A hat", "A ball"], 0], ["What does he want to find?", ["A friend", "Treasure", "Food"], 1], ["Whom does he wake up?", ["Sleepy Bird", "Pato", "Elly"], 0], ["What is in the chest?", ["Sweets", "Toys", "Lots of keys"], 2]]},
-{id:'mk3',yt:'cG6ne6Xn6vM',nom:"Changyutgich yutgan mashina",daraja:'A1',uz:447,cc:'en',av:1,film:'Yangi multfilmlar',asar:'Bing',e:'🐰',kanal:'Bing',s:`floor|flɔːr|pol|The cat is sleeping on the floor.|Mushuk polda uxlayapti.|🧹
-coffee|ˈkɔːfi|qahva|My father drinks coffee every morning.|Otam har kuni ertalab qahva ichadi.|☕
-thirsty|ˈθɜːrsti|chanqagan|I am thirsty, give me some water.|Chanqadim, menga suv bering.|🥤
-crisps|krɪsps|chips|I bought two bags of crisps.|Ikki paket chips sotib oldim.|🍟
-sleepy|ˈsliːpi|uyqusi kelgan|I feel sleepy after lunch.|Tushlikdan keyin uyqum keladi.|😴
-tummy|ˈtʌmi|qorin (bolalar tilida)|The baby has a full tummy.|Chaqaloqning qorni to'q.|🍲
-hurt|hɜːrt|og'rimoq|My feet hurt after the long walk.|Uzoq yurishdan keyin oyoqlarim og'riyapti.|🤕
-spill|spɪl|to'kib yubormoq|Be careful, don't spill the milk.|Ehtiyot bo'ling, sutni to'kib yubormang.|🥛
-button|ˈbʌtən|tugma|Press the red button.|Qizil tugmani bosing.|🔴
-careful|ˈkerfəl|ehtiyotkor|Be careful with that knife.|O'sha pichoq bilan ehtiyot bo'ling.|⚠️`,t:[["What does Flop want to drink?", ["Milk", "Coffee", "Juice"], 1], ["What is Voo Voo?", ["A vacuum cleaner", "A dog", "A baby"], 0], ["What does Voo Voo eat by accident?", ["Flop's cup", "A frog", "Bing's car"], 2], ["Where do they find the car?", ["In Voo Voo's tummy", "Under the bed", "In the garden"], 0]]},
-{id:'mk4',yt:'CVWNu3Drxpw',nom:"Oltin jamoa",daraja:'B1',uz:122,cc:'en',av:1,film:'Yangi multfilmlar',asar:'Bluey',e:'🏉',kanal:'Bluey',s:`team|tiːm|jamoa|Our team won the match.|Jamoamiz o'yinda yutdi.|👥
-gold|ɡoʊld|oltin, oltin rang|She has a gold ring.|Uning oltin uzugi bor.|🥇
-purple|ˈpɜːrpəl|binafsharang|He is wearing a purple shirt.|U binafsharang ko'ylak kiygan.|🟣
-sweetie|ˈswiːti|shirinim, jonim|Good night, sweetie.|Xayrli tun, shirinim.|💕
-both|boʊθ|ikkalasi ham|They are both doctors.|Ularning ikkalasi ham shifokor.|✌️
-same|seɪm|bir xil, o'sha|We go to the same school.|Biz bitta maktabda o'qiymiz.|🟰
-except|ɪkˈsept|dan tashqari|Everyone came except Ali.|Alidan tashqari hamma keldi.|🚫
-mate|meɪt|do'st, og'ayni|He is my best mate.|U mening eng yaqin do'stim.|🤝
-ahead|əˈhed|oldinda|There is a long road ahead.|Oldinda uzoq yo'l bor.|➡️
-luck|lʌk|omad|I wish you luck in the exam.|Imtihonda sizga omad tilayman.|🍀`,t:[["What are they watching?", ["A film", "A football game", "A race"], 1], ["Which team are Mum and Dad both on?", ["Purple", "Green", "Gold"], 2], ["Who is not on the gold team?", ["Mackenzie", "Mum", "Dad"], 0]]},
 {id:'mk5',yt:'myrwy3T_syI',nom:"Qorli sarguzasht",daraja:'A2',uz:279,film:'Yangi multfilmlar',asar:'Puffin Rock',kanal:'Netflix Jr.',e:'❄️',s:`snowflake|ˈsnoʊfleɪk|qor parchasi|A snowflake fell on my hand.|Qo'limga qor parchasi tushdi.|❄️
 storm|stɔːrm|bo'ron|The storm broke our window.|Bo'ron derazamizni sindirdi.|🌪️
 winter|ˈwɪntər|qish|It is very cold in winter.|Qishda juda sovuq bo'ladi.|☃️
@@ -172,16 +152,6 @@ midnight|ˈmɪdnaɪt|yarim tun|The train leaves at midnight.|Poyezd yarim tunda 
 noisy|ˈnɔɪzi|shovqinli|This street is very noisy.|Bu ko'cha juda shovqinli.|📢
 cave|keɪv|g'or|Bears sleep in a cave.|Ayiqlar g'orda uxlaydi.|🪨
 together|təˈɡeðər|birga|We cook dinner together.|Kechki ovqatni birga pishiramiz.|👭`,t:[["When does this story happen?", ["In the morning", "At night", "At lunch time"], 1], ["Who is whistling in the grass?", ["The wind", "A bird", "Baba"], 0], ["Which animal wants to sing too?", ["A whale", "A dog", "A frog"], 2], ["Where do they go swimming?", ["To the cave", "To the pond", "To the river"], 0]]},
-{id:'mk8',yt:'TU0-HHvUz7M',nom:"Dadamning eski xati",daraja:'B1',uz:163,film:'Yangi multfilmlar',cc:'en',av:1,asar:'Bluey',kanal:'Bluey',e:'✉️',s:`letter|ˈletər|xat|I wrote a letter to my friend.|Do'stimga xat yozdim.|✉️
-spell|spel|harflab yozmoq|How do you spell your name?|Ismingiz qanday yoziladi?|🔤
-birthday|ˈbɜːrθdeɪ|tug'ilgan kun|Her birthday is in May.|Uning tug'ilgan kuni may oyida.|🎂
-skateboard|ˈskeɪtbɔːrd|skeytbord|He rides his skateboard to the park.|U parkka skeytbordda boradi.|🛹
-driveway|ˈdraɪvweɪ|uy oldidagi yo'lak|The car is in the driveway.|Mashina uy oldidagi yo'lakda turibdi.|🛣️
-beak|biːk|tumshuq (qushniki)|The bird has a yellow beak.|Qushning tumshug'i sariq.|🐦
-shout|ʃaʊt|baqirmoq|You don't have to shout.|Baqirishingiz shart emas.|📣
-especially|ɪˈspeʃəli|ayniqsa|I love fruit, especially apples.|Mevani yaxshi ko'raman, ayniqsa olmani.|🍎
-disgusting|dɪsˈɡʌstɪŋ|jirkanch|This old milk smells disgusting.|Bu eski sutning hidi jirkanch.|🤢
-dinner|ˈdɪnər|kechki ovqat|What's for dinner tonight?|Bugun kechki ovqatga nima bor?|🍝`,t:[["Who wrote the letter?", ["Bluey", "Dad, when he was a boy", "A teacher"], 1], ["What was Conan?", ["A dog", "A friend", "A bird"], 2], ["What does the letter say about his mum's food?", ["It tastes disgusting", "It is the best", "It is too hot"], 0]]},
 {id:'mk9',yt:'HL_0OL7vZ44',nom:"Qora tuynuk",daraja:'A2',uz:419,film:'Yangi multfilmlar',cc:'en',asar:'Pocoyo',kanal:'Pocoyo English',e:'🕳️',s:`marble|ˈmɑːrbəl|shisha sharcha|The marble rolled under the bed.|Shisha sharcha karavot tagiga dumalab ketdi.|🔮
 hole|hoʊl|teshik|There is a hole in my sock.|Paypog'imda teshik bor.|⚫
 middle|ˈmɪdəl|o'rta|The table is in the middle of the room.|Stol xonaning o'rtasida.|🎯
@@ -192,16 +162,6 @@ balloon|bəˈluːn|havo shari|The red balloon flew away.|Qizil havo shari uchib 
 world|wɜːrld|dunyo|He wants to see the world.|U dunyoni ko'rmoqchi.|🌍
 rocket|ˈrɑːkɪt|raketa|The rocket went to the moon.|Raketa Oyga uchdi.|🚀
 magical|ˈmædʒɪkəl|sehrli|It was a magical evening.|Bu sehrli oqshom edi.|🪄`,t:[["What are they playing with?", ["Marbles", "Cards", "Dolls"], 0], ["What does the black marble make?", ["A river", "A black hole", "A house"], 1], ["What colour is Pato in the new world?", ["Yellow", "Blue", "Purple"], 2], ["What does Pocoyo use at the end?", ["A car", "A rocket", "A boat"], 1]]},
-{id:'mk10',yt:'GYFiJoCc9rc',nom:"Oyimga jele",daraja:'A2',uz:312,film:'Yangi multfilmlar',cc:'en',av:1,asar:'Peppa Pig',kanal:'Peppa Pig',e:'🐷',s:`jelly|ˈdʒeli|jele|The jelly is red and sweet.|Jele qizil va shirin.|🍮
-kitchen|ˈkɪtʃən|oshxona|My mother is in the kitchen.|Onam oshxonada.|👩‍🍳
-bowl|boʊl|kosa|Put the soup in a bowl.|Sho'rvani kosaga soling.|🥣
-shop|ʃɑːp|do'kon|The shop closes at nine.|Do'kon soat to'qqizda yopiladi.|🏪
-strawberry|ˈstrɔːberi|qulupnay|I ate a sweet strawberry.|Shirin qulupnay yedim.|🍓
-stir|stɜːr|aralashtirmoq|Stir the tea with a spoon.|Choyni qoshiq bilan aralashtiring.|🥄
-melt|melt|erimoq|Ice will melt in the sun.|Muz oftobda erib ketadi.|🫠
-fridge|frɪdʒ|muzlatkich|The milk is in the fridge.|Sut muzlatkichda.|🧊
-plate|pleɪt|likopcha|There is bread on the plate.|Likopchada non bor.|🍽️
-share|ʃer|bo'lishmoq|Please share the cake with your sister.|Iltimos, tortni singlingiz bilan bo'lishing.|🤲`,t:[["Who is the jelly for?", ["Miss Rabbit", "Mummy Pig", "Daddy Pig"], 1], ["Where do they buy the jelly?", ["At the supermarket", "At school", "At a café"], 0], ["Which flavour do they choose?", ["Lemon", "Orange", "Strawberry"], 2], ["What makes the jelly cold?", ["The fridge", "The snow", "The wind"], 0]]},
 {id:'mk11',yt:'Fdi7Z1mOOU4',nom:"Eng zo'r barg",daraja:'A2',uz:187,film:'Yangi multfilmlar',asar:'Llama Llama',kanal:'Netflix Jr.',e:'🍂',s:`leaf|liːf|barg|A yellow leaf fell from the tree.|Daraxtdan sariq barg tushdi.|🍂
 perfect|ˈpɜːrfɪkt|mukammal|Nobody is perfect.|Hech kim mukammal emas.|💯
 art|ɑːrt|san'at|She studies art at school.|U maktabda san'atni o'rganadi.|🎨
@@ -222,16 +182,6 @@ nervous|ˈnɜːrvəs|hayajonlangan, asabiy|I feel nervous before exams.|Imtihon 
 calm|kɑːm|xotirjam|Stay calm and breathe slowly.|Xotirjam bo'ling, sekin nafas oling.|😌
 finger|ˈfɪŋɡər|barmoq|I cut my finger with a knife.|Barmog'imni pichoq bilan kesib oldim.|☝️
 strange|streɪndʒ|g'alati|I heard a strange noise.|G'alati tovush eshitdim.|👀`,t:[["What do they first think the animal is?", ["A dinosaur", "A rabbit", "A fish"], 0], ["Why can't the turtle see?", ["It is dark", "Algae covers her eyes", "She is asleep"], 1], ["What do Sam and Kit give her?", ["Some food", "A bath", "A haircut"], 2], ["Where does the turtle want to go?", ["To the water", "To the desert", "To a tree"], 0]]},
-{id:'mk13',yt:'oJEAg0MjMCo',nom:"Paddington va janob Karri",daraja:'B1',uz:329,film:'Yangi multfilmlar',cc:'en',av:1,asar:'Paddington',kanal:'Paddington Bear',e:'🐻',s:`boat|boʊt|qayiq|They crossed the river by boat.|Ular daryodan qayiqda o'tishdi.|⛵
-hobby|ˈhɑːbi|sevimli mashg'ulot|My hobby is reading.|Sevimli mashg'ulotim kitob o'qish.|🎣
-piece|piːs|bo'lak|Can I have a piece of cake?|Bir bo'lak tort olsam bo'ladimi?|🍰
-armchair|ˈɑːrmtʃer|kreslo|Grandpa is sleeping in his armchair.|Bobom kresloda uxlayapti.|🛋️
-dangerous|ˈdeɪndʒərəs|xavfli|This road is dangerous at night.|Bu yo'l kechasi xavfli.|⚠️
-knee|niː|tizza|My knee hurts when I run.|Yugurganimda tizzam og'riydi.|🦵
-skeleton|ˈskelɪtən|skelet|We saw a dinosaur skeleton in the museum.|Muzeyda dinozavr skeletini ko'rdik.|💀
-swallow|ˈswɑːloʊ|yutmoq|Swallow this pill with water.|Bu dorini suv bilan yuting.|💊
-measure|ˈmeʒər|o'lchamoq|Measure the table before you buy it.|Stolni sotib olishdan oldin o'lchang.|📏
-squirrel|ˈskwɜːrəl|olmaxon|The squirrel ran up the tree.|Olmaxon daraxtga chopib chiqdi.|🐿️`,t:[["What is Mr. Curry building?", ["A model boat", "A house", "A chair"], 0], ["What does Paddington use to test his reflexes?", ["A spoon", "A hammer", "A ball"], 1], ["Which animal makes Mr. Curry angry?", ["Cats", "Birds", "Squirrels"], 2]]},
 {id:'mk14',yt:'n0WHZ-YhAhQ',nom:"Birinchi parvoz",daraja:'A2',uz:203,film:'Yangi multfilmlar',asar:'Llama Llama',kanal:'Netflix Jr.',e:'✈️',s:`airport|ˈerpɔːrt|aeroport|We arrived at the airport early.|Aeroportga erta yetib keldik.|🛫
 plane|pleɪn|samolyot|The plane is above the clouds.|Samolyot bulutlar ustida.|✈️
 flight|flaɪt|parvoz|Our flight is at six o'clock.|Parvozimiz soat oltida.|🎫
@@ -371,15 +321,12 @@ const AYTV=Object.fromEntries(`5B8-TJ8vsKY:1.1,33.0 64.9 851.7 1061.8,217.7,295.
 5zYYbPngxgc:-,174.0 181.6,189.7,-,-,-,180.9,176.1,183.1,-
 8_0ZcvcxSM8:44.3 53.1 94.7 113.2 134.6 185.5,69.6,54.0,99.6 136.2,99.1 137.1,122.5,119.9 128.9,182.4,183.8,-
 bdKuavwb6G0:14.1 17.2 44.8 50.4 67.3 103.3 128.6 143.5 153.2 162.1 166.5 172.0 180.0 190.6 199.9 211.4 222.0 249.1 256.5 258.2 262.2 268.0,1.5,3.0 188.7,74.8,77.7,109.6,175.9 263.7,174.4 202.1 257.7,233.3 238.9 243.5 246.7 273.0,227.5
-cG6ne6Xn6vM:126.3 152.4 155.9 176.0 386.3,55.8 85.6 374.2 378.5,75.6 102.3,-,311.3,253.7 264.8 300.9 400.5,254.8,384.5,353.5,410.4
 cRDaHnHLJbU:125.8,3.2,34.8,41.9,20.6,70.9,73.0,114.5,118.5 120.2,136.5 157.5 171.4 174.2 181.4
 cvaJrqzw8aU:1.9 7.6,12.4 71.5 121.3,143.4 159.1 267.8 268.9,235.8 243.5,274.3 278.0 283.1 286.0 288.0 290.9 295.3,352.5 358.8 364.6,424.9 430.9 438.2 442.4 450.4 500.0,552.6,377.4,618.8
-CVWNu3Drxpw:77.1 78.5 84.6 88.5,74.3 76.8 78.2 84.3,9.3,11.8,86.0,88.1,92.2,93.1,68.4,13.2
 DTkkpbtWQIo:22.7 30.2 50.8 60.1 86.6 110.4,33.5 60.9 61.7 81.0 92.3 106.4 128.3 173.9 188.2 191.5 198.4 201.2 212.3 225.7,9.7,7.3,32.0,39.7 41.6 66.1 67.6 72.0 78.3 87.5 136.6,46.1 146.2,54.5,168.5 187.4 195.3 205.1 216.0,198.7
 eEJoft6Xpfw:59.4 70.0 81.3 115.6 133.7 166.3 174.4 181.3 185.3 189.4 200.3,3.5,25.6,56.9 79.7,68.1,41.2 73.4,119.1,163.7,59.0 80.9 81.9 115.2 165.9,199.6
 Fdi7Z1mOOU4:1.9 12.1 24.1 32.9 73.1 75.6 83.2 103.3 143.0 146.2,1.4 3.6 32.3 43.5 75.1 159.1 177.7 178.6,35.5 47.8 51.5 129.3,40.5 42.5,99.9,99.1,98.1,138.3 147.3,154.5,163.7
 GF0dRtLa-1Q:10.5 62.8 72.8 107.7 209.3,4.8 9.5,15.6,3.6,105.8,51.8,38.4 61.8,75.3,81.1,36.7
-GYFiJoCc9rc:14.6 54.6 56.7 71.8 86.5 91.7 95.8 113.5 122.4 138.0 140.9 153.2 158.0 164.2 175.9 180.1 195.3 206.3 209.9 217.9 228.3 240.5 246.8 265.7 275.5 281.2 283.5 286.0 292.1,32.0,53.4 165.6,68.8,115.8 119.9 127.1 173.4,171.0,177.2,184.1,245.0 286.8 292.9 300.1,227.4
 HL_0OL7vZ44:53.0 59.5 81.7 113.1 253.2 269.2 300.0,61.1 119.2 175.0 280.0,62.9,281.1,229.0 286.3,297.9,317.5 319.6,249.5 267.5 296.5,352.4 371.6,382.3
 jF2CbO3em2o:13.3 111.7 114.0 217.2,2.7,17.4,23.6 179.3,33.8 116.2,23.0 101.1 120.4 123.8 154.7,85.6,148.0,126.9,101.5 124.3
 JRKyEfBcXFQ:165.3 167.1,83.1,87.5 90.9,104.0,117.7,177.5,209.7,223.9 225.8 259.3,249.3,266.3
@@ -391,11 +338,9 @@ n0WHZ-YhAhQ:4.4 32.6,24.0 53.0 69.6 80.2,56.0 99.7,146.2,103.0 106.8 169.3 172.9
 niNddIaApfA:36.6 40.3 56.2 77.3 78.9 85.7 92.5 100.7 102.0 135.9 176.2 183.6,86.7 179.8 187.2 189.0,16.9 175.1,40.8 111.0,96.0,57.8,123.5,153.5,170.1,84.6
 oGtwrggZbq0:0.7 221.7,137.2 218.5,26.0 146.4 150.2,24.9 145.0,44.4 203.1 228.6,53.8,38.2,88.8,67.9 159.4,214.8
 OHN3MOGq3M0:7.2,2.1,30.2,-,172.9,125.2,144.5,200.6,205.1,80.8
-oJEAg0MjMCo:4.3 24.8 72.9,12.5,11.1,65.0,67.9,109.9,122.2,121.3,188.4,198.0 206.4 232.2 237.8
 pYCZ6XJ_7RA:73.3 74.2 76.1 90.9 165.2 174.0 370.1 394.1,94.3 97.0 104.6 106.7 109.6 115.1 129.6 141.9 148.0 152.4 156.0 158.7 166.8 172.3 175.4 177.1 179.5 199.9 201.8 207.1 211.7 218.3 220.0 222.3 225.6 237.4 251.8 294.7 319.8 323.1 346.0 363.6 373.1 381.5,59.6,95.0 364.3,93.6,81.1,198.3,288.7,341.3,390.8
 QolyhjmbKfc:6.8 22.2 37.1 45.3 52.8 61.0 65.0 103.4 105.2 113.3 120.9 123.3 134.2 153.9 160.6 171.7 177.5 206.3 215.2 223.2 244.3 245.2,28.6 73.1 158.0 220.7,29.7 74.0 122.0,23.1,66.1,85.0,38.3,39.2,224.5,158.5
 TTWVpndLU-8:32.0 39.5 49.4 84.6 167.2,23.2 73.7 82.5,33.0,9.9 11.8,25.4 100.0 173.8 177.9,65.2 97.7 154.1,78.1 103.2,86.5,177.0,20.9 23.0 73.4 82.3
-TU0-HHvUz7M:9.7,24.1 34.6 59.2,37.0,39.1 43.1 49.3 51.6,53.0,87.8,111.8,134.9,130.6,151.8
 VZ8DBbHJb6E:6.0 8.5,9.5,12.1,29.0,7.2,69.9,88.7,90.8 94.3 95.4 97.3 98.9 101.5 104.0,-,120.3
 XKpsvkzyIgo:43.7 149.8 157.1 167.3 177.0 182.9,184.2,148.7,38.5,181.2 199.7,170.0,150.9,192.3,204.8,40.0
 z4K2F_OALPQ:6.7,7.6 161.5,6.1 10.5,18.5,134.2,138.4,142.9,145.3,167.6,5.3
@@ -410,7 +355,7 @@ function tomErkin(d){const A=NAMUNA.filter(x=>x.tur===d.tur&&x.yt),f=new Set(),B
 /* Hisobidagi video bu qurilmaga hali tushmagan bo'lsa: matni olinib, to'liq dars ochiladi */
 async function tomToliq(d){const r=typeof hisob!=='undefined'&&hisob&&tt.dr?.[d.yt];if(!r||r.x)return;const n=navbat;try{const j=await matnSo({amal:'matn',yt:d.yt}),q=birlashtir(tozaQ(j.en.map(([a,t])=>({a,t}))),uzQ(j.uz));if(!q.length||tt.dr?.[d.yt]?.x)return;if(!ozim.some(x=>x.yt===d.yt)){ozim.unshift({id:r.i,yt:d.yt,kanal:r.k||'',nom:r.n||d.nom,daraja:r.d||'B1',...(r.b?{bolim:r.b}:{}),av:1,q});try{localStorage.vi_darslar=JSON.stringify(ozim)}catch{}}if(n===navbat&&!$('tomosha').hidden)tomOch(d)}catch{/* ochiq sahifa qoladi */}}
 function tomOch(d){if(darvoza(()=>tomOch(d)))return;const oz=ozim.find(x=>x.yt===d.yt);if(oz){tomYop();TEST[oz.id]=d.t;if(IELTS[d.id])IELTS[oz.id]=IELTS[d.id];return och(oz)}P&&P.yop();P=null;$('uy').hidden=true;$('sozdars').hidden=$('lugat').hidden=true;const M=$('tomosha');M.hidden=false;scrollTo(0,0);D={id:d.id,q:[]};TEST[d.id]=d.t;navbat++;tomToliq(d);
- const tep=el('div','tmt'),o=el('button','ik'),f=el('iframe'),v=el('div','tmv'),chap=el('div','tmc'),a=el('a','tmm',d.kanal);o.type='button';o.append(ik('chap'));o.setAttribute('aria-label','Orqaga');o.onclick=uy;tep.append(o,el('h1',0,d.nom),el('span','dj',d.daraja));
+ const tep=el('div','tmt'),o=el('button','ik'),f=el('iframe'),v=el('div','tmv'),chap=el('div','tmc'),a=el('a','tmm',d.kanal);o.type='button';orqaBelgi(o);o.setAttribute('aria-label','Orqaga');o.onclick=uy;tep.append(o,el('h1',0,d.nom),el('span','dj',d.daraja));
  f.src=`https://www.youtube.com/embed/${d.yt}?cc_load_policy=1&cc_lang_pref=${d.cc}&controls=0&fs=0&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;f.title=d.nom;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';v.append(f);a.href='https://www.youtube.com/watch?v='+d.yt;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',d.kanal+", YouTube'dagi rasmiy kanal");
  /* Subtitrni YouTube pleyerining o'zi ko'rsatadi: matn bizdan o'tmaydi. O'zbekcha avtotarjimani YouTube bermay qo'ygan, tugmasi olib tashlangan. Pleyer buyruqni faqat video yurganda qabul qiladi */
  IK.cc??='M3 5h18v14H3zM10.500 10.300a2.300 2.300 0 1 0 0 3.400M17.500 10.300a2.300 2.300 0 1 0 0 3.400';let til='en',p=null,yoniq=false;const sozla=()=>{if(p&&tomP===p&&til!=='yoq')try{p.setOption('captions','track',{languageCode:d.cc});p.setOption('captions','fontSize',innerWidth<700?3:2)}catch{}},qoy=()=>{if(!p||tomP!==p)return;try{if(til==='yoq'){yoniq=false;return p.unloadModule('captions')}if(yoniq)return sozla();yoniq=true;p.loadModule('captions')}catch{}setTimeout(sozla,700)};

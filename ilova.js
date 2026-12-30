@@ -174,7 +174,9 @@ function mashq(j){if(rejim==='test')return test(j);if(rejim==='ielts')return j.a
   const v=el('div','q');[soz,...h].sort().forEach(x=>v.append(tugma(x,e=>{if(x===soz){p.querySelector('.bosh').textContent=w[o];p.querySelector('.bosh').className='ha';n.replaceChildren(el('b','ha',"To'g'ri!"));v.querySelectorAll('button').forEach(b=>b.disabled=true)}else{e.target.disabled=true;n.replaceChildren(el('b','yoq',"Bu emas. Yana tinglab ko'ring."))}})));m.append(tb,v,n)}
  const nav=el('div','q'),o=tugma('Oldingi',()=>ot(-1)),k=tugma('Keyingi',()=>ot(1));o.disabled=!ix;k.disabled=ix===D.q.length-1;nav.append(o,k);m.append(nav);j.append(m)}
 function ot(n){jimRec();ix+=n;chiz();gap(ix)}
-$('orqa').append(ik('chap'));$('old').append(ik('oldin'));$('key').append(ik('key'));$('halqa').append(ik('halqa'));
+/* Orqaga: strelka va logo */
+function orqaBelgi(b){const i=el('img');i.src='belgi.svg?3';i.alt='';i.width=i.height=30;b.classList.add('orql');b.append(ik('chap'),i)}
+orqaBelgi($('orqa'));$('old').append(ik('oldin'));$('key').append(ik('key'));$('halqa').append(ik('halqa'));
 /* Katta ekran: qora fon, katta video va ostida bitta yirik gap. Telefon yonboshlasa o'zi yoqiladi */
 IK.kat='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5';IK.ayl='M8 2h8v13H8zM4 12v6a3 3 0 0 0 3 3h12M16 18l3 3-3 3';
 let kinoOzi=false;const YON=matchMedia('(min-width:560px) and (max-height:500px) and (orientation:landscape) and (pointer:coarse)'),kinoda=()=>$('dars').classList.contains('kino'),qulf=()=>typeof screen.orientation?.lock==='function'&&!!document.documentElement.requestFullscreen;
