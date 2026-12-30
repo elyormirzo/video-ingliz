@@ -97,10 +97,16 @@ const ovBor=t=>typeof OVOZ!=='undefined'&&OVOZ.has(ovKod(t.trim()));
 function engOvoz(){const b=v=>(/natural|neural|premium|enhanced/i.test(v.name)?8:0)+(/google|siri|samantha|\b(ava|aria|jenny|allison)\b/i.test(v.name)?4:0)+(/^en.US/i.test(v.lang)?2:0)-(/espeak|compact|eloquence/i.test(v.name+v.voiceURI)?6:0);return(window.speechSynthesis?.getVoices()||[]).filter(v=>/^en/i.test(v.lang)).sort((x,y)=>b(y)-b(x))[0]}
 function brauzerOvoz(x){const S=window.speechSynthesis;if(!S)return;const u=new SpeechSynthesisUtterance(x),v=engOvoz();u.lang='en-US';u.rate=.9;if(v)u.voice=v;S.speak(u)}
 function jimOvoz(){window.speechSynthesis?.cancel();if(ovA){ovA.onended=ovA.onerror=null;ovA.pause()}ovB?.();ovB=null}
-/* tug berilsa, u ijro paytida To'xtatish tugmasiga aylanadi */
-function ayt(x,tug){const t=x.trim(),bu=tug&&tug.dataset.ijro;jimOvoz();if(bu)return;if(!ovBor(t))return brauzerOvoz(t);
+/* Matnni so'zlarga ajratadi: iboralar belgisi (mark) buzilmaydi, bitta so'z ikki bo'lakka tushsa ham raqami bir */
+function sozBol(e){if(e.ovS)return e.ovS;const L=[],B=[],w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let i=-1,yangi=true;while(w.nextNode())B.push(w.currentNode);
+ for(const n of B)n.replaceWith(...n.data.split(/(\s+)/).filter(Boolean).map(x=>{if(!x.trim()){yangi=true;return x}if(yangi)i++;yangi=false;const s=el('span','ovs',x);(L[i]??=[]).push(s);return s}));return e.ovS=L}
+/* O'qilayotgan so'zni belgilab boradi */
+function sozYur(e,V){const L=sozBol(e);let h=-1,r;const qoy=i=>{if(i===h)return;L[h]?.forEach(s=>s.classList.remove('hoz'));L[i]?.forEach(s=>s.classList.add('hoz'));h=i},yur=()=>{const t=ovA.currentTime+.06;qoy(ovA.currentTime?V.findLastIndex(v=>v<=t):-1);r=requestAnimationFrame(yur)};yur();return()=>{cancelAnimationFrame(r);qoy(-1)}}
+/* mat: o'qiladigan matn turgan element. tug berilsa, u ijro paytida To'xtatish tugmasiga aylanadi */
+function ayt(x,tug,mat){const t=x.trim(),bu=tug&&tug.dataset.ijro;jimOvoz();if(bu)return;if(!ovBor(t))return brauzerOvoz(t);
  ovA??=new Audio;const tam=()=>{ovB?.();ovB=null};
  if(tug){const e=[...tug.childNodes];tug.dataset.ijro=1;tug.replaceChildren(ik('tox',16),"To'xtatish");ovB=()=>{delete tug.dataset.ijro;tug.replaceChildren(...e)}}
+ const V=mat&&OVAQT[ovKod(t)];if(V){const a=ovB,b=sozYur(mat,V);ovB=()=>{a?.();b()}}
  let xato=false;const yiqil=()=>{if(xato)return;xato=true;tam();brauzerOvoz(t)};ovA.onended=tam;ovA.onerror=yiqil;ovA.src='ovoz/'+ovKod(t)+'.mp3';ovA.play().catch(e=>{if(e.name!=='AbortError')yiqil()})}
 /* [talaffuz] yozuvi va karnay tugmasi; yozuvi yo'q so'zda faqat karnay */
 function oqil(w){const p=el('span','ipa'),b=el('button','kar');b.type='button';b.append(ik('kar',18));b.title='Talaffuzini eshitish';b.setAttribute('aria-label',w+' talaffuzini eshitish');b.onclick=()=>ayt(w);if(IPA[w])p.append(el('span',0,'['+IPA[w]+']'));p.append(b);return p}
