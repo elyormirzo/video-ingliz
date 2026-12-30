@@ -47,3 +47,10 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.
   window.speechSynthesis?.cancel();if($('uy').hidden)uy();else if(yorliq!=='video')otish('video');tekis()});tekis()}
 /* Shorts: videodan tashqaridagi qora joyni bossa ham yopiladi */
 $('shorts').addEventListener('click',e=>{if(e.target===$('shorts'))uy()});
+
+/* Ochiq qolgan eski sahifa: yangi versiya chiqqan bo'lsa, bosh sahifada o'zi yangilanadi. Dars, yozuv yoki oyna ustida bezovta qilmaydi */
+{const V=s=>+(s.match(/ilova\.js\?v=(\d+)/)||[])[1]||0,men=V(document.querySelector('script[src*="ilova.js"]').src);let vaqti=0;
+ const bosh=()=>!$('uy').hidden&&!document.querySelector('dialog[open]')&&!$('fh').value&&!location.hash&&/^(\?v=\d+)?$/.test(location.search);
+ const tek=async()=>{if(document.hidden||!bosh()||Date.now()-vaqti<60000)return;vaqti=Date.now();try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}),n=r.ok?V(await r.text()):0;if(n>men&&bosh()&&location.search!=='?v='+n)location.replace(location.pathname+'?v='+n)}catch{}};
+ if(location.search==='?v='+men)history.replaceState(history.state,'',location.pathname);
+ document.addEventListener('visibilitychange',tek);addEventListener('pageshow',tek);new MutationObserver(tek).observe($('uy'),{attributes:true,attributeFilter:['hidden']})}

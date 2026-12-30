@@ -178,7 +178,7 @@ let kinoOzi=false;const YON=matchMedia('(min-width:560px) and (max-height:500px)
 async function toliq(yon){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch{return}if(yon&&kinoda())try{await screen.orientation.lock(yon)}catch{}}
 function kinoOch(ozi){if(kinoda()||rejim==='tt'||$('dars').hidden||!D)return;if(rejim!=='sub'){rejim='sub';oxirgi=-1;chiz()}kinoOzi=!!ozi;$('dars').classList.add('kino');$('dars').classList.toggle('qulfsiz',!qulf());$('orqa').setAttribute('aria-label','Katta ekrandan chiqish');if(!ozi)toliq('landscape')}
 function kinoYop(){if(!kinoda())return;$('dars').classList.remove('kino');$('orqa').setAttribute('aria-label','Darslarga qaytish');oxirgi=-1;try{screen.orientation?.unlock?.()}catch{}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
-$('kat').append(ik('kat'));$('ayl').append(ik('ayl'));$('kat').onclick=()=>kinoOch();
+$('kat').append(ik('kat',20),el('span',0,'Katta'));$('ayl').append(ik('ayl'));$('kat').onclick=()=>kinoOch();
 $('ayl').onclick=()=>toliq(document.fullscreenElement&&innerWidth>innerHeight?'portrait':'landscape');
 YON.addEventListener('change',()=>{if(/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||''))return;if(YON.matches)kinoOch(true);else if(kinoOzi)kinoYop()});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)kinoYop()});
