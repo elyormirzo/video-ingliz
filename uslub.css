@@ -177,3 +177,7 @@ dialog:focus-visible{outline:0}
 @media(min-width:700px){.tmp:has(.tmso){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);align-items:center}.tmp:has(.tmso)>.tmtu{justify-self:end}}
 .tmtu{display:flex;align-items:center;gap:10px;flex:none}
 @media(max-width:699px){.tmp:has(.tmso){flex-wrap:wrap}.tmso{flex:0 0 100%;order:-1;min-height:84px}.tmsb{font-size:30px}}
+/* Video tagidagi qizil chiziq (YouTube'dagidek): qayerga kelgani ko'rinadi */
+#izoh{position:relative;touch-action:pan-y}#izoh::before,#izoh::after{content:"";position:absolute;top:4px;height:4px;pointer-events:none}#izoh::before{left:0;right:0;background:linear-gradient(to right,#f03 var(--f,0%),#ffffff38 var(--f,0%))}#izoh::after{top:-1px;left:clamp(0px,calc(var(--f,0%) - 7px),calc(100% - 14px));width:14px;height:14px;border-radius:50%;background:#f03}
+@media(max-width:899px) and (orientation:portrait) and (max-height:700px){#dars:not(.tt):not(.kino) #izoh:not([hidden]):not(:empty){padding-top:20px}}
+@media(orientation:landscape) and (max-height:599px){#izoh::before,#izoh::after{display:none}#dars.kino #yol{--asos:#f03}}

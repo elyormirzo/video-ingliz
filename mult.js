@@ -345,7 +345,7 @@ clearly|ˈklɪrli|aniq, tushunarli|Please speak clearly.|Iltimos, aniq gapiring.
 ].map(d=>({film:'Trash Truck',kanal:'Netflix Jr.',e:'🚛',tur:'multfilm',...d,cc:d.cc||'en-US',s:d.s.split('\n').map(x=>{const[w,i,t,g,u,e]=x.split('|');IPA[w]??=i;LUGAT[w]??=t;return{w,t,g,u,e}})}));
 /* Ko'rish sahifasi */
 /* Ochiq videolarda 10 ta so'z aytiladigan soniyalar (so'zlar TOMOSHA'dagi tartibda, '-' = aytilmaydi). Gaplarning o'zi yo'q */
-const AYT=Object.fromEntries(`1BmcE6OFRyE:196.7 220.3 242.6,62.0 96.2 169.9 318.0,84.3,98.4,135.2 139.7,190.5 213.0,215.6,230.7,234.4,321.1
+const AYTV=Object.fromEntries(`1BmcE6OFRyE:196.7 220.3 242.6,62.0 96.2 169.9 318.0,84.3,98.4,135.2 139.7,190.5 213.0,215.6,230.7,234.4,321.1
 5W-a0tl9Fu0:13.2,4.2,77.1 80.4,106.3 107.7,206.6,203.0 204.4,200.7,186.4,156.0,11.0
 5zYYbPngxgc:-,174.0 181.6,189.7,-,-,-,180.9,176.1,183.1,-
 8_0ZcvcxSM8:44.3 53.1 94.7 113.2 134.6 185.5,69.6,54.0,99.6 136.2,99.1 137.1,122.5,119.9 128.9,182.4,183.8,-
@@ -380,7 +380,7 @@ XKpsvkzyIgo:43.7 149.8 157.1 167.3 177.0 182.9,184.2,148.7,38.5,181.2 199.7,170.
 z4K2F_OALPQ:6.7,7.6 161.5,6.1 10.5,18.5,134.2,138.4,142.9,145.3,167.6,5.3
 ZqkbnGO5YSE:8.2 17.1 37.0 52.0 114.0 150.9 163.2 191.9 204.8 222.5 240.4 252.8,23.0 114.7,22.3 37.7 40.2 109.7 186.9 218.0 263.3,36.0 43.5 112.6 147.5 201.8 206.0 245.6,34.1 111.7 121.6 125.7 146.9 244.8,130.2 143.7 153.3,152.1 193.8 196.7 206.9,199.0,98.8 227.2,237.9`.split('\n').map(x=>[x.slice(0,11),x.slice(12).split(',')]));
 /* Bitta so'z kamida 1.8 soniya turadi, xuddi shu so'z 8 soniya ichida qayta chiqmaydi */
-function aytQator(d){const Q=[];for(const[t,x]of(AYT[d.yt]||[]).flatMap((v,i)=>v==='-'?[]:v.split(' ').map(t=>[+t,d.s[i]])).sort((a,b)=>a[0]-b[0])){const o=Q.at(-1),v=o?Math.max(t,o.t+1.8):t;if(v-t>2.5||o&&o.x===x&&t-o.t<8)continue;Q.push({t:v,x})}return Q}
+function aytQator(d){const Q=[];for(const[t,x]of(AYTV[d.yt]||[]).flatMap((v,i)=>v==='-'?[]:v.split(' ').map(t=>[+t,d.s[i]])).sort((a,b)=>a[0]-b[0])){const o=Q.at(-1),v=o?Math.max(t,o.t+1.8):t;if(v-t>2.5||o&&o.x===x&&t-o.t<8)continue;Q.push({t:v,x})}return Q}
 let tomP=null;
 function tomYop(){const M=$('tomosha');if(!M.hidden){tomP=null;M.hidden=true;M.replaceChildren()}}
 /* Odam shu videoni o'zi dars qilib qo'shgan bo'lsa, o'sha ochiladi: gaplar video ostida, tarjimasi bilan. Test ham qo'shiladi */
