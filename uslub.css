@@ -164,3 +164,6 @@ dialog:focus-visible{outline:0}
 .tmq .tmv,.tmq .tmb{order:0}.tmq .tmp{order:1}@media(max-width:560px){.tmkat{order:1}.tmq:fullscreen .tmp{flex-wrap:wrap}}
 @media(max-width:959px){.tmc .tme.panel{order:2}}
 @media(min-width:700px){.tme .ktl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tmq .tmm{flex:1;min-width:0;order:0;font-size:14.5px;color:var(--xira);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:12px 4px}.tmq .tmm:hover{color:var(--matn);text-decoration:underline}
+.tmcc{display:inline-flex;align-items:center;gap:8px;flex:none;margin:0;min-height:44px;background:var(--kul);color:var(--xira)}.tmcc[aria-pressed=true]{background:#f5f5f7;color:#1d1d1f}.tmp .t{margin:0;min-height:44px}
+@media(max-width:560px){.tmp{flex-direction:row;align-items:center}.tmcc,.tmkat{padding:0 14px;order:0}}
